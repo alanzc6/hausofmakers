@@ -20,6 +20,7 @@
     <a href="#3d-printing">3D printing</a>
     <a href="#laser-cutting">Laser cutting</a>
     <a href="#shop-tools">Electronics &amp; tools</a>
+    <a href="#tools">Tools</a>
     <label for="q"><input id="q" type="search" placeholder="Search…" aria-label="Search guides"></label>
   </nav>
 
@@ -41,7 +42,7 @@
       <form id="news"><input id="em" type="email" required placeholder="you@example.com" aria-label="Email address"><button>Subscribe</button></form>
       <p class="note" id="nmsg">Signups aren’t connected yet.</p>
     </div>
-    <div><h3>Learn</h3><ul><li><a href="#3d-printing">3D printing</a></li><li><a href="#laser-cutting">Laser cutting</a></li><li><a href="#shop-tools">Electronics &amp; tools</a></li></ul></div>
+    <div><h3>Learn</h3><ul><li><a href="#3d-printing">3D printing</a></li><li><a href="#laser-cutting">Laser cutting</a></li><li><a href="#shop-tools">Electronics &amp; tools</a></li><li><a href="#tools">Tools</a></li></ul></div>
     <div><h3>Organize</h3><ul><li><a href="#run-a-space">Start a makerspace</a></li><li><a href="#run-a-space">Memberships</a></li><li><a href="#run-a-space">Safety &amp; sign-offs</a></li><li><a href="#all">All guides</a></li></ul></div>
   </div>
   <div class="base"><h2>Haus of Makers</h2><p>© 2026 Haus of Makers · Made for people who make things</p></div>
@@ -75,9 +76,9 @@ const meta=(a)=>`<div class="meta"><span><b>${CAT[a.c]}</b> | ${a.k}</span><span
 
 const front=document.getElementById('front'),grid=document.getElementById('grid'),q=document.getElementById('q');
 function render(){
-  const h=location.hash.slice(1),cat=CAT[h]?h:'all',s=q.value.trim().toLowerCase();
+  const h=location.hash.slice(1),cat=CAT[h]||h==='tools'?h:'all',s=q.value.trim().toLowerCase();
   document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+cat?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  let list=A.slice().sort((x,y)=>!!y.u-!!x.u).filter(a=>(cat==='all'||a.c===cat)&&(!s||(a.t+' '+a.x+' '+a.k+' '+CAT[a.c]).toLowerCase().includes(s)));
+  let list=A.slice().sort((x,y)=>!!y.u-!!x.u).filter(a=>(cat==='all'||(cat==='tools'?a.k==='Tool':a.c===cat))&&(!s||(a.t+' '+a.x+' '+a.k+' '+CAT[a.c]).toLowerCase().includes(s)));
   const showFront=cat==='all'&&!s;
   front.style.display=showFront?'':'none';
   if(showFront){
@@ -86,11 +87,11 @@ function render(){
     document.getElementById('mini').innerHTML=mini.map(a=>`<${a.u?`a href="${a.u}"`:'div class="soon"'}>${art(a)}<div><h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</div></${a.u?'a':'div'}>`).join('');
     list=list.slice(4);
   }
-  document.getElementById('gt').textContent=s?'Search results':cat==='all'?'More guides':CAT[cat];
-  document.getElementById('gc').textContent=list.length+(list.length===1?' guide':' guides');
+  document.getElementById('gt').textContent=s?'Search results':cat==='all'?'More guides':cat==='tools'?'Tools':CAT[cat];
+  const w=cat==='tools'?'tool':'guide';document.getElementById('gc').textContent=list.length+' '+w+(list.length===1?'':'s');
   grid.innerHTML=list.length?list.map(a=>a.u?`<a class="card" href="${a.u}">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</a>`:`<article class="card soon">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</article>`).join(''):`<p class="empty">Nothing yet for “${s.replace(/[&<>"']/g,'')}”. Try “laser” or “filament”.</p>`;
 }
-window.addEventListener('hashchange',()=>{render();if(CAT[location.hash.slice(1)]||location.hash==='#all')document.getElementById('nav').scrollIntoView()});
+window.addEventListener('hashchange',()=>{render();if(CAT[location.hash.slice(1)]||location.hash==='#all'||location.hash==='#tools')document.getElementById('nav').scrollIntoView()});
 q.addEventListener('input',render);
 document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nmsg').textContent='Thanks — signups aren’t connected yet, so nothing was sent.'});
 render();
