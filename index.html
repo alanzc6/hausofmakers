@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261215">
+<script src="js/site.js?v=20261215" defer></script>
 </head>
 <body class="home">
 <div class="wrap">
@@ -46,7 +47,7 @@
   <p class="note">Guides marked “coming soon” are being written now.</p>
 </div>
 
-<footer class="wrap" style="margin-top:48px">
+<footer class="wrap">
   <div class="fgrid">
     <div>
       <h3>The shop letter</h3>
@@ -54,13 +55,14 @@
       <form id="news"><input id="em" type="email" required placeholder="you@example.com" aria-label="Email address"><button>Subscribe</button></form>
       <p class="note" id="nmsg">Signups aren’t connected yet.</p>
     </div>
-    <div><h3>Learn</h3><ul><li><a href="#3d-printing">3D printing</a></li><li><a href="#laser-cutting">Laser cutting</a></li><li><a href="#shop-tools">Electronics &amp; tools</a></li><li><a href="#tools">Tools</a></li><li><a href="software/">Free software</a></li></ul></div>
-    <div><h3>Organize</h3><ul><li><a href="#run-a-space">Start a makerspace</a></li><li><a href="#run-a-space">Memberships</a></li><li><a href="#run-a-space">Safety &amp; sign-offs</a></li><li><a href="#all">All guides</a></li></ul></div>
+    <div><h3>Learn</h3><ul><li><a href="#3d-printing">3D printing</a></li><li><a href="#laser-cutting">Laser cutting</a></li><li><a href="#shop-tools">Electronics &amp; tools</a></li><li><a href="software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="tools/print-cost.html">Print cost estimator</a></li><li><a href="tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="#run-a-space">Makerspace guides</a></li><li><a href="./">Home</a></li></ul></div>
   </div>
-  <div class="base"><a href="./" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Made for people who make things</p></div>
+  <div class="base"><a href="./" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
 </footer>
 
-<script src="js/art.js"></script>
+<script src="js/art.js?v=20261215"></script>
 <script>
 {
 const I=window.HOM_ART;
@@ -107,7 +109,6 @@ function render(){
   grid.innerHTML=list.length?list.map(a=>a.u?`<a class="card" href="${a.u}">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</a>`:`<article class="card soon">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</article>`).join(''):`<p class="empty">Nothing yet for “${s.replace(/[&<>"']/g,'')}”. Try “laser” or “filament”.</p>`;
 }
 window.addEventListener('hashchange',()=>{render();if(location.hash==='#all')scrollTo(0,0);else if(CAT[location.hash.slice(1)]||location.hash==='#tools')document.getElementById('nav').scrollIntoView()});
-document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nmsg').textContent='Thanks — signups aren’t connected yet, so nothing was sent.'});
 render();
 // ---- featured slideshow ----
 {

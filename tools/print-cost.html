@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=20261215">
+<script src="../js/site.js?v=20261215" defer></script>
 <style>
-[hidden]{display:none!important}
 .tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
 .tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
 .tool>form{padding-left:0}
@@ -30,9 +30,6 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .est{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px;padding:12px;background:var(--paper);border:1px dashed var(--hair)}
 .est label.f{flex:1 1 180px}
-.btn{font:500 14px var(--s);text-transform:uppercase;border:1px solid var(--rule);background:var(--ink);color:var(--bg);padding:0 16px;min-height:44px;cursor:pointer}
-.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.btn.ghost{background:none;color:var(--ink)}
 .out{position:relative}
 .stick{position:sticky;top:16px}
 .out h2{font-size:24px;text-transform:uppercase;padding:16px 0 10px;border-top:1px solid var(--rule)}
@@ -68,9 +65,9 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
     <a href="../software/">Software</a>
   </nav>
 
-  <header style="padding:4px 0 18px">
+  <header class="phead">
     <div class="meta"><span><b>3D printing</b> | Tool</span><span>Free calculator</span></div>
-    <h1 style="font-size:clamp(34px,4.6vw,56px);text-transform:uppercase;margin:12px 0 8px">3D print time &amp; cost estimator</h1>
+    <h1>3D print time &amp; cost estimator</h1>
     <p class="dek">Enter the numbers your slicer gives you. See what a print really costs, and what to charge for it.</p>
   </header>
 
@@ -163,7 +160,18 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
   </div>
 </div>
 
-<footer class="wrap" style="margin-top:48px">
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>The shop letter</h3>
+      <p style="margin:0;max-width:44ch">One email a month: a new guide, a machine tip and a makerspace worth visiting.</p>
+      <form id="news"><input id="em" type="email" required placeholder="you@example.com" aria-label="Email address"><button>Subscribe</button></form>
+      <p class="note" id="nmsg">Signups aren’t connected yet.</p>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
 </footer>
 
