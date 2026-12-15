@@ -26,7 +26,6 @@
   <section class="front" id="front">
     <div class="top" id="top"></div>
     <div class="mini" id="mini"></div>
-    <aside class="list"><h2>All guides</h2><ul id="list"></ul></aside>
   </section>
 
   <div class="sec"><h2 id="gt">Latest guides</h2><span id="gc"></span></div>
@@ -84,7 +83,6 @@ function render(){
     const [top,...mini]=list.slice(0,4);
     document.getElementById('top').innerHTML=wrap(top,`${art(top)}<h2>${top.t}</h2><p>${top.x}</p>${meta(top)}`);
     document.getElementById('mini').innerHTML=mini.map(a=>`<${a.u?`a href="${a.u}"`:'div class="soon"'}>${art(a)}<div><h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</div></${a.u?'a':'div'}>`).join('');
-    document.getElementById('list').innerHTML=list.map(a=>`<li class="${a.u?'':'s'}">${a.u?`<a href="${a.u}">`:'<span class="r">'}<b>${a.t}</b><small>${CAT[a.c]} · ${a.d}</small>${a.u?'</a>':'</span>'}</li>`).join('');
     list=list.slice(4);
   }
   document.getElementById('gt').textContent=s?'Search results':cat==='all'?'More guides':CAT[cat];
