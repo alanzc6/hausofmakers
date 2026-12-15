@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haus of Makers</title>
 <meta name="description" content="Haus of Makers is a resource library for makerspaces: guides on running a shared shop, 3D printing, laser cutting, electronics and tools. Where making is for everyone.">
-<meta name="claude:search" content="Haus of Makers is an editorial-style website of guides about makerspaces: how to start and run one, 3D printing, laser cutting, electronics and shop tools. Visitors browse illustrated articles and filter them by topic or search. It looks like a minimalist magazine or visual diary, with a white ground, orange accents, thin black hairline grids and large flared capital lettering.">
+<meta name="claude:search" content="Haus of Makers is an editorial-style website of guides about makerspaces: how to start and run one, 3D printing, laser cutting, electronics and shop tools. Visitors browse illustrated articles and filter them by topic. It looks like a minimalist magazine or visual diary, with a white ground, orange accents, thin black hairline grids and large flared capital lettering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -21,7 +21,6 @@
     <a href="#laser-cutting">Laser cutting</a>
     <a href="#shop-tools">Electronics &amp; tools</a>
     <a href="#tools">Tools</a>
-    <label for="q"><input id="q" type="search" placeholder="Search…" aria-label="Search guides"></label>
   </nav>
 
   <section class="show" id="show" aria-roledescription="carousel" aria-label="Featured">
@@ -87,9 +86,9 @@ const art=(a)=>`<div class="art">${I[a.i](a.bg)}</div>`;
 const wrap=(a,h)=>a.u?`<a href="${a.u}">${h}</a>`:h;
 const meta=(a)=>`<div class="meta"><span><b>${CAT[a.c]}</b> | ${a.k}</span><span>${a.d}</span></div>`;
 
-const front=document.getElementById('front'),show=document.getElementById('show'),grid=document.getElementById('grid'),q=document.getElementById('q');
+const front=document.getElementById('front'),show=document.getElementById('show'),grid=document.getElementById('grid');
 function render(){
-  const h=location.hash.slice(1),cat=CAT[h]||h==='tools'?h:'all',s=q.value.trim().toLowerCase();
+  const h=location.hash.slice(1),cat=CAT[h]||h==='tools'?h:'all',s='';
   document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+cat?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   let list=A.slice().sort((x,y)=>!!y.u-!!x.u).filter(a=>(cat==='all'||(cat==='tools'?a.k==='Tool':a.c===cat))&&(!s||(a.t+' '+a.x+' '+a.k+' '+CAT[a.c]).toLowerCase().includes(s)));
   const showFront=cat==='all'&&!s;
@@ -106,7 +105,6 @@ function render(){
   grid.innerHTML=list.length?list.map(a=>a.u?`<a class="card" href="${a.u}">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</a>`:`<article class="card soon">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</article>`).join(''):`<p class="empty">Nothing yet for “${s.replace(/[&<>"']/g,'')}”. Try “laser” or “filament”.</p>`;
 }
 window.addEventListener('hashchange',()=>{render();if(location.hash==='#all')scrollTo(0,0);else if(CAT[location.hash.slice(1)]||location.hash==='#tools')document.getElementById('nav').scrollIntoView()});
-q.addEventListener('input',render);
 document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nmsg').textContent='Thanks — signups aren’t connected yet, so nothing was sent.'});
 render();
 // ---- featured slideshow ----
@@ -134,7 +132,6 @@ render();
   mark();
   if(user){pb.textContent='Play';pb.setAttribute('aria-label','Play slideshow')}else start();
 }
-if(location.hash==='#search')q.focus();
 }
 </script>
 </body>

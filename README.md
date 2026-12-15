@@ -16,7 +16,6 @@ A plain static site with no build step and no dependencies apart from Google Fon
 - `CNAME`: the custom domain, hausofmakers.com
 
 - **Masthead and topic navigation.** The menu filters the guides by topic (run a makerspace, 3D printing, laser cutting, electronics and tools). The URL hash changes with it, for example `#3d-printing`.
-- **Search.** Filters the guides as you type.
 - **Lead stories and guide grid.** Each guide has an illustration drawn in inline SVG.
 - **Footer.** Has a newsletter signup form. The form isn't connected to an email service yet.
 - **Light and dark mode.** Follows the visitor's system setting.
