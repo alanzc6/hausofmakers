@@ -16,7 +16,7 @@
   <header class="mast"><h1>Haus of Makers</h1><p>Where making is for everyone.</p></header>
 
   <nav id="nav" aria-label="Topics">
-    <a href="#all">All guides</a>
+    <a href="#all">Home</a>
     <a href="#3d-printing">3D printing</a>
     <a href="#laser-cutting">Laser cutting</a>
     <a href="#shop-tools">Electronics &amp; tools</a>
@@ -92,7 +92,7 @@ function render(){
   const w=cat==='tools'?'tool':'guide';document.getElementById('gc').textContent=list.length+' '+w+(list.length===1?'':'s');
   grid.innerHTML=list.length?list.map(a=>a.u?`<a class="card" href="${a.u}">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</a>`:`<article class="card soon">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</article>`).join(''):`<p class="empty">Nothing yet for “${s.replace(/[&<>"']/g,'')}”. Try “laser” or “filament”.</p>`;
 }
-window.addEventListener('hashchange',()=>{render();if(CAT[location.hash.slice(1)]||location.hash==='#all'||location.hash==='#tools')document.getElementById('nav').scrollIntoView()});
+window.addEventListener('hashchange',()=>{render();if(location.hash==='#all')scrollTo(0,0);else if(CAT[location.hash.slice(1)]||location.hash==='#tools')document.getElementById('nav').scrollIntoView()});
 q.addEventListener('input',render);
 document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nmsg').textContent='Thanks — signups aren’t connected yet, so nothing was sent.'});
 render();
