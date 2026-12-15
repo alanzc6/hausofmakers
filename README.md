@@ -45,3 +45,16 @@ Then visit http://localhost:8000.
 - Full article pages for each guide
 - Real photos and a logo
 - Connect the newsletter form to an email service
+
+## Planned guides
+
+Removed from the homepage until they are written. To publish one, write its page, add a `u:` link, and paste its entry back into the `A` array in index.html:
+
+```js
+{t:'Diode or CO₂: choosing a laser',c:'laser-cutting',k:'Buying guide',d:'Coming soon',i:'laser',x:'What each laser type can cut and engrave, ventilation needs, and the questions to ask before you buy for a shared shop.'},
+{t:'Organizing a pegboard tool wall',c:'shop-tools',k:'Shop setup',d:'Coming soon',i:'pegboard',x:'Shadow boards, labels and a reset routine that keeps hand tools where the next person expects them.'},
+{t:'Desktop CNC for wood signs',c:'shop-tools',k:'Project',d:'Coming soon',i:'cnc',x:'Workholding, bit choice and feeds and speeds for a carved sign on a small CNC router.'},
+{t:'Supports, bridges and overhangs',c:'3d-printing',k:'Technique',d:'Coming soon',i:'printer',bg:'#8fb4cc',x:'When a model needs supports, how to orient it so it doesn’t, and settings that make supports peel off cleanly.'},
+{t:'Laying out a small makerspace',c:'run-a-space',k:'Space planning',d:'Coming soon',i:'plan',bg:'#d8cbb3',x:'Separate the dusty from the clean, give the laser an exhaust path, and keep a classroom corner free of machine noise.'},
+{t:'Engraving photos on wood and slate',c:'laser-cutting',k:'Project',d:'Coming soon',i:'laser',bg:'#d8cbb3',x:'Dithering, line interval and test grids for crisp photo engraving on common materials.'}
+```

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261215d">
-<script src="js/site.js?v=20261215d" defer></script>
+<link rel="stylesheet" href="css/site.css?v=20261215e">
+<script src="js/site.js?v=20261215e" defer></script>
 </head>
 <body class="home">
 <div class="wrap">
@@ -44,7 +44,6 @@
 
   <div class="sec"><h2 id="gt">Latest guides</h2><span id="gc"></span></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Guides marked “coming soon” are being written now.</p>
 </div>
 
 <footer class="wrap">
@@ -59,10 +58,10 @@
     <div><h3>Tools</h3><ul><li><a href="tools/print-cost.html">Print cost estimator</a></li><li><a href="tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="#tools">All tools</a></li></ul></div>
     <div><h3>Run a space</h3><ul><li><a href="guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="#run-a-space">Makerspace guides</a></li><li><a href="./">Home</a></li></ul></div>
   </div>
-  <div class="base"><a href="./" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
+  <div class="base"><a href="./" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="about.html">About</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
 
-<script src="js/art.js?v=20261215d"></script>
+<script src="js/art.js?v=20261215e"></script>
 <script>
 {
 const I=window.HOM_ART;
@@ -78,12 +77,6 @@ const A=[
 {t:'PLA, PETG or TPU?',c:'3d-printing',k:'Materials',d:'Dec 14, 2026',u:'guides/pla-petg-tpu.html',i:'spools',x:'A plain comparison of the three filaments most makers use: strengths, starting settings, which to pick for each job, and how to store them.',feat:1},
 {t:'Membership models that keep the lights on',c:'run-a-space',k:'Operations',d:'Dec 14, 2026',u:'guides/membership-models.html',i:'card',x:'Monthly, day-pass, studio rental and sponsor tiers — how to mix them so rent is covered without pricing out beginners.',feat:1},
 {t:'Writing a safety and sign-off policy',c:'run-a-space',k:'Safety',d:'Dec 14, 2026',u:'guides/safety-policy.html',i:'pegboard',bg:'#f26419',x:'Which machines need a checkout, who can grant one, and how to track sign-offs without a spreadsheet nobody updates.'},
-{t:'Diode or CO₂: choosing a laser',c:'laser-cutting',k:'Buying guide',d:'Coming soon',i:'laser',x:'What each laser type can cut and engrave, ventilation needs, and the questions to ask before you buy for a shared shop.'},
-{t:'Organizing a pegboard tool wall',c:'shop-tools',k:'Shop setup',d:'Coming soon',i:'pegboard',x:'Shadow boards, labels and a reset routine that keeps hand tools where the next person expects them.'},
-{t:'Desktop CNC for wood signs',c:'shop-tools',k:'Project',d:'Coming soon',i:'cnc',x:'Workholding, bit choice and feeds and speeds for a carved sign on a small CNC router.'},
-{t:'Supports, bridges and overhangs',c:'3d-printing',k:'Technique',d:'Coming soon',i:'printer',bg:'#8fb4cc',x:'When a model needs supports, how to orient it so it doesn’t, and settings that make supports peel off cleanly.'},
-{t:'Laying out a small makerspace',c:'run-a-space',k:'Space planning',d:'Coming soon',i:'plan',bg:'#d8cbb3',x:'Separate the dusty from the clean, give the laser an exhaust path, and keep a classroom corner free of machine noise.'},
-{t:'Engraving photos on wood and slate',c:'laser-cutting',k:'Project',d:'Coming soon',i:'laser',bg:'#d8cbb3',x:'Dithering, line interval and test grids for crisp photo engraving on common materials.'}
 ];
 const art=(a)=>`<div class="art">${I[a.i](a.bg)}</div>`;
 const wrap=(a,h)=>a.u?`<a href="${a.u}">${h}</a>`:h;
