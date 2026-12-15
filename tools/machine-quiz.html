@@ -23,10 +23,10 @@
 .opts button span{font-size:15px;color:var(--mute)}
 .opts button:hover{background:var(--ink);color:var(--bg)}.opts button:hover span{color:inherit;opacity:.8}
 .opts button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.opts button[aria-pressed=true]{background:var(--acc);color:#fff}.opts button[aria-pressed=true] span{color:#fff}
+.opts button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}.opts button[aria-pressed=true] span{color:var(--on-acc)}
 .nav2{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .btn{font:500 14px var(--s);text-transform:uppercase;border:1px solid var(--rule);background:var(--ink);color:var(--bg);padding:0 18px;min-height:44px;cursor:pointer}
-.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .btn.ghost{background:none;color:var(--ink)}
 .btn:disabled{opacity:.4;cursor:default;background:none;color:var(--ink);border-color:var(--rule)}
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-bottom:1px solid var(--rule)}
@@ -100,7 +100,7 @@
 // Facts are general and current lineups change often; the page says so.
 const L=[['Your first 3D print','../guides/first-3d-print.html'],['Print cost estimator','print-cost.html']];
 const M={
-bambu:{n:'Bambu Lab',art:'printer',bg:'#ff5b1f',
+bambu:{n:'Bambu Lab',art:'printer',bg:'#f26419',
  what:'Fast, polished printers that work well straight out of the box, with easy multicolor printing through the AMS add-on.',
  best:'Beginners who want great prints fast, multicolor printing, busy makerspaces',
  price:'About $250 to $2,000+',models:'A1 mini, A1, P1S, X1-Carbon, H2D',soft:'Bambu Studio and the Bambu Handy app',
@@ -135,7 +135,7 @@ snapmaker:{n:'Snapmaker',art:'cnc',bg:'#cfd7d9',
  best:'Makers who want printing, laser and CNC in one machine, or multi-material printing',
  price:'About $500 to $2,500+',models:'Artisan 3-in-1, J1s, U1',soft:'Snapmaker Luban and Snapmaker Orca',
  watch:'A 3-in-1 machine does each job well, but dedicated machines are faster. Laser and CNC need ventilation and dust control.',links:L},
-anker:{n:'AnkerMake (eufyMake)',art:'printer',bg:'#ff5b1f',
+anker:{n:'AnkerMake (eufyMake)',art:'printer',bg:'#f26419',
  what:'Fast, app-friendly printers from Anker, now sold under the eufyMake name.',
  best:'People who want quick, simple printing controlled from their phone',
  price:'About $300 to $800',models:'M5 and M5C',soft:'AnkerMake / eufyMake Studio and app',
