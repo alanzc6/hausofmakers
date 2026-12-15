@@ -10,6 +10,7 @@ A plain static site with no build step and no dependencies apart from Google Fon
 
 - `index.html`: the homepage
 - `guides/`: one page per guide
+- `tools/`: interactive calculators
 - `css/site.css`: shared styles
 - `js/art.js`: the illustrations, drawn in SVG
 - `CNAME`: the custom domain, hausofmakers.com
