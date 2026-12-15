@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLA, PETG or TPU? Choosing 3D printing filament · Haus of Makers</title>
+<meta name="description" content="PLA vs PETG vs TPU: a plain comparison of the three most common 3D printing filaments, with strengths, starting temperatures and settings, which to choose for each job, and how to store them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261215b">
+<script src="../js/site.js?v=20261215b" defer></script>
+<style>
+.cmp{border-top:1px solid var(--rule);margin:14px 0 8px}
+.cmp .row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 20px;padding:12px 0;border-bottom:1px solid var(--hair);align-items:center}
+.cmp .row>b{font:20px/1.1 var(--d);font-weight:400;text-transform:uppercase}
+.cmp .row>b small{display:block;font:13px var(--s);text-transform:none;color:var(--mute);margin-top:3px}
+.cmp ul{list-style:none;margin:0;padding:0!important;display:grid;gap:5px}
+.cmp li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin:0!important;font-size:13px;text-transform:uppercase}
+.cmp li i{display:block;height:10px;background:var(--hair)}
+.cmp li i span{display:block;height:100%;background:var(--ink)}
+.cmp li.pla i span{background:var(--acc)}
+.cmp .key{display:flex;gap:16px;font-size:13px;color:var(--mute);padding:10px 0 0}
+@media(max-width:600px){.cmp .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing" aria-current="page">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="spools"></div>
+    <div>
+      <div class="meta"><span><b>3D printing</b> | Materials</span><span>Dec 14, 2026 · 9 min read</span></div>
+      <h1>PLA, PETG or TPU?</h1>
+      <p class="dek">Three filaments cover almost everything most makers print. Here’s what each one is good at, how to print it, and how to choose.</p>
+    </div>
+  </header>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li><b>PLA</b> for most prints. It’s the easiest to print, but it softens in heat, so keep it out of hot cars and direct sun.</li>
+      <li><b>PETG</b> for parts that need to be tough, handle some heat or live outdoors. It strings a bit more.</li>
+      <li><b>TPU</b> for anything that should bend, squish or grip: phone cases, bumpers, gaskets, feet. Print it slowly.</li>
+      <li>Keep all three dry. Damp filament causes stringing, bubbles and weak parts.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#compare">Compare</a><a href="#pla">PLA</a><a href="#petg">PETG</a><a href="#tpu">TPU</a><a href="#settings">Settings</a><a href="#choose">Which to pick</a><a href="#storage">Storage</a><a href="#safety">Safety</a>
+  </div>
+
+  <article class="body">
+    <section id="compare">
+      <h2>At a glance</h2>
+      <p>How the three compare on the things that matter most. More filled bar means more of that quality.</p>
+      <div class="cmp"><div class="row"><b>Ease of printing<small>How forgiving it is</small></b><ul><li class="pla"><span>PLA</span><i><span style="width:100%"></span></i></li><li><span>PETG</span><i><span style="width:80%"></span></i></li><li><span>TPU</span><i><span style="width:40%"></span></i></li></ul></div><div class="row"><b>Stiffness<small>Holds its shape under load</small></b><ul><li class="pla"><span>PLA</span><i><span style="width:100%"></span></i></li><li><span>PETG</span><i><span style="width:60%"></span></i></li><li><span>TPU</span><i><span style="width:20%"></span></i></li></ul></div><div class="row"><b>Toughness<small>Resists cracking and impacts</small></b><ul><li class="pla"><span>PLA</span><i><span style="width:40%"></span></i></li><li><span>PETG</span><i><span style="width:80%"></span></i></li><li><span>TPU</span><i><span style="width:100%"></span></i></li></ul></div><div class="row"><b>Flexibility<small>Bends without breaking</small></b><ul><li class="pla"><span>PLA</span><i><span style="width:20%"></span></i></li><li><span>PETG</span><i><span style="width:40%"></span></i></li><li><span>TPU</span><i><span style="width:100%"></span></i></li></ul></div><div class="row"><b>Heat resistance<small>Before it softens</small></b><ul><li class="pla"><span>PLA</span><i><span style="width:40%"></span></i></li><li><span>PETG</span><i><span style="width:80%"></span></i></li><li><span>TPU</span><i><span style="width:60%"></span></i></li></ul></div><div class="row"><b>Outdoor use<small>Sun and weather</small></b><ul><li class="pla"><span>PLA</span><i><span style="width:40%"></span></i></li><li><span>PETG</span><i><span style="width:80%"></span></i></li><li><span>TPU</span><i><span style="width:60%"></span></i></li></ul></div></div>
+      <p class="src">A general comparison of standard filaments. Exact numbers vary by brand and blend, so check the spool label.</p>
+    </section>
+
+    <section id="pla">
+      <h2>PLA: the easy default</h2>
+      <p>PLA (polylactic acid) is the filament almost everyone starts with. It prints at low temperatures, barely warps, sticks easily to the bed and has very little smell. It comes in the widest range of colors and finishes, including silk, matte and wood-filled.</p>
+      <div class="cols">
+        <div><h4>Great for</h4><p>Prototypes, models, figures, toys, cosplay props, organizers, decorations and most indoor parts.</p></div>
+        <div><h4>Avoid it for</h4><p>Anything that gets warm. PLA starts to soften at around 55–60 °C, so it can sag in a hot car, in direct summer sun or near a heater.</p></div>
+        <div><h4>Good to know</h4><p>Stiff and strong, but brittle: it snaps rather than bends. “PLA+” and “tough PLA” blends are a little less brittle.</p></div>
+      </div>
+    </section>
+
+    <section id="petg">
+      <h2>PETG: tough and heat-resistant</h2>
+      <p>PETG is a close cousin of the plastic used in drink bottles. It’s tougher than PLA, bends a little before it breaks, handles more heat and stands up better outdoors. It’s still easy to print once you’ve dialed it in, with almost no smell.</p>
+      <div class="cols">
+        <div><h4>Great for</h4><p>Functional parts, brackets, outdoor fittings, planters, tool holders, and anything near warmth or water.</p></div>
+        <div><h4>Watch out for</h4><p>Stringing: thin hairs between parts. Lower the temperature a little, tune retraction and keep the filament dry.</p></div>
+        <div><h4>Bed tip</h4><p>PETG can stick <em>too</em> well to smooth PEI sheets and tear pieces off. Use a textured sheet, or a thin layer of glue stick as a release layer.</p></div>
+      </div>
+    </section>
+
+    <section id="tpu">
+      <h2>TPU: flexible and grippy</h2>
+      <p>TPU is a rubbery, flexible filament. Prints bend, stretch and bounce back, absorb impacts and don’t slip. Most hobby TPU is rated around 95A on the Shore hardness scale, which feels like a firm phone case.</p>
+      <div class="cols">
+        <div><h4>Great for</h4><p>Phone cases, bumpers, gaskets and seals, non-slip feet, watch straps, drone parts and vibration dampers.</p></div>
+        <div><h4>Print it slowly</h4><p>Soft filament can buckle inside the extruder. Print slowly, use little or no retraction, and a direct-drive extruder makes it much easier.</p></div>
+        <div><h4>Good to know</h4><p>TPU soaks up moisture quickly and strings a lot when damp. Dry it before printing, and expect some stringing anyway.</p></div>
+      </div>
+    </section>
+
+    <section id="settings">
+      <h2>Starting settings</h2>
+      <p>Typical values for a standard 0.4 mm nozzle. Start with your slicer’s profile for the exact filament if it has one, and always check the temperature range printed on the spool.</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Setting</th><th>PLA</th><th>PETG</th><th>TPU (95A)</th></tr></thead>
+        <tbody>
+          <tr><td>Nozzle temperature</td><td>About 190–220 °C</td><td>About 220–250 °C</td><td>About 210–240 °C</td></tr>
+          <tr><td>Bed temperature</td><td>About 50–65 °C</td><td>About 70–85 °C</td><td>About 30–60 °C</td></tr>
+          <tr><td>Part cooling fan</td><td>Full</td><td>Partial, about 30–60%</td><td>Partial to full</td></tr>
+          <tr><td>Print speed</td><td>Normal</td><td>Normal to a little slower</td><td>Slow, often 15–40 mm/s</td></tr>
+          <tr><td>Retraction</td><td>Normal</td><td>Normal, tune for stringing</td><td>Little or none</td></tr>
+          <tr><td>Bed surface</td><td>Smooth or textured PEI</td><td>Textured PEI, or glue stick on smooth</td><td>Smooth or textured PEI</td></tr>
+          <tr><td>Enclosure</td><td>Not needed</td><td>Not needed</td><td>Not needed</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tip">Print a small temperature tower when you open a new brand of filament. It shows the best temperature in one quick print.</p>
+    </section>
+
+    <section id="choose">
+      <h2>Which should you pick?</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>You’re printing…</th><th>Use</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Your first prints, models, figures, decorations</td><td>PLA</td><td>Easiest to print and the most colors.</td></tr>
+          <tr><td>A bracket, clip or part that takes a load</td><td>PETG</td><td>Tougher; bends a little instead of snapping.</td></tr>
+          <tr><td>Something for a car, a sunny window or outdoors</td><td>PETG</td><td>Handles more heat and weather than PLA.</td></tr>
+          <tr><td>A phone case, bumper, gasket or non-slip foot</td><td>TPU</td><td>Flexible, grippy and absorbs impacts.</td></tr>
+          <tr><td>A quick prototype to check the fit</td><td>PLA</td><td>Fast, cheap and accurate.</td></tr>
+          <tr><td>Something near boiling water, an engine or real heat</td><td>None of these</td><td>Look at ASA, ABS, nylon or polycarbonate, which usually need an enclosure.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="storage">
+      <h2>Keep it dry</h2>
+      <p>All three absorb moisture from the air. Wet filament pops and hisses as it prints, strings badly and makes weaker, rougher parts. TPU and PETG are the most sensitive; PLA copes for longer but still suffers over time.</p>
+      <ul>
+        <li><b>Store spools sealed</b> in a bag or airtight box with desiccant packs when you’re not using them.</li>
+        <li><b>Dry damp filament</b> in a filament dryer, or a food dehydrator, for several hours. Use your filament maker’s recommended temperature, which is usually lower for PLA than for PETG or TPU.</li>
+        <li><b>Don’t use a kitchen oven</b> unless you’re sure of its temperature. Many run hot enough to soften the spool and fuse the filament together.</li>
+      </ul>
+    </section>
+
+    <section id="safety">
+      <h2>Stay safe</h2>
+      <ul>
+        <li><b>Ventilate the room.</b> Even low-odor filaments release fine particles while printing.</li>
+        <li><b>Don’t assume prints are food-safe.</b> Tiny gaps between layers trap bacteria, and colorants and additives vary. Use certified food-safe materials and coatings if a print will touch food.</li>
+        <li><b>Mind the heat.</b> Nozzles run over 200 °C and beds up to 85 °C for PETG. Let them cool before you touch them.</li>
+      </ul>
+    </section>
+
+    <div class="next">
+      <a href="../tools/print-cost.html"><small>Tool</small><span>Work out what a print costs</span></a>
+      <a href="first-3d-print.html"><small>Guide</small><span>Your first 3D print</span></a>
+    </div>
+  </article>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>The shop letter</h3>
+      <p style="margin:0;max-width:44ch">One email a month: a new guide, a machine tip and a makerspace worth visiting.</p>
+      <form id="news"><input id="em" type="email" required placeholder="you@example.com" aria-label="Email address"><button>Subscribe</button></form>
+      <p class="note" id="nmsg">Signups aren’t connected yet.</p>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
+</footer>
+<script src="../js/art.js?v=20261215b"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>
