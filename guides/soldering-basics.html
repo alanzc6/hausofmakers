@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soldering basics for your first kit · Haus of Makers</title>
+<meta name="description" content="A beginner's guide to soldering a through-hole electronics kit: tools, leaded vs lead-free solder and temperatures, tip care, how to make a joint, good vs bad joints, build order, polarity, fixing mistakes and safety.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261215b">
+<script src="../js/site.js?v=20261215b" defer></script>
+<style>
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
+.layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
+.layers svg{width:100%;height:auto;margin:0 auto 8px}
+.layers h4{font:20px/1.1 var(--d);text-transform:uppercase;margin:0 0 4px}
+.layers p{font-size:14px;margin:0;color:var(--mute)}
+.layers .ok h4{color:var(--acc)}
+.layers.four{grid-template-columns:repeat(2,minmax(0,1fr))}.layers.four>div:nth-child(3){border-left:0}.layers.four>div:nth-child(n+3){border-top:1px solid var(--rule)}
+.layers.four svg{max-width:240px}
+@media(max-width:560px){.layers,.layers.four{grid-template-columns:minmax(0,1fr)}.layers>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools" aria-current="page">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="solder"></div>
+    <div>
+      <div class="meta"><span><b>Electronics &amp; tools</b> | Beginner</span><span>Dec 14, 2026 · 10 min read</span></div>
+      <h1>Soldering basics for your first kit</h1>
+      <p class="dek">Heat the joint, not the solder. Learn that one idea and a few good habits, and your first through-hole kit will work the first time you switch it on.</p>
+    </div>
+  </header>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Use a temperature-controlled iron, thin flux-core solder and a clean, tinned tip.</li>
+      <li>Touch the iron to the pad and the component leg together, then feed solder into the joint.</li>
+      <li>A good joint is a smooth, shiny little cone that hugs the leg. Dull, lumpy balls need redoing.</li>
+      <li>Solder the shortest parts first, and check which way round each part goes before you solder it.</li>
+      <li>Wear eye protection, ventilate the fumes and always put the iron back in its stand.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#kit">What you need</a><a href="#solder">Choosing solder</a><a href="#tip">Tip care</a><a href="#joint">Make a joint</a><a href="#good">Good vs bad</a><a href="#order">Build order</a><a href="#fix">Fix mistakes</a><a href="#safety">Safety</a>
+  </div>
+
+  <article class="body">
+    <section id="kit">
+      <h2>What you need</h2>
+      <ul>
+        <li><b>A temperature-controlled soldering iron or station.</b> Cheap fixed-temperature irons run too hot or too cold and make learning much harder.</li>
+        <li><b>A small chisel or conical tip.</b> A chisel tip about 1.5–2.5 mm wide is a good all-rounder for through-hole kits; it moves heat better than a needle-sharp point.</li>
+        <li><b>Flux-core solder</b> about 0.6–0.8 mm thick. Thin solder is easier to control on small joints.</li>
+        <li><b>A tip cleaner:</b> brass wool, or a damp (not wet) sponge.</li>
+        <li><b>Flush cutters</b> to trim component legs after soldering.</li>
+        <li><b>Something to hold the board:</b> a PCB holder or “helping hands”, so both your hands are free.</li>
+        <li><b>Desoldering braid or a solder pump</b> for fixing mistakes, and a flux pen to make tricky joints flow.</li>
+        <li><b>Safety glasses, a fan or fume extractor, and a heat-resistant mat.</b></li>
+      </ul>
+    </section>
+
+    <section id="solder">
+      <h2>Leaded or lead-free solder?</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Compare</th><th>Leaded (for example 63/37)</th><th>Lead-free</th></tr></thead>
+        <tbody>
+          <tr><td>Ease</td><td>Easier: flows nicely and melts at a lower temperature</td><td>A little harder: needs more heat and flows less readily</td></tr>
+          <tr><td>Typical iron temperature</td><td>About 320–350 °C</td><td>About 350–380 °C</td></tr>
+          <tr><td>Good joint looks</td><td>Bright and shiny</td><td>Satin or slightly dull, even when good</td></tr>
+          <tr><td>Watch out for</td><td>Contains lead: wash your hands after and don’t eat while soldering</td><td>Higher heat wears tips faster</td></tr>
+          <tr><td>Best for</td><td>Learning and hobby projects at home</td><td>Classrooms, shared spaces, anything sold or for kids</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Check your solder’s packaging for its recommended temperature, and follow your makerspace’s rules; many shared spaces use lead-free only.</p>
+    </section>
+
+    <section id="tip">
+      <h2>Look after the tip</h2>
+      <p>A clean, shiny tip carries heat into the joint. A dirty, black one doesn’t, and most beginner frustration starts there.</p>
+      <ol class="steps">
+        <li><div><h3>Tin it when it heats up</h3><p>Once the iron reaches temperature, melt a little solder onto the tip so it’s coated and silver.</p></div></li>
+        <li><div><h3>Wipe before each joint</h3><p>Give the tip a quick wipe in the brass wool or sponge, then add a tiny bit of fresh solder if it looks dull.</p></div></li>
+        <li><div><h3>Tin it before you switch off</h3><p>Leave a blob of solder on the tip when you turn the iron off. It protects the tip from oxidizing.</p></div></li>
+      </ol>
+      <p class="tip">Don’t press harder or scrape a tip with sandpaper to make it work. Clean it and re-tin it instead.</p>
+    </section>
+
+    <section id="joint">
+      <h2>Make a through-hole joint</h2>
+      <ol class="steps">
+        <li><div><h3>Place the part</h3><p>Push the component legs through the holes from the printed side of the board, and bend them outward slightly underneath so the part can’t fall out.</p></div></li>
+        <li><div><h3>Heat pad and leg together</h3><p>Touch the tip so it contacts both the copper pad and the component leg at the same time. Hold it there for a second or two.</p></div></li>
+        <li><div><h3>Feed in the solder</h3><p>Touch the solder to the joint on the opposite side from the iron, not onto the tip. It should melt and flow around the leg and across the pad.</p></div></li>
+        <li><div><h3>Remove solder, then iron</h3><p>Pull the solder away first, then lift the iron. The whole joint usually takes just a few seconds.</p></div></li>
+        <li><div><h3>Hold still and trim</h3><p>Don’t move the part while the solder sets. Once it’s cool, trim the leg just above the joint with flush cutters, holding it so the clipping doesn’t fly.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="good">
+      <h2>Good joint, bad joint</h2>
+      <figure class="fig">
+        <div class="layers four">
+          <div class="ok">
+            <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="10" y="70" width="140" height="14" fill="#1f3a5a"/><rect x="40" y="64" width="80" height="6" fill="#d6b26a"/><rect x="76" y="10" width="8" height="96" fill="#b9b8b3"/><path d="M40 64 Q78 60 78 26 L82 26 Q82 60 120 64z" fill="#c9c8c2"/><path d="M50 62 Q76 56 77 32" stroke="#fff" stroke-width="2" fill="none"/></svg>
+            <h4>Good</h4><p>A smooth, concave cone covering the pad, with the leg outline visible.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="10" y="70" width="140" height="14" fill="#1f3a5a"/><rect x="40" y="64" width="80" height="6" fill="#d6b26a"/><rect x="76" y="10" width="8" height="96" fill="#b9b8b3"/><circle cx="80" cy="46" r="26" fill="#c9c8c2"/><circle cx="72" cy="38" r="6" fill="#fff" opacity=".6"/></svg>
+            <h4>Too much</h4><p>A round blob. It can hide a bad joint or touch the next pad.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="10" y="70" width="140" height="14" fill="#1f3a5a"/><rect x="40" y="64" width="80" height="6" fill="#d6b26a"/><rect x="76" y="10" width="8" height="96" fill="#b9b8b3"/><path d="M66 64 Q78 62 78 52 L82 52 Q82 62 94 64z" fill="#c9c8c2"/></svg>
+            <h4>Too little</h4><p>The pad isn’t covered. It may work at first, then crack.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="10" y="70" width="140" height="14" fill="#1f3a5a"/><rect x="40" y="64" width="80" height="6" fill="#d6b26a"/><rect x="76" y="10" width="8" height="96" fill="#b9b8b3"/><path d="M60 62 q6 -20 18 -22 q14 4 20 20 q-4 6 -16 4 q-14 4 -22 -2z" fill="#8a8a85"/><circle cx="70" cy="52" r="3" fill="#6c6c66"/><circle cx="90" cy="54" r="2.5" fill="#6c6c66"/></svg>
+            <h4>Cold joint</h4><p>Dull, lumpy and grainy, sitting on top. Reheat it with a little flux.</p>
+          </div>
+        </div>
+        <figcaption>Side view of a component leg soldered to a pad on a circuit board.</figcaption>
+      </figure>
+      <ul>
+        <li><b>Bridges:</b> solder joining two neighboring pads. Drag a clean iron between them, or remove the extra with braid.</li>
+        <li><b>Lifted pads:</b> the copper peels off the board from too much heat or force. Use the right temperature and keep joints short.</li>
+        <li><b>Disturbed joints:</b> look frosted or cracked because the part moved while cooling. Reheat and hold still.</li>
+      </ul>
+    </section>
+
+    <section id="order">
+      <h2>Build in the right order</h2>
+      <p>Solder the shortest parts first and the tallest last, so every part sits flat while the board is upside down.</p>
+      <div class="cols">
+        <div><h4>First</h4><p>Resistors and small diodes, which lie flat against the board.</p></div>
+        <div><h4>Next</h4><p>IC sockets, small capacitors and transistors.</p></div>
+        <div><h4>Then</h4><p>LEDs, larger capacitors and buttons.</p></div>
+        <div><h4>Last</h4><p>Tall or chunky parts: connectors, switches, battery holders. Plug ICs into their sockets at the very end.</p></div>
+      </div>
+      <p><b>Check which way round before you solder.</b> These parts only work one way:</p>
+      <ul>
+        <li><b>LEDs:</b> the longer leg is positive; the flat edge of the rim marks negative.</li>
+        <li><b>Diodes:</b> the stripe marks the cathode, matching the line on the board’s outline.</li>
+        <li><b>Electrolytic capacitors:</b> the stripe on the side marks the negative leg.</li>
+        <li><b>Chips and sockets:</b> line up the notch or dot with the marking on the board.</li>
+      </ul>
+    </section>
+
+    <section id="fix">
+      <h2>Fix mistakes</h2>
+      <ul>
+        <li><b>Desoldering braid:</b> lay it on the joint, press the iron on top, and the braid wicks up the solder. Cut off the used end.</li>
+        <li><b>Solder pump:</b> melt the joint, put the pump nozzle on it and press the button to suck the solder away.</li>
+        <li><b>Add flux</b> before reworking a joint. It helps old solder flow again.</li>
+        <li><b>Work slowly on removals.</b> Clear each leg in turn rather than wiggling a part out with force, which can lift pads.</li>
+      </ul>
+      <p class="tip">Before you power up, look over every joint with good light or a magnifier. Most kit problems are a missed joint, a bridge or a part in backwards.</p>
+    </section>
+
+    <section id="safety">
+      <h2>Stay safe</h2>
+      <ul>
+        <li><b>The tip is around 300 °C or more.</b> Always return the iron to its stand, never leave it on unattended, and switch it off when you’re done.</li>
+        <li><b>Wear safety glasses.</b> Trimmed legs fly, and hot solder can spit.</li>
+        <li><b>Ventilate the fumes.</b> The smoke is from the flux, and it irritates eyes and lungs. Use a fan blowing it away from you, or a fume extractor.</li>
+        <li><b>Wash your hands</b> after handling solder, especially leaded solder, and don’t eat or drink while soldering.</li>
+        <li><b>Kids should solder with an adult</b> and lead-free solder.</li>
+      </ul>
+    </section>
+
+    <div class="next">
+      <a href="../software/"><small>Resource</small><span>Free electronics software</span></a>
+      <a href="safety-policy.html"><small>Guide</small><span>Safety and sign-offs</span></a>
+    </div>
+  </article>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>The shop letter</h3>
+      <p style="margin:0;max-width:44ch">One email a month: a new guide, a machine tip and a makerspace worth visiting.</p>
+      <form id="news"><input id="em" type="email" required placeholder="you@example.com" aria-label="Email address"><button>Subscribe</button></form>
+      <p class="note" id="nmsg">Signups aren’t connected yet.</p>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
+</footer>
+<script src="../js/art.js?v=20261215b"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>
