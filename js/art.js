@@ -1,0 +1,59 @@
+/* Haus of Makers illustrations: each returns an SVG string (viewBox 400x300).
+   Any element with data-art="name" (and optional data-bg) gets filled on load. */
+{
+// ---------- illustrations (viewBox 400x300) ----------
+const sh=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="10" fill="#000" opacity=".16"/>`;
+const I=window.HOM_ART={
+printer:(bg='#ff5b1f')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="232" width="400" height="68" fill="#000" opacity=".12"/>${sh(200,262,140)}
+<rect x="88" y="40" width="224" height="222" rx="6" fill="#2b2b29"/><rect x="88" y="40" width="12" height="222" fill="#3d3d3a"/><rect x="104" y="56" width="192" height="182" fill="#151514"/>
+<rect x="104" y="56" width="192" height="182" fill="url(#gl)" opacity=".35"/><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect x="110" y="88" width="180" height="8" fill="#9a9a95"/><rect x="176" y="80" width="40" height="34" rx="3" fill="#e6e5df"/><rect x="176" y="80" width="40" height="8" fill="#fff"/><path d="M190 114h12l-6 10z" fill="#c9c8c2"/>
+<rect x="122" y="214" width="156" height="10" fill="#c9c8c2"/><rect x="122" y="214" width="156" height="3" fill="#fff"/>
+${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${178-Math.sin(i/2.5)*8}" y="${206-i*9}" width="${44+Math.sin(i/2.5)*16}" height="8" rx="3" fill="#ff7a45"/><rect x="${178-Math.sin(i/2.5)*8}" y="${206-i*9}" width="${44+Math.sin(i/2.5)*16}" height="2.5" fill="#ffb08f"/>`).join('')}
+<circle cx="336" cy="120" r="44" fill="#e9e6dd"/><circle cx="336" cy="120" r="34" fill="#ff7a45"/><circle cx="336" cy="120" r="12" fill="#e9e6dd"/><circle cx="336" cy="120" r="5" fill="#2b2b29"/><path d="M300 140 Q250 60 216 84" stroke="#ff7a45" stroke-width="3" fill="none"/>
+<rect x="120" y="248" width="60" height="6" rx="2" fill="#5a5a55"/></svg>`,
+laser:(bg='#8fb4cc')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="220" width="400" height="80" fill="#000" opacity=".1"/>${sh(200,250,170)}
+<path d="M40 150h320v90H40z" fill="#e8e7e1"/><path d="M40 150h320v10H40z" fill="#fff"/><rect x="40" y="226" width="320" height="14" fill="#c4c3bc"/>
+<path d="M56 150 L84 70 h232 l28 80z" fill="#ff5b1f" opacity=".72"/><path d="M84 70h232l4 10H82z" fill="#ffd2bf" opacity=".9"/>
+<path d="M70 150h260l-14-40H84z" fill="#2b2b29"/>${Array.from({length:22},(_,i)=>`<line x1="${92+i*10.6}" y1="112" x2="${82+i*11.4}" y2="148" stroke="#4a4a46" stroke-width="1.2"/>`).join('')}
+<rect x="150" y="120" width="96" height="22" fill="#d8c3a0"/><circle cx="178" cy="131" r="6" fill="#2b2b29"/><rect x="200" y="126" width="30" height="10" fill="#2b2b29"/>
+<rect x="196" y="78" width="18" height="18" fill="#3a3a37"/><line x1="205" y1="96" x2="214" y2="130" stroke="#ff2a2a" stroke-width="2.5"/><circle cx="214" cy="131" r="4" fill="#fff"/>
+<rect x="290" y="186" width="52" height="24" rx="2" fill="#2b2b29"/><circle cx="302" cy="198" r="5" fill="#ff5b1f"/><rect x="314" y="193" width="22" height="10" fill="#8fb4cc"/></svg>`,
+pegboard:(bg='#d8cbb3')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>
+<rect x="30" y="20" width="340" height="200" fill="#c4a77a"/>${Array.from({length:17*10},(_,k)=>`<circle cx="${45+(k%17)*19}" cy="${32+Math.floor(k/17)*19.5}" r="2" fill="#8a6f47"/>`).join('')}
+<rect x="66" y="44" width="10" height="110" rx="3" fill="#7a4f2a"/><rect x="50" y="40" width="42" height="18" rx="3" fill="#2b2b29"/>
+<path d="M130 50 l12 0 l4 70 l-20 0z" fill="#ff5b1f"/><rect x="128" y="118" width="22" height="40" rx="4" fill="#2b2b29"/>
+<path d="M190 46 q-14 40 -4 100 h10 q-6 -50 6 -100z" fill="#55554f"/><path d="M220 46 q14 40 4 100 h-10 q6 -50 -6 -100z" fill="#6c6c66"/><circle cx="205" cy="60" r="7" fill="#33332f"/>
+<rect x="262" y="40" width="12" height="120" fill="#a0a09a"/><path d="M256 40h24v22h-24z" fill="#a0a09a"/><path d="M262 48h12v8h-12z" fill="#c4a77a"/>
+<rect x="306" y="56" width="40" height="40" rx="20" fill="none" stroke="#2b2b29" stroke-width="7"/><rect x="300" y="120" width="52" height="40" fill="#ff5b1f"/><rect x="300" y="120" width="52" height="6" fill="#ff8a5c"/>
+<rect y="220" width="400" height="80" fill="#9b7b50"/><rect y="220" width="400" height="10" fill="#b8956a"/><rect x="60" y="196" width="90" height="24" fill="#2b2b29"/><rect x="250" y="206" width="40" height="14" fill="#ff5b1f"/></svg>`,
+spools:(bg='#262624')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="224" width="400" height="76" fill="#fff" opacity=".05"/>
+${[['#ff5b1f',90],['#ece9e0',200],['#8fb4cc',310]].map(([c,x])=>`${sh(x,246,64)}<circle cx="${x}" cy="160" r="70" fill="#3b3b38"/><circle cx="${x}" cy="160" r="62" fill="${c}"/>${[50,40,30].map(r=>`<circle cx="${x}" cy="160" r="${r}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>`).join('')}<circle cx="${x}" cy="160" r="22" fill="#3b3b38"/><circle cx="${x}" cy="160" r="12" fill="${bg}"/>`).join('')}
+<text x="90" y="268" fill="#ece9e0" font-family="Archivo Narrow,sans-serif" font-size="16" text-anchor="middle">PLA</text><text x="200" y="268" fill="#ece9e0" font-family="Archivo Narrow,sans-serif" font-size="16" text-anchor="middle">PETG</text><text x="310" y="268" fill="#ece9e0" font-family="Archivo Narrow,sans-serif" font-size="16" text-anchor="middle">TPU</text></svg>`,
+plan:(bg='#f2efe8')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>
+<g fill="none" stroke="#2b2b29" stroke-width="5"><path d="M30 30h340v240H30z"/><path d="M180 30v110M180 170v100M30 160h110M260 160h110M260 160v40M260 230v40"/></g>
+<rect x="34" y="34" width="144" height="124" fill="#d8cbb3"/><rect x="182" y="34" width="184" height="124" fill="#8fb4cc" opacity=".55"/><rect x="34" y="162" width="144" height="104" fill="#ff5b1f" opacity=".85"/><rect x="262" y="162" width="104" height="104" fill="#e3e0d7"/>
+${[[60,70],[110,70],[60,112]].map(([x,y])=>`<rect x="${x}" y="${y}" width="36" height="22" fill="#9b7b50"/>`).join('')}${[[200,60],[260,60],[320,60]].map(([x,y])=>`<rect x="${x}" y="${y}" width="40" height="28" fill="#2b2b29"/>`).join('')}
+${[[52,190],[96,190],[52,226],[96,226]].map(([x,y])=>`<rect x="${x}" y="${y}" width="28" height="24" fill="#2b2b29"/>`).join('')}${[0,1,2].map(i=>`<rect x="${276+i*28}" y="190" width="18" height="60" fill="#c4c3bc"/>`).join('')}
+<g font-family="Archivo Narrow,sans-serif" font-size="15" fill="#1b1b1a"><text x="44" y="56">Wood shop</text><text x="194" y="122">Laser bay</text><text x="44" y="182" fill="#fff">3D printing</text><text x="274" y="182">Classroom</text></g>
+<path d="M180 140 a30 30 0 0 1 30 30" fill="none" stroke="#2b2b29" stroke-width="1.5" stroke-dasharray="4 3"/></svg>`,
+solder:(bg='#e9dcc4')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>${sh(190,240,150)}
+<rect x="60" y="120" width="250" height="110" rx="6" fill="#1f3a5a"/><rect x="60" y="120" width="250" height="8" rx="4" fill="#3a5f86"/>
+${Array.from({length:12},(_,i)=>`<path d="M${80+i*18} 150v40h${i%2?20:-10}" stroke="#d6b26a" stroke-width="2" fill="none"/>`).join('')}
+<rect x="150" y="150" width="70" height="44" fill="#111"/>${[0,1,2,3,4,5].map(i=>`<rect x="${154+i*11}" y="144" width="4" height="6" fill="#bbb"/><rect x="${154+i*11}" y="194" width="4" height="6" fill="#bbb"/>`).join('')}
+<rect x="240" y="150" width="34" height="14" rx="7" fill="#d8cbb3"/><rect x="250" y="150" width="4" height="14" fill="#ff5b1f"/><rect x="258" y="150" width="4" height="14" fill="#2b2b29"/>
+<g transform="rotate(-32 290 110)"><rect x="240" y="100" width="120" height="22" rx="11" fill="#ff5b1f"/><rect x="200" y="106" width="44" height="10" fill="#b9b8b3"/><path d="M170 111 l30 -4 v8z" fill="#8a8a85"/></g>
+<path d="M190 178 q-10 -40 10 -70 q16 -20 4 -50" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/></svg>`,
+card:(bg='#ff5b1f')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>${sh(200,246,130)}
+<g transform="rotate(-6 200 150)"><rect x="80" y="70" width="240" height="150" rx="12" fill="#f7f6f3"/><rect x="80" y="70" width="240" height="40" rx="12" fill="#1b1b1a"/><rect x="80" y="96" width="240" height="14" fill="#1b1b1a"/>
+<text x="100" y="97" fill="#f7f6f3" font-family="Marcellus,serif" font-size="18">HAUS OF MAKERS</text><circle cx="130" cy="160" r="26" fill="#d8cbb3"/><circle cx="130" cy="152" r="10" fill="#9b7b50"/><path d="M110 178 q20 -22 40 0" fill="#9b7b50"/>
+<rect x="172" y="138" width="110" height="10" fill="#1b1b1a"/><rect x="172" y="158" width="80" height="8" fill="#b9b8b3"/>${['#ff5b1f','#8fb4cc','#2b2b29'].map((c,i)=>`<rect x="${172+i*36}" y="180" width="30" height="16" rx="8" fill="${c}"/>`).join('')}</g></svg>`,
+cnc:(bg='#cfd7d9')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>${sh(200,256,170)}
+<rect x="40" y="200" width="320" height="50" fill="#2b2b29"/><rect x="60" y="180" width="280" height="22" fill="#d8b98a"/><rect x="60" y="180" width="280" height="4" fill="#ecd5ae"/>
+<path d="M120 188 q40 -10 70 0 t70 0" stroke="#9b7b50" stroke-width="3" fill="none"/><rect x="50" y="60" width="20" height="140" fill="#9a9a95"/><rect x="330" y="60" width="20" height="140" fill="#9a9a95"/>
+<rect x="50" y="56" width="300" height="24" fill="#3a3a37"/><rect x="190" y="70" width="44" height="70" fill="#ff5b1f"/><rect x="190" y="70" width="8" height="70" fill="#ff8a5c"/><rect x="206" y="140" width="12" height="20" fill="#b9b8b3"/><path d="M208 160h8l-4 18z" fill="#6c6c66"/>
+${[0,1,2,3,4].map(i=>`<circle cx="${236+i*9}" cy="${176-i*6}" r="2.5" fill="#ecd5ae"/>`).join('')}</svg>`
+};
+
+document.querySelectorAll('[data-art]').forEach(el=>{const f=I[el.dataset.art];if(f)el.innerHTML=f(el.dataset.bg||undefined)});
+}

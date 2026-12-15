@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first 3D print, start to finish · Haus of Makers</title>
+<meta name="description" content="A beginner's guide to your first FDM 3D print: loading filament, leveling the bed, slicing a test model, reading the first layer, removing the print and fixing common problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
+.layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
+.layers svg{width:100%;height:auto;margin:0 auto 8px}
+.layers h4{font:20px/1.1 var(--d);text-transform:uppercase;margin:0 0 4px}
+.layers p{font-size:14px;margin:0;color:var(--mute)}
+.layers .ok h4{color:var(--acc)}
+@media(max-width:560px){.layers{grid-template-columns:minmax(0,1fr)}.layers>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast small"><a href="../index.html"><h1>Haus of Makers</h1></a></header>
+  <nav aria-label="Topics">
+    <a href="../index.html#all">All guides</a>
+    <a href="../index.html#run-a-space">Run a makerspace</a>
+    <a href="../index.html#3d-printing" aria-current="page">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#search">Search</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="printer"></div>
+    <div>
+      <div class="meta"><span><b>3D printing</b> | Beginner</span><span>Dec 14, 2026 · 10 min read</span></div>
+      <h1>Your first 3D print, start to finish</h1>
+      <p class="dek">Almost every failed print fails in the first layer. Learn to level the bed and read that layer, and most of 3D printing gets easy.</p>
+    </div>
+  </header>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Use PLA filament for your first prints. It's the most forgiving.</li>
+      <li>Clean the bed, then level it or run the printer's auto-leveling.</li>
+      <li>Print a small test model with your printer's default PLA profile.</li>
+      <li>Watch the first layer. Lines should be slightly squished and touching.</li>
+      <li>Let the bed cool before you take the print off.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#need">What you need</a><a href="#parts">Parts</a><a href="#steps">Step by step</a><a href="#first-layer">First layer</a><a href="#settings">Settings</a><a href="#fix">Fix problems</a><a href="#safety">Safety</a>
+  </div>
+
+  <article class="body">
+    <section id="need">
+      <h2>What you need</h2>
+      <p>This guide covers <b>FDM printers</b>, which melt plastic filament and build objects one thin layer at a time. They're the kind you'll find in almost every makerspace.</p>
+      <ul>
+        <li><b>A printer</b>, set up and switched on.</li>
+        <li><b>PLA filament</b>, usually 1.75 mm thick. It prints at low temperatures, barely warps and doesn't smell much.</li>
+        <li><b>A slicer</b>: free software that turns a 3D model into instructions for the printer. Use the one your printer's maker recommends. PrusaSlicer, OrcaSlicer, UltiMaker Cura and Bambu Studio are common.</li>
+        <li><b>A model</b>. Free model libraries include Printables, Thingiverse and MakerWorld. For a first print, pick a calibration cube or a small, flat object.</li>
+        <li><b>Isopropyl alcohol and a paper towel</b> to clean the bed, and a scraper or flexible plate to remove prints.</li>
+      </ul>
+    </section>
+
+    <section id="parts">
+      <h2>Know the parts</h2>
+      <div class="cols">
+        <div><h4>Extruder</h4><p>Grips the filament and pushes it toward the nozzle.</p></div>
+        <div><h4>Hotend and nozzle</h4><p>Melts the filament and squeezes it out in a thin line. Most nozzles are 0.4 mm.</p></div>
+        <div><h4>Bed</h4><p>The flat plate the print sticks to. Usually heated, often covered with a textured or smooth sheet.</p></div>
+        <div><h4>Frame and motors</h4><p>Move the nozzle and bed so the plastic lands in the right place.</p></div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <h2>Step by step</h2>
+      <ol class="steps">
+        <li><div><h3>Load the filament</h3><p>Heat the nozzle using the printer's "load filament" option or its PLA preset. Cut the end of the filament at an angle, feed it in until plastic flows cleanly out of the nozzle, then pull the stringy bit away with tweezers.</p></div></li>
+        <li><div><h3>Clean the bed</h3><p>Wipe the bed with isopropyl alcohol. Skin oil is the most common reason prints don't stick, so hold the sheet by its edges. If prints still won't stick, wash a textured sheet with warm water and dish soap.</p></div></li>
+        <li><div><h3>Level the bed</h3><p>If your printer has auto-leveling, run it. If not, heat the bed, move the nozzle to each corner and adjust the knobs until a sheet of printer paper slides under the nozzle with a slight drag. Then check the corners again; adjusting one changes the others.</p></div></li>
+        <li><div><h3>Slice the model</h3><p>Open the model in your slicer, pick your exact printer and the PLA profile, and leave the default settings alone for now. Place the model flat in the middle of the bed, slice it, and check the preview. Then send the file to the printer over the network, USB or an SD card.</p></div></li>
+        <li><div><h3>Watch the first layer</h3><p>Stay with the printer for the first few minutes. If the first layer looks wrong, stop the print, fix it, and start again. A bad first layer never gets better. See the guide below.</p></div></li>
+        <li><div><h3>Remove the print</h3><p>Let the bed cool down. Most PLA prints pop off a cool bed on their own, or when you flex the plate. Don't pry with a knife on a bed you can't remove; you'll scratch the surface or cut yourself.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="first-layer">
+      <h2>Read the first layer</h2>
+      <p>The distance between the nozzle and the bed for the first layer is called the <b>Z offset</b>. It should be about as thick as a sheet of paper. Look closely at the lines as they go down:</p>
+      <figure class="fig">
+        <div class="layers">
+          <div>
+            <svg viewBox="0 0 200 90" aria-hidden="true"><rect x="0" y="66" width="200" height="24" fill="#8a8a85"/><rect x="0" y="66" width="200" height="3" fill="#b9b8b3"/>
+              <g fill="#ff5b1f"><circle cx="30" cy="52" r="13"/><circle cx="72" cy="52" r="13"/><circle cx="114" cy="52" r="13"/><circle cx="156" cy="52" r="13"/></g>
+              <g fill="#ffb08f"><circle cx="26" cy="47" r="4"/><circle cx="68" cy="47" r="4"/><circle cx="110" cy="47" r="4"/><circle cx="152" cy="47" r="4"/></g></svg>
+            <h4>Too high</h4><p>Round lines with gaps between them. They curl up or don't stick. Lower the nozzle.</p>
+          </div>
+          <div class="ok">
+            <svg viewBox="0 0 200 90" aria-hidden="true"><rect x="0" y="66" width="200" height="24" fill="#8a8a85"/><rect x="0" y="66" width="200" height="3" fill="#b9b8b3"/>
+              <g fill="#ff5b1f"><ellipse cx="30" cy="57" rx="22" ry="9"/><ellipse cx="72" cy="57" rx="22" ry="9"/><ellipse cx="114" cy="57" rx="22" ry="9"/><ellipse cx="156" cy="57" rx="22" ry="9"/><ellipse cx="190" cy="57" rx="14" ry="9"/></g>
+              <g fill="#ffb08f"><ellipse cx="26" cy="53" rx="9" ry="3"/><ellipse cx="68" cy="53" rx="9" ry="3"/><ellipse cx="110" cy="53" rx="9" ry="3"/><ellipse cx="152" cy="53" rx="9" ry="3"/></g></svg>
+            <h4>Just right</h4><p>Slightly flattened lines that touch and form a smooth, solid sheet.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 200 90" aria-hidden="true"><rect x="0" y="66" width="200" height="24" fill="#8a8a85"/><rect x="0" y="66" width="200" height="3" fill="#b9b8b3"/>
+              <path d="M0 66 V61 q10 -10 21 0 q11 -10 21 0 q10 -10 21 0 q11 -10 21 0 q10 -10 21 0 q11 -10 21 0 q10 -10 21 0 q11 -10 21 0 q10 -10 21 0 q6 -6 11 -2 V66z" fill="#ff5b1f"/></svg>
+            <h4>Too low</h4><p>Very thin, see-through or rough with ridges. The nozzle may scrape. Raise the nozzle.</p>
+          </div>
+        </div>
+        <figcaption>Cross-section of first-layer lines on the bed, seen from the front.</figcaption>
+      </figure>
+      <p>Most printers let you adjust the Z offset while printing, from the screen or the app. Change it in small steps, about 0.02 to 0.05 mm at a time, and watch the next lines.</p>
+    </section>
+
+    <section id="settings">
+      <h2>Settings that matter first</h2>
+      <p>Start with your slicer's profile for your printer. These are typical values for PLA with a standard 0.4 mm nozzle; check the label on your filament spool for its exact range.</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Setting</th><th>Typical for PLA</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Nozzle temperature</td><td>About 190–220 °C</td><td>Too cold: weak, under-filled lines. Too hot: stringing and blobs.</td></tr>
+          <tr><td>Bed temperature</td><td>About 50–65 °C</td><td>Helps the first layer stick and stops corners from lifting.</td></tr>
+          <tr><td>Layer height</td><td>0.2 mm</td><td>Thinner looks smoother but takes longer. Keep it under about three-quarters of the nozzle width.</td></tr>
+          <tr><td>Walls</td><td>2–3</td><td>The outer shells. More walls make a stronger part than more infill.</td></tr>
+          <tr><td>Infill</td><td>15–20%</td><td>The pattern inside. Decorative prints need little; functional parts need more.</td></tr>
+          <tr><td>First layer speed</td><td>Slow, often 20–30 mm/s</td><td>Slower gives the plastic time to stick.</td></tr>
+          <tr><td>Supports</td><td>Off for your first model</td><td>Only needed for parts that hang in mid-air.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Problem</th><th>Likely cause</th><th>Try this</th></tr></thead>
+        <tbody>
+          <tr><td>Print won't stick</td><td>Dirty bed, nozzle too high, bed too cold</td><td>Clean with alcohol or soap and water, lower the Z offset, check the bed temperature, add a brim.</td></tr>
+          <tr><td>"Spaghetti" mess</td><td>The print came loose partway through</td><td>Fix the first layer, use a brim for small or tall parts, and stop the print as soon as you see it.</td></tr>
+          <tr><td>Corners lift (warping)</td><td>Plastic shrinks as it cools</td><td>Use a brim, keep drafts and fans away from the printer, and clean the bed.</td></tr>
+          <tr><td>Thin strings between parts</td><td>Too hot, or damp filament</td><td>Lower the temperature by 5 °C, check retraction settings, and dry the filament.</td></tr>
+          <tr><td>Gaps or weak, thin walls</td><td>Partial clog, too cold, tangled spool</td><td>Raise the temperature by 5 °C, check the spool turns freely, and clean or change the nozzle.</td></tr>
+          <tr><td>Nozzle scraping the print</td><td>Nozzle too low, or parts curling up</td><td>Raise the Z offset and check for warping.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tip">Change one setting at a time, and write down what you changed. Otherwise you'll never know which fix worked.</p>
+    </section>
+
+    <section id="safety">
+      <h2>Stay safe</h2>
+      <ul>
+        <li><b>The nozzle and bed get hot</b>, often over 200 °C and 60 °C. Don't touch them while the printer is on or cooling.</li>
+        <li><b>Stay nearby for your first prints</b>, and don't leave a printer running unattended until you trust it and your space allows it.</li>
+        <li><b>Ventilate the room.</b> Printers release fine particles and fumes, more with ABS and ASA than with PLA. A ventilated room or an enclosure with a filter helps.</li>
+        <li><b>Keep the area clear</b> of paper and other things that could catch fire, and keep a smoke detector in the room.</li>
+      </ul>
+    </section>
+
+    <div class="next">
+      <a href="../index.html#3d-printing"><small>More on 3D printing</small><span>All 3D printing guides</span></a>
+      <a href="start-a-makerspace.html"><small>Next guide</small><span>Start a makerspace</span></a>
+    </div>
+  </article>
+</div>
+
+<footer class="wrap" style="margin-top:48px">
+  <div class="base"><h2>Haus of Makers</h2><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
+</footer>
+<script src="../js/art.js"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>

@@ -9,79 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ededeb,#161615);--ink:light-dark(#1b1b1a,#ecebe6);--mute:light-dark(#5c5b57,#a9a8a2);
---rule:light-dark(#1b1b1a,#5a5955);--hair:light-dark(#b9b8b3,#3a3936);--acc:#ff5b1f;--paper:light-dark(#f7f6f3,#1f1f1d);
---d:"Marcellus","Optima","Candara",serif;--s:"Archivo Narrow","Arial Narrow",sans-serif;--i:"Cormorant Garamond",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--s);overflow-x:clip}
-a{color:inherit;text-decoration:none}
-img,svg{max-width:100%;display:block}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-h1,h2,h3{font-family:var(--d);font-weight:400;margin:0;line-height:1.05}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-
-/* masthead */
-.mast{text-align:center;padding:clamp(22px,4vw,44px) 0 clamp(14px,2.4vw,28px)}
-.mast h1{font-size:clamp(40px,10.4vw,128px);letter-spacing:.01em;text-transform:uppercase;line-height:.95}
-.mast p{margin:10px 0 0;font:italic 500 clamp(18px,2vw,22px)/1.2 var(--i);color:var(--mute)}
-
-/* nav */
-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid var(--rule);margin-bottom:28px}
-nav a,nav label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px 8px;font-size:14px;text-transform:uppercase;line-height:1.2}
-nav>*+*{border-left:1px solid var(--rule)}
-nav a:hover{background:var(--ink);color:var(--bg)}
-nav a[aria-current]{background:var(--acc);color:#fff}
-nav input{width:100%;border:0;background:none;color:var(--ink);font:italic 500 18px var(--i);text-align:center;padding:10px 4px;min-height:44px}
-nav input::placeholder{color:var(--mute)}
-@media(max-width:760px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav>*:nth-child(4){border-left:0}nav>*:nth-child(n+4){border-top:1px solid var(--rule)}}
-
-/* cards */
-.art{border-radius:0;overflow:hidden;width:100%}
-.art svg{width:100%;height:100%}
-.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;text-transform:uppercase;color:var(--mute)}
-.meta b{font-weight:500;color:var(--ink)}
-.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
-.lead article{padding:0 clamp(12px,2vw,24px) 28px}
-.lead article:first-child{padding-left:0}.lead article+article{border-left:1px solid var(--rule);padding-right:0}
-.lead .art{aspect-ratio:5/4}
-.lead h2{font-size:clamp(32px,4.2vw,52px);text-transform:uppercase;margin:18px 0 12px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
-.lead p{margin:0 0 14px;max-width:62ch;font-size:17px}
-@media(max-width:720px){.lead{grid-template-columns:minmax(0,1fr)}.lead article,.lead article+article{padding-inline:0;border-left:0}.lead article+article{border-top:1px solid var(--rule);padding-top:20px}}
-
-.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:18px 0 16px}
-.sec h2{font-size:clamp(28px,3.4vw,40px);text-transform:uppercase}
-.sec span{font:italic 500 18px var(--i);color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));border-top:1px solid var(--hair)}
-.card{padding:16px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;flex-direction:column;gap:12px}
-.card .art{aspect-ratio:4/3}
-.card h3{font-size:24px;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;border-bottom:1px solid var(--rule);padding-bottom:10px}
-.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
-.card:hover h3,.lead article:hover h2{color:var(--acc)}
-.empty{padding:40px 0;font:italic 500 22px var(--i);color:var(--mute)}
-.note{font-size:13px;color:var(--mute);margin:10px 0 0}
-
-/* footer */
-footer{border-top:1px solid var(--rule)}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:0}
-.fgrid>*{padding:28px clamp(12px,2vw,24px)}
-.fgrid>*:first-child{padding-left:0}.fgrid>*+*{border-left:1px solid var(--rule)}
-.fgrid h3{font-size:26px;text-transform:uppercase;margin-bottom:10px}
-.fgrid ul{list-style:none;margin:0;padding:0}
-.fgrid li a{display:block;padding:6px 0;text-transform:uppercase;font-size:14px}
-.fgrid li a:hover{color:var(--acc)}
-form{display:flex;border:1px solid var(--rule);margin-top:12px}
-form input{flex:1;border:0;background:var(--paper);color:var(--ink);font:16px var(--s);padding:12px;min-height:44px}
-form button{border:0;border-left:1px solid var(--rule);background:var(--ink);color:var(--bg);font:500 14px var(--s);text-transform:uppercase;padding:0 18px;cursor:pointer}
-form button:hover{background:var(--acc);color:#fff}
-.base{border-top:1px solid var(--rule);text-align:center;padding:22px 0 30px}
-.base h2{font-size:clamp(32px,6vw,64px);text-transform:uppercase}
-.base p{font-size:13px;color:var(--mute);margin:8px 0 0}
-@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}.fgrid>*{padding-inline:0}.fgrid>*+*{border-left:0;border-top:1px solid var(--rule)}}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <div class="wrap">
@@ -100,7 +28,7 @@ form button:hover{background:var(--acc);color:#fff}
 
   <div class="sec"><h2 id="gt">Latest guides</h2><span id="gc"></span></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Sample articles to show the layout — swap in your own guides.</p>
+  <p class="note">Guides marked “coming soon” are being written now.</p>
 </div>
 
 <footer class="wrap" style="margin-top:48px">
@@ -117,98 +45,48 @@ form button:hover{background:var(--acc);color:#fff}
   <div class="base"><h2>Haus of Makers</h2><p>© 2026 Haus of Makers · Made for people who make things</p></div>
 </footer>
 
+<script src="js/art.js"></script>
 <script>
 {
-// ---------- illustrations (viewBox 400x300) ----------
-const sh=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="10" fill="#000" opacity=".16"/>`;
-const I={
-printer:(bg='#ff5b1f')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="232" width="400" height="68" fill="#000" opacity=".12"/>${sh(200,262,140)}
-<rect x="88" y="40" width="224" height="222" rx="6" fill="#2b2b29"/><rect x="88" y="40" width="12" height="222" fill="#3d3d3a"/><rect x="104" y="56" width="192" height="182" fill="#151514"/>
-<rect x="104" y="56" width="192" height="182" fill="url(#gl)" opacity=".35"/><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<rect x="110" y="88" width="180" height="8" fill="#9a9a95"/><rect x="176" y="80" width="40" height="34" rx="3" fill="#e6e5df"/><rect x="176" y="80" width="40" height="8" fill="#fff"/><path d="M190 114h12l-6 10z" fill="#c9c8c2"/>
-<rect x="122" y="214" width="156" height="10" fill="#c9c8c2"/><rect x="122" y="214" width="156" height="3" fill="#fff"/>
-${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${178-Math.sin(i/2.5)*8}" y="${206-i*9}" width="${44+Math.sin(i/2.5)*16}" height="8" rx="3" fill="#ff7a45"/><rect x="${178-Math.sin(i/2.5)*8}" y="${206-i*9}" width="${44+Math.sin(i/2.5)*16}" height="2.5" fill="#ffb08f"/>`).join('')}
-<circle cx="336" cy="120" r="44" fill="#e9e6dd"/><circle cx="336" cy="120" r="34" fill="#ff7a45"/><circle cx="336" cy="120" r="12" fill="#e9e6dd"/><circle cx="336" cy="120" r="5" fill="#2b2b29"/><path d="M300 140 Q250 60 216 84" stroke="#ff7a45" stroke-width="3" fill="none"/>
-<rect x="120" y="248" width="60" height="6" rx="2" fill="#5a5a55"/></svg>`,
-laser:(bg='#8fb4cc')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="220" width="400" height="80" fill="#000" opacity=".1"/>${sh(200,250,170)}
-<path d="M40 150h320v90H40z" fill="#e8e7e1"/><path d="M40 150h320v10H40z" fill="#fff"/><rect x="40" y="226" width="320" height="14" fill="#c4c3bc"/>
-<path d="M56 150 L84 70 h232 l28 80z" fill="#ff5b1f" opacity=".72"/><path d="M84 70h232l4 10H82z" fill="#ffd2bf" opacity=".9"/>
-<path d="M70 150h260l-14-40H84z" fill="#2b2b29"/>${Array.from({length:22},(_,i)=>`<line x1="${92+i*10.6}" y1="112" x2="${82+i*11.4}" y2="148" stroke="#4a4a46" stroke-width="1.2"/>`).join('')}
-<rect x="150" y="120" width="96" height="22" fill="#d8c3a0"/><circle cx="178" cy="131" r="6" fill="#2b2b29"/><rect x="200" y="126" width="30" height="10" fill="#2b2b29"/>
-<rect x="196" y="78" width="18" height="18" fill="#3a3a37"/><line x1="205" y1="96" x2="214" y2="130" stroke="#ff2a2a" stroke-width="2.5"/><circle cx="214" cy="131" r="4" fill="#fff"/>
-<rect x="290" y="186" width="52" height="24" rx="2" fill="#2b2b29"/><circle cx="302" cy="198" r="5" fill="#ff5b1f"/><rect x="314" y="193" width="22" height="10" fill="#8fb4cc"/></svg>`,
-pegboard:(bg='#d8cbb3')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>
-<rect x="30" y="20" width="340" height="200" fill="#c4a77a"/>${Array.from({length:17*10},(_,k)=>`<circle cx="${45+(k%17)*19}" cy="${32+Math.floor(k/17)*19.5}" r="2" fill="#8a6f47"/>`).join('')}
-<rect x="66" y="44" width="10" height="110" rx="3" fill="#7a4f2a"/><rect x="50" y="40" width="42" height="18" rx="3" fill="#2b2b29"/>
-<path d="M130 50 l12 0 l4 70 l-20 0z" fill="#ff5b1f"/><rect x="128" y="118" width="22" height="40" rx="4" fill="#2b2b29"/>
-<path d="M190 46 q-14 40 -4 100 h10 q-6 -50 6 -100z" fill="#55554f"/><path d="M220 46 q14 40 4 100 h-10 q6 -50 -6 -100z" fill="#6c6c66"/><circle cx="205" cy="60" r="7" fill="#33332f"/>
-<rect x="262" y="40" width="12" height="120" fill="#a0a09a"/><path d="M256 40h24v22h-24z" fill="#a0a09a"/><path d="M262 48h12v8h-12z" fill="#c4a77a"/>
-<rect x="306" y="56" width="40" height="40" rx="20" fill="none" stroke="#2b2b29" stroke-width="7"/><rect x="300" y="120" width="52" height="40" fill="#ff5b1f"/><rect x="300" y="120" width="52" height="6" fill="#ff8a5c"/>
-<rect y="220" width="400" height="80" fill="#9b7b50"/><rect y="220" width="400" height="10" fill="#b8956a"/><rect x="60" y="196" width="90" height="24" fill="#2b2b29"/><rect x="250" y="206" width="40" height="14" fill="#ff5b1f"/></svg>`,
-spools:(bg='#262624')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="224" width="400" height="76" fill="#fff" opacity=".05"/>
-${[['#ff5b1f',90],['#ece9e0',200],['#8fb4cc',310]].map(([c,x])=>`${sh(x,246,64)}<circle cx="${x}" cy="160" r="70" fill="#3b3b38"/><circle cx="${x}" cy="160" r="62" fill="${c}"/>${[50,40,30].map(r=>`<circle cx="${x}" cy="160" r="${r}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>`).join('')}<circle cx="${x}" cy="160" r="22" fill="#3b3b38"/><circle cx="${x}" cy="160" r="12" fill="${bg}"/>`).join('')}
-<text x="90" y="268" fill="#ece9e0" font-family="Archivo Narrow,sans-serif" font-size="16" text-anchor="middle">PLA</text><text x="200" y="268" fill="#ece9e0" font-family="Archivo Narrow,sans-serif" font-size="16" text-anchor="middle">PETG</text><text x="310" y="268" fill="#ece9e0" font-family="Archivo Narrow,sans-serif" font-size="16" text-anchor="middle">TPU</text></svg>`,
-plan:(bg='#f2efe8')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>
-<g fill="none" stroke="#2b2b29" stroke-width="5"><path d="M30 30h340v240H30z"/><path d="M180 30v110M180 170v100M30 160h110M260 160h110M260 160v40M260 230v40"/></g>
-<rect x="34" y="34" width="144" height="124" fill="#d8cbb3"/><rect x="182" y="34" width="184" height="124" fill="#8fb4cc" opacity=".55"/><rect x="34" y="162" width="144" height="104" fill="#ff5b1f" opacity=".85"/><rect x="262" y="162" width="104" height="104" fill="#e3e0d7"/>
-${[[60,70],[110,70],[60,112]].map(([x,y])=>`<rect x="${x}" y="${y}" width="36" height="22" fill="#9b7b50"/>`).join('')}${[[200,60],[260,60],[320,60]].map(([x,y])=>`<rect x="${x}" y="${y}" width="40" height="28" fill="#2b2b29"/>`).join('')}
-${[[52,190],[96,190],[52,226],[96,226]].map(([x,y])=>`<rect x="${x}" y="${y}" width="28" height="24" fill="#2b2b29"/>`).join('')}${[0,1,2].map(i=>`<rect x="${276+i*28}" y="190" width="18" height="60" fill="#c4c3bc"/>`).join('')}
-<g font-family="Archivo Narrow,sans-serif" font-size="15" fill="#1b1b1a"><text x="44" y="56">Wood shop</text><text x="194" y="122">Laser bay</text><text x="44" y="182" fill="#fff">3D printing</text><text x="274" y="182">Classroom</text></g>
-<path d="M180 140 a30 30 0 0 1 30 30" fill="none" stroke="#2b2b29" stroke-width="1.5" stroke-dasharray="4 3"/></svg>`,
-solder:(bg='#e9dcc4')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>${sh(190,240,150)}
-<rect x="60" y="120" width="250" height="110" rx="6" fill="#1f3a5a"/><rect x="60" y="120" width="250" height="8" rx="4" fill="#3a5f86"/>
-${Array.from({length:12},(_,i)=>`<path d="M${80+i*18} 150v40h${i%2?20:-10}" stroke="#d6b26a" stroke-width="2" fill="none"/>`).join('')}
-<rect x="150" y="150" width="70" height="44" fill="#111"/>${[0,1,2,3,4,5].map(i=>`<rect x="${154+i*11}" y="144" width="4" height="6" fill="#bbb"/><rect x="${154+i*11}" y="194" width="4" height="6" fill="#bbb"/>`).join('')}
-<rect x="240" y="150" width="34" height="14" rx="7" fill="#d8cbb3"/><rect x="250" y="150" width="4" height="14" fill="#ff5b1f"/><rect x="258" y="150" width="4" height="14" fill="#2b2b29"/>
-<g transform="rotate(-32 290 110)"><rect x="240" y="100" width="120" height="22" rx="11" fill="#ff5b1f"/><rect x="200" y="106" width="44" height="10" fill="#b9b8b3"/><path d="M170 111 l30 -4 v8z" fill="#8a8a85"/></g>
-<path d="M190 178 q-10 -40 10 -70 q16 -20 4 -50" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/></svg>`,
-card:(bg='#ff5b1f')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>${sh(200,246,130)}
-<g transform="rotate(-6 200 150)"><rect x="80" y="70" width="240" height="150" rx="12" fill="#f7f6f3"/><rect x="80" y="70" width="240" height="40" rx="12" fill="#1b1b1a"/><rect x="80" y="96" width="240" height="14" fill="#1b1b1a"/>
-<text x="100" y="97" fill="#f7f6f3" font-family="Marcellus,serif" font-size="18">HAUS OF MAKERS</text><circle cx="130" cy="160" r="26" fill="#d8cbb3"/><circle cx="130" cy="152" r="10" fill="#9b7b50"/><path d="M110 178 q20 -22 40 0" fill="#9b7b50"/>
-<rect x="172" y="138" width="110" height="10" fill="#1b1b1a"/><rect x="172" y="158" width="80" height="8" fill="#b9b8b3"/>${['#ff5b1f','#8fb4cc','#2b2b29'].map((c,i)=>`<rect x="${172+i*36}" y="180" width="30" height="16" rx="8" fill="${c}"/>`).join('')}</g></svg>`,
-cnc:(bg='#cfd7d9')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>${sh(200,256,170)}
-<rect x="40" y="200" width="320" height="50" fill="#2b2b29"/><rect x="60" y="180" width="280" height="22" fill="#d8b98a"/><rect x="60" y="180" width="280" height="4" fill="#ecd5ae"/>
-<path d="M120 188 q40 -10 70 0 t70 0" stroke="#9b7b50" stroke-width="3" fill="none"/><rect x="50" y="60" width="20" height="140" fill="#9a9a95"/><rect x="330" y="60" width="20" height="140" fill="#9a9a95"/>
-<rect x="50" y="56" width="300" height="24" fill="#3a3a37"/><rect x="190" y="70" width="44" height="70" fill="#ff5b1f"/><rect x="190" y="70" width="8" height="70" fill="#ff8a5c"/><rect x="206" y="140" width="12" height="20" fill="#b9b8b3"/><path d="M208 160h8l-4 18z" fill="#6c6c66"/>
-${[0,1,2,3,4].map(i=>`<circle cx="${236+i*9}" cy="${176-i*6}" r="2.5" fill="#ecd5ae"/>`).join('')}</svg>`
-};
-
+const I=window.HOM_ART;
 // ---------- content ----------
 const CAT={'run-a-space':'Run a makerspace','3d-printing':'3D printing','laser-cutting':'Laser cutting','shop-tools':'Electronics & tools'};
 const A=[
-{t:'How to start a makerspace from zero',c:'run-a-space',k:'Guide',d:'Dec 10, 2026',i:'plan',x:'Find your first ten members, pick a space you can afford, and choose the three machines that earn their floor space before you buy anything else.',lead:1},
-{t:'Your first 3D print, start to finish',c:'3d-printing',k:'Beginner',d:'Dec 6, 2026',i:'printer',x:'Level the bed, slice a test model, and learn to read a first layer — the single most useful skill on any FDM printer.',lead:1},
-{t:'Laser cutter kerf, explained',c:'laser-cutting',k:'Technique',d:'Dec 2, 2026',i:'laser',bg:'#262624',x:'Why your press-fit joints are loose, and how to measure and compensate for kerf in any design tool.',feat:1},
-{t:'PLA, PETG or TPU?',c:'3d-printing',k:'Materials',d:'Nov 28, 2026',i:'spools',x:'A plain comparison of the three filaments most shops stock: strength, heat, flexibility and how hard each is to print.',feat:1},
-{t:'Membership models that keep the lights on',c:'run-a-space',k:'Operations',d:'Nov 24, 2026',i:'card',x:'Monthly, day-pass, studio rental and sponsor tiers — how to mix them so rent is covered without pricing out beginners.',feat:1},
-{t:'Writing a safety and sign-off policy',c:'run-a-space',k:'Safety',d:'Nov 19, 2026',i:'pegboard',bg:'#ff5b1f',x:'Which machines need a checkout, who can grant one, and how to track sign-offs without a spreadsheet nobody updates.'},
-{t:'Soldering basics for your first kit',c:'shop-tools',k:'Beginner',d:'Nov 15, 2026',i:'solder',x:'Tip temperature, flux, and the shape of a good joint. Everything you need to finish a through-hole kit cleanly.',feat:1},
-{t:'Diode or CO₂: choosing a laser',c:'laser-cutting',k:'Buying guide',d:'Nov 11, 2026',i:'laser',x:'What each laser type can cut and engrave, ventilation needs, and the questions to ask before you buy for a shared shop.'},
-{t:'Organizing a pegboard tool wall',c:'shop-tools',k:'Shop setup',d:'Nov 7, 2026',i:'pegboard',x:'Shadow boards, labels and a reset routine that keeps hand tools where the next person expects them.'},
-{t:'Desktop CNC for wood signs',c:'shop-tools',k:'Project',d:'Nov 3, 2026',i:'cnc',x:'Workholding, bit choice and feeds and speeds for a carved sign on a small CNC router.'},
-{t:'Supports, bridges and overhangs',c:'3d-printing',k:'Technique',d:'Oct 30, 2026',i:'printer',bg:'#8fb4cc',x:'When a model needs supports, how to orient it so it doesn’t, and settings that make supports peel off cleanly.'},
-{t:'Laying out a small makerspace',c:'run-a-space',k:'Space planning',d:'Oct 26, 2026',i:'plan',bg:'#d8cbb3',x:'Separate the dusty from the clean, give the laser an exhaust path, and keep a classroom corner free of machine noise.'},
-{t:'Engraving photos on wood and slate',c:'laser-cutting',k:'Project',d:'Oct 22, 2026',i:'laser',bg:'#d8cbb3',x:'Dithering, line interval and test grids for crisp photo engraving on common materials.'}
+{t:'How to start a makerspace from zero',c:'run-a-space',k:'Guide',d:'Dec 14, 2026',u:'guides/start-a-makerspace.html',i:'plan',x:'Gather your people first, pick a structure and a space that can take the power and the fumes, then buy the few machines that earn their floor space.',lead:1},
+{t:'Your first 3D print, start to finish',c:'3d-printing',k:'Beginner',d:'Dec 14, 2026',u:'guides/first-3d-print.html',i:'printer',x:'Level the bed, slice a test model, and learn to read a first layer — the single most useful skill on any FDM printer.',lead:1},
+{t:'Laser cutter kerf, explained',c:'laser-cutting',k:'Technique',d:'Coming soon',i:'laser',bg:'#262624',x:'Why your press-fit joints are loose, and how to measure and compensate for kerf in any design tool.',feat:1},
+{t:'PLA, PETG or TPU?',c:'3d-printing',k:'Materials',d:'Coming soon',i:'spools',x:'A plain comparison of the three filaments most shops stock: strength, heat, flexibility and how hard each is to print.',feat:1},
+{t:'Membership models that keep the lights on',c:'run-a-space',k:'Operations',d:'Coming soon',i:'card',x:'Monthly, day-pass, studio rental and sponsor tiers — how to mix them so rent is covered without pricing out beginners.',feat:1},
+{t:'Writing a safety and sign-off policy',c:'run-a-space',k:'Safety',d:'Coming soon',i:'pegboard',bg:'#ff5b1f',x:'Which machines need a checkout, who can grant one, and how to track sign-offs without a spreadsheet nobody updates.'},
+{t:'Soldering basics for your first kit',c:'shop-tools',k:'Beginner',d:'Coming soon',i:'solder',x:'Tip temperature, flux, and the shape of a good joint. Everything you need to finish a through-hole kit cleanly.',feat:1},
+{t:'Diode or CO₂: choosing a laser',c:'laser-cutting',k:'Buying guide',d:'Coming soon',i:'laser',x:'What each laser type can cut and engrave, ventilation needs, and the questions to ask before you buy for a shared shop.'},
+{t:'Organizing a pegboard tool wall',c:'shop-tools',k:'Shop setup',d:'Coming soon',i:'pegboard',x:'Shadow boards, labels and a reset routine that keeps hand tools where the next person expects them.'},
+{t:'Desktop CNC for wood signs',c:'shop-tools',k:'Project',d:'Coming soon',i:'cnc',x:'Workholding, bit choice and feeds and speeds for a carved sign on a small CNC router.'},
+{t:'Supports, bridges and overhangs',c:'3d-printing',k:'Technique',d:'Coming soon',i:'printer',bg:'#8fb4cc',x:'When a model needs supports, how to orient it so it doesn’t, and settings that make supports peel off cleanly.'},
+{t:'Laying out a small makerspace',c:'run-a-space',k:'Space planning',d:'Coming soon',i:'plan',bg:'#d8cbb3',x:'Separate the dusty from the clean, give the laser an exhaust path, and keep a classroom corner free of machine noise.'},
+{t:'Engraving photos on wood and slate',c:'laser-cutting',k:'Project',d:'Coming soon',i:'laser',bg:'#d8cbb3',x:'Dithering, line interval and test grids for crisp photo engraving on common materials.'}
 ];
 const art=(a)=>`<div class="art">${I[a.i](a.bg)}</div>`;
+const wrap=(a,h)=>a.u?`<a href="${a.u}">${h}</a>`:h;
 const meta=(a)=>`<div class="meta"><span><b>${CAT[a.c]}</b> | ${a.k}</span><span>${a.d}</span></div>`;
 
 const lead=document.getElementById('lead'),grid=document.getElementById('grid'),q=document.getElementById('q');
 function render(){
   const h=location.hash.slice(1),cat=CAT[h]?h:'all',s=q.value.trim().toLowerCase();
   document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+cat?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  let list=A.filter(a=>(cat==='all'||a.c===cat)&&(!s||(a.t+' '+a.x+' '+a.k+' '+CAT[a.c]).toLowerCase().includes(s)));
+  let list=A.slice().sort((x,y)=>!!y.u-!!x.u).filter(a=>(cat==='all'||a.c===cat)&&(!s||(a.t+' '+a.x+' '+a.k+' '+CAT[a.c]).toLowerCase().includes(s)));
   const showLead=cat==='all'&&!s;
   lead.style.display=showLead?'':'none';
-  if(showLead){lead.innerHTML=A.filter(a=>a.lead).map(a=>`<article>${art(a)}<h2>${a.t}</h2><p>${a.x}</p>${meta(a)}</article>`).join('');list=list.filter(a=>!a.lead)}
-  document.getElementById('gt').textContent=s?'Search results':cat==='all'?'Latest guides':CAT[cat];
+  if(showLead){lead.innerHTML=A.filter(a=>a.lead).map(a=>`<article>${wrap(a,`${art(a)}<h2>${a.t}</h2><p>${a.x}</p>${meta(a)}`)}</article>`).join('');list=list.filter(a=>!a.lead)}
+  document.getElementById('gt').textContent=s?'Search results':cat==='all'?'All guides':CAT[cat];
   document.getElementById('gc').textContent=list.length+(list.length===1?' guide':' guides');
-  grid.innerHTML=list.length?list.map(a=>`<article class="card">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</article>`).join(''):`<p class="empty">Nothing yet for “${s.replace(/[&<>"']/g,'')}”. Try “laser” or “filament”.</p>`;
+  grid.innerHTML=list.length?list.map(a=>a.u?`<a class="card" href="${a.u}">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</a>`:`<article class="card soon">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</article>`).join(''):`<p class="empty">Nothing yet for “${s.replace(/[&<>"']/g,'')}”. Try “laser” or “filament”.</p>`;
 }
 window.addEventListener('hashchange',()=>{render();if(CAT[location.hash.slice(1)]||location.hash==='#all')document.getElementById('nav').scrollIntoView()});
 q.addEventListener('input',render);
 document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nmsg').textContent='Thanks — signups aren’t connected yet, so nothing was sent.'});
 render();
+if(location.hash==='#search')q.focus();
 }
 </script>
 </body>

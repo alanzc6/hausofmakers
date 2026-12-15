@@ -6,7 +6,13 @@ Haus of Makers is a resource library about makerspaces. It has guides on startin
 
 ## What's here
 
-The whole site is one static page, `index.html`. It has no build step and no dependencies apart from Google Fonts.
+A plain static site with no build step and no dependencies apart from Google Fonts:
+
+- `index.html`: the homepage
+- `guides/`: one page per guide
+- `css/site.css`: shared styles
+- `js/art.js`: the illustrations, drawn in SVG
+- `CNAME`: the custom domain, hausofmakers.com
 
 - **Masthead and topic navigation.** The menu filters the guides by topic (run a makerspace, 3D printing, laser cutting, electronics and tools). The URL hash changes with it, for example `#3d-printing`.
 - **Search.** Filters the guides as you type.
@@ -14,7 +20,7 @@ The whole site is one static page, `index.html`. It has no build step and no dep
 - **Footer.** Has a newsletter signup form. The form isn't connected to an email service yet.
 - **Light and dark mode.** Follows the visitor's system setting.
 
-The guides are sample content for now. You edit them in the `A` array near the bottom of `index.html`.
+The homepage list of guides is the `A` array near the bottom of `index.html`. A guide with a `u` field links to its page; the rest show as coming soon.
 
 ## Run it locally
 
