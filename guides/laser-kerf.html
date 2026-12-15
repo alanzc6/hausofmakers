@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser cutter kerf, explained · Haus of Makers</title>
+<meta name="description" content="What laser cutter kerf is, why it makes parts too small and joints loose, how to measure it with a 10-strip test, a kerf calculator, and how to compensate in your software for snug press-fit joints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261215b">
+<script src="../js/site.js?v=20261215b" defer></script>
+<style>
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+.kd svg{width:100%;height:auto;border:1px solid var(--rule)}
+.kc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule);margin:14px 0}
+.kin{display:grid;gap:12px;padding:16px}
+.kout{background:var(--ink);color:var(--bg);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.kout small{display:block;font-size:12px;text-transform:uppercase;opacity:.75}
+.kout b{font:40px/1 var(--d);font-weight:400;color:var(--acc);font-variant-numeric:tabular-nums}
+.kout p{margin:0;font-size:15px!important;opacity:.9}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;text-transform:uppercase;color:var(--mute)}
+label.f input{font:16px var(--s);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:10px;min-height:44px;width:100%}
+label.f input:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.unit{position:relative}.unit input{padding-right:3.2em}.unit span{position:absolute;right:10px;top:50%;translate:0 -50%;font-size:14px;color:var(--mute);text-transform:none;pointer-events:none}
+@media(max-width:600px){.kc{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting" aria-current="page">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="laser" data-bg="#262624"></div>
+    <div>
+      <div class="meta"><span><b>Laser cutting</b> | Technique</span><span>Dec 14, 2026 · 8 min read</span></div>
+      <h1>Laser cutter kerf, explained</h1>
+      <p class="dek">Your parts come out a hair too small and your joints rattle. That’s kerf. Measure it once, and press-fit parts start snapping together.</p>
+    </div>
+  </header>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li><b>Kerf</b> is the width of material the laser burns away. It’s often around 0.1–0.3 mm.</li>
+      <li>Because of it, outside edges come out smaller and holes come out bigger than you drew them.</li>
+      <li>Measure your kerf with a quick test cut: 10 strips, one measurement, one sum.</li>
+      <li>Offset your cut lines by half the kerf, or enter it in your software or box generator.</li>
+      <li>Re-measure when you change material, thickness, lens or focus.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#what">What it is</a><a href="#why">Why it matters</a><a href="#measure">Measure it</a><a href="#calc">Calculator</a><a href="#fix">Compensate</a><a href="#joints">Press-fit joints</a><a href="#changes">What changes it</a><a href="#safety">Safety</a>
+  </div>
+
+  <article class="body">
+    <section id="what">
+      <h2>What kerf is</h2>
+      <p>A laser doesn’t cut along an infinitely thin line. The beam has width, and it vaporizes a narrow channel of material as it moves. That channel is the <b>kerf</b>. Saws and CNC bits have a kerf too; a laser’s is just much smaller.</p>
+      <p>The beam is also slightly cone-shaped as it passes through the material, so the cut is usually a little wider on one face than the other. In thin sheets you can ignore that; in thicker material you may notice the edges aren’t perfectly square.</p>
+      <figure class="fig">
+        <div class="kd">
+          <svg viewBox="0 0 640 230" role="img" aria-label="Drawing comparing the line you design with the part the laser cuts: the part comes out smaller and the hole comes out larger">
+            <rect x="0" y="0" width="640" height="230" fill="var(--paper)"/>
+            <rect x="60" y="40" width="240" height="150" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>
+            <rect x="68" y="48" width="224" height="134" fill="#f26419" opacity=".9"/>
+            <circle cx="180" cy="115" r="42" fill="var(--paper)"/>
+            <circle cx="180" cy="115" r="34" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>
+            <rect x="60" y="40" width="8" height="150" fill="var(--ink)" opacity=".18"/>
+            <g font-family="Archivo Narrow,sans-serif" font-size="15" fill="var(--ink)">
+              <text x="340" y="58">- - -  the line you drew</text>
+              <rect x="340" y="80" width="22" height="14" fill="#f26419"/><text x="370" y="92">the part you get: smaller all round</text>
+              <circle cx="351" cy="122" r="8" fill="var(--paper)" stroke="var(--ink)"/><text x="370" y="127">holes come out bigger</text>
+              <rect x="340" y="148" width="22" height="14" fill="var(--ink)" opacity=".18"/><text x="370" y="160">half the kerf lost on each edge</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Exaggerated for clarity. Real kerf is a fraction of a millimeter.</figcaption>
+      </figure>
+    </section>
+
+    <section id="why">
+      <h2>Why it matters</h2>
+      <p>The laser follows the center of your line, so half the kerf is lost on each side of every cut. That means:</p>
+      <ul>
+        <li><b>Outside shapes shrink</b> by one full kerf in each direction. A 50 mm square cut with a 0.2 mm kerf comes out about 49.8 mm.</li>
+        <li><b>Holes and slots grow</b> by one full kerf. A 3 mm slot becomes about 3.2 mm.</li>
+        <li><b>Tabs shrink while slots grow</b>, so the gap doubles. Finger joints and press-fit parts that should be snug end up loose.</li>
+      </ul>
+      <p>For a sign or an engraving, none of this matters. For boxes, puzzles, enclosures and anything that slots together, it matters a lot.</p>
+    </section>
+
+    <section id="measure">
+      <h2>Measure your kerf</h2>
+      <p>Measuring one small square works, but the kerf is so small that your calipers can’t see it well. Cutting several strips and measuring them together multiplies the error into something easy to read.</p>
+      <ol class="steps">
+        <li><div><h3>Draw the test</h3><p>Draw a rectangle 100 mm long and 20 mm tall, and divide it into 10 strips 10 mm wide with 9 straight lines. Every line, including the outline, is a cut line.</p></div></li>
+        <li><div><h3>Cut it</h3><p>Use the material and the exact cut settings you’ll use for your project. Kerf changes with both.</p></div></li>
+        <li><div><h3>Push the strips together</h3><p>Lay the 10 strips edge to edge on a flat surface and press them tightly together.</p></div></li>
+        <li><div><h3>Measure the total</h3><p>Measure the total length with digital calipers. It will be a little under 100 mm.</p></div></li>
+        <li><div><h3>Do the sum</h3><p>Kerf = (100 − your measurement) ÷ 10. For example, 98.0 mm measured means a kerf of 0.2 mm. Or use the calculator below.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="calc">
+      <h2>Kerf calculator</h2>
+      <div class="kc">
+        <div class="kin">
+          <label class="f">Designed length<span class="unit"><input id="kd" type="number" inputmode="decimal" min="0" step="any" value="100"><span>mm</span></span></label>
+          <label class="f">Number of strips<input id="kn" type="number" inputmode="numeric" min="1" step="1" value="10"></label>
+          <label class="f">Measured length<span class="unit"><input id="km" type="number" inputmode="decimal" min="0" step="any" value="98"><span>mm</span></span></label>
+        </div>
+        <div class="kout" aria-live="polite">
+          <div><small>Your kerf</small><b id="kk">0.20 mm</b></div>
+          <div><small>Offset each edge by</small><b id="kh">0.10 mm</b></div>
+          <p id="kx">A 50 mm square would come out about 49.80 mm; a 3 mm slot about 3.20 mm.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fix">
+      <h2>Compensate for it</h2>
+      <p>Once you know the kerf, you move every cut line outward by <b>half the kerf</b> (that’s “offset each edge” above), so the laser removes material just outside the shape you want. Holes are offset inward, which makes them smaller.</p>
+      <div class="cols">
+        <div><h4>In your laser software</h4><p>Many laser programs have a kerf or offset setting per layer that does this for you when you cut. Check your software’s cut settings.</p></div>
+        <div><h4>In a vector editor</h4><p>In <a href="../software/">Inkscape</a>, use Path → Outset and Inset, or a dynamic offset, with the step set to half your kerf.</p></div>
+        <div><h4>In a box generator</h4><p>Box generators like <a href="https://festi.info/boxes.py/" target="_blank" rel="noopener">Boxes.py</a> have a kerf or “burn” correction setting. Enter your value and the joints are adjusted for you.</p></div>
+        <div><h4>In CAD</h4><p>Set kerf as a parameter in your design and add it to tab widths. Then one number change refits every joint.</p></div>
+      </div>
+      <p class="tip">Only compensate cuts where fit matters. Engraving, scoring and decorative cuts don’t need it.</p>
+    </section>
+
+    <section id="joints">
+      <h2>Getting press-fit joints right</h2>
+      <ul>
+        <li><b>Measure the sheet, not the label.</b> “3 mm” plywood is often anywhere from about 2.7 to 3.2 mm thick. Use your calipers, and design slots for the real thickness.</li>
+        <li><b>Cut a test comb.</b> Cut a strip with slots in small steps, for example 2.8, 2.9, 3.0, 3.1 and 3.2 mm, and see which one grips a scrap of the same sheet. Use that width.</li>
+        <li><b>Snug, not forced.</b> Plywood and MDF forgive a slightly tight fit. Acrylic is brittle and cracks if a joint is too tight, so aim a little looser.</li>
+        <li><b>Glue still helps.</b> Even a perfect press fit is stronger with a drop of wood glue or the right adhesive for acrylic.</li>
+      </ul>
+    </section>
+
+    <section id="changes">
+      <h2>What changes your kerf</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Change</th><th>Effect on kerf</th></tr></thead>
+        <tbody>
+          <tr><td>Thicker material</td><td>Usually wider, with more taper between the top and bottom faces.</td></tr>
+          <tr><td>More power or slower speed</td><td>Usually wider, as more material burns away.</td></tr>
+          <tr><td>Focus off</td><td>Wider and less clean. Check focus before measuring.</td></tr>
+          <tr><td>Different lens</td><td>Lenses with different focal lengths make a different spot size.</td></tr>
+          <tr><td>Different material</td><td>Acrylic, plywood and MDF each burn differently, even at the same thickness.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Keep a small note of the kerf for each material and setting you use often, taped to the machine or in a shared document for your makerspace.</p>
+    </section>
+
+    <section id="safety">
+      <h2>Stay safe while testing</h2>
+      <ul>
+        <li><b>Never leave a laser running unattended.</b> Test cuts can catch fire too. Keep a CO₂ fire extinguisher nearby.</li>
+        <li><b>Only cut materials you know are safe.</b> Never cut PVC or vinyl; they release toxic, corrosive gas.</li>
+        <li><b>Vent the fumes</b> outside, and keep the lid closed or wear eye protection made for your laser.</li>
+      </ul>
+    </section>
+
+    <div class="next">
+      <a href="../software/"><small>Resource</small><span>Free laser software</span></a>
+      <a href="start-a-makerspace.html"><small>Guide</small><span>Start a makerspace</span></a>
+    </div>
+  </article>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>The shop letter</h3>
+      <p style="margin:0;max-width:44ch">One email a month: a new guide, a machine tip and a makerspace worth visiting.</p>
+      <form id="news"><input id="em" type="email" required placeholder="you@example.com" aria-label="Email address"><button>Subscribe</button></form>
+      <p class="note" id="nmsg">Signups aren’t connected yet.</p>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
+</footer>
+<script src="../js/art.js?v=20261215b"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value);
+function calc(){
+  const d=n('kd'),s=Math.max(1,Math.round(n('kn'))),m=n('km');
+  if(!(d>0)||!(m>0)||m>d){$('kk').textContent='—';$('kh').textContent='—';$('kx').textContent=m>d?'The measured length should be a little smaller than the designed length.':'Enter your measurements.';return}
+  const k=(d-m)/s;
+  $('kk').textContent=k.toFixed(2)+' mm';$('kh').textContent=(k/2).toFixed(2)+' mm';
+  $('kx').textContent=`A 50 mm square would come out about ${(50-k).toFixed(2)} mm; a 3 mm slot about ${(3+k).toFixed(2)} mm.`;
+}
+['kd','kn','km'].forEach(id=>$(id).addEventListener('input',calc));calc();
+}
+</script>
+</body>
+</html>
