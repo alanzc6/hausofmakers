@@ -48,6 +48,13 @@ card:(bg='#ff5b1f')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid s
 <g transform="rotate(-6 200 150)"><rect x="80" y="70" width="240" height="150" rx="12" fill="#f7f6f3"/><rect x="80" y="70" width="240" height="40" rx="12" fill="#1b1b1a"/><rect x="80" y="96" width="240" height="14" fill="#1b1b1a"/>
 <text x="100" y="97" fill="#f7f6f3" font-family="Marcellus,serif" font-size="18">HAUS OF MAKERS</text><circle cx="130" cy="160" r="26" fill="#d8cbb3"/><circle cx="130" cy="152" r="10" fill="#9b7b50"/><path d="M110 178 q20 -22 40 0" fill="#9b7b50"/>
 <rect x="172" y="138" width="110" height="10" fill="#1b1b1a"/><rect x="172" y="158" width="80" height="8" fill="#b9b8b3"/>${['#ff5b1f','#8fb4cc','#2b2b29'].map((c,i)=>`<rect x="${172+i*36}" y="180" width="30" height="16" rx="8" fill="${c}"/>`).join('')}</g></svg>`,
+resin:(bg='#8fb4cc')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="236" width="400" height="64" fill="#000" opacity=".1"/>${sh(200,258,110)}
+<rect x="120" y="190" width="160" height="62" rx="4" fill="#2b2b29"/><rect x="120" y="190" width="160" height="6" fill="#3d3d3a"/><rect x="134" y="208" width="40" height="26" rx="2" fill="#151514"/><rect x="138" y="212" width="32" height="18" fill="#8fb4cc" opacity=".8"/>
+<path d="M128 190 V64 q0 -14 14 -14 h116 q14 0 14 14 V190z" fill="#ff8a3d" opacity=".55"/><path d="M128 190 V64 q0 -14 14 -14 h20 V190z" fill="#fff" opacity=".18"/>
+<rect x="192" y="58" width="16" height="132" fill="#9a9a95"/><rect x="160" y="92" width="80" height="10" fill="#c9c8c2"/><rect x="160" y="92" width="80" height="3" fill="#fff"/>
+<path d="M186 102 h28 l-4 26 q-10 8 -20 0z" fill="#ff5b1f"/><path d="M190 128 q10 18 20 0" fill="#ff5b1f"/><circle cx="200" cy="150" r="9" fill="#ff5b1f"/>
+${[0,1,2,3].map(i=>`<line x1="${190+i*7}" y1="102" x2="${192+i*5}" y2="126" stroke="#ffb08f" stroke-width="1.5"/>`).join('')}
+<rect x="150" y="172" width="100" height="16" fill="#3d3d3a"/><rect x="154" y="174" width="92" height="8" fill="#e0b94a" opacity=".85"/></svg>`,
 cnc:(bg='#cfd7d9')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>${sh(200,256,170)}
 <rect x="40" y="200" width="320" height="50" fill="#2b2b29"/><rect x="60" y="180" width="280" height="22" fill="#d8b98a"/><rect x="60" y="180" width="280" height="4" fill="#ecd5ae"/>
 <path d="M120 188 q40 -10 70 0 t70 0" stroke="#9b7b50" stroke-width="3" fill="none"/><rect x="50" y="60" width="20" height="140" fill="#9a9a95"/><rect x="330" y="60" width="20" height="140" fill="#9a9a95"/>

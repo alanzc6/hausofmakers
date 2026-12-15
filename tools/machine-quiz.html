@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which machine should I buy? · Haus of Makers</title>
+<meta name="description" content="A six-question quiz for new makers: find out whether a 3D printer, resin printer, laser engraver, laser cutter, vinyl cutter, CNC router or soldering kit fits what you want to make, your budget and your space.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+[hidden]{display:none!important}
+.quiz{border-top:1px solid var(--rule);padding-top:18px}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.bar{height:6px;background:var(--hair);margin-bottom:22px}.bar b{display:block;height:100%;background:var(--acc);transition:width .25s}
+@media(prefers-reduced-motion:reduce){.bar b{transition:none}}
+.q h2{font-size:clamp(30px,3.6vw,44px);text-transform:uppercase;margin-bottom:6px}
+.q>p{margin:0 0 18px;font:italic 500 20px/1.3 var(--i);color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.opts button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:16px 18px;min-height:96px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--bg)}
+.opts button b{font:22px/1.1 var(--d);text-transform:uppercase;font-weight:400}
+.opts button span{font-size:15px;color:var(--mute)}
+.opts button:hover{background:var(--ink);color:var(--bg)}.opts button:hover span{color:inherit;opacity:.8}
+.opts button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.opts button[aria-pressed=true]{background:var(--acc);color:#fff}.opts button[aria-pressed=true] span{color:#fff}
+.nav2{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{font:500 14px var(--s);text-transform:uppercase;border:1px solid var(--rule);background:var(--ink);color:var(--bg);padding:0 18px;min-height:44px;cursor:pointer}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost{background:none;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default;background:none;color:var(--ink);border-color:var(--rule)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-bottom:1px solid var(--rule)}
+.res .art{aspect-ratio:4/3}
+.res>div{padding:0 0 24px clamp(16px,3vw,40px)}
+.res small.k{font-size:13px;text-transform:uppercase;color:var(--mute)}
+.res h2{font-size:clamp(34px,4.4vw,54px);text-transform:uppercase;margin:6px 0 10px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.res h2 em{font-style:normal;color:var(--acc)}
+.res p{margin:0 0 12px;font-size:17px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);margin:16px 0}
+.facts div{padding:10px 12px 10px 0;border-bottom:1px solid var(--hair)}
+.facts div:nth-child(even){padding-left:12px;border-left:1px solid var(--hair)}
+.facts small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.why{margin:0 0 12px;padding-left:1.2em}.why li{margin:4px 0}.why li::marker{color:var(--acc)}
+.warn{background:var(--paper);border:1px solid var(--rule);padding:12px 16px;margin:12px 0;font-size:15px}
+.warn b{text-transform:uppercase;font-weight:600}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.links a{border-bottom:1px solid var(--acc);padding:4px 0}.links a:hover{color:var(--acc)}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}.res>div{padding:18px 0 24px}}
+.also h2{font-size:26px;text-transform:uppercase;margin:24px 0 8px}
+.also ul{list-style:none;margin:0;padding:0}
+.also li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 52px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.also li b{font:20px/1.1 var(--d);font-weight:400;text-transform:uppercase}
+.also i{height:8px;background:var(--hair);display:block}.also i span{display:block;height:100%;background:var(--ink)}
+.also li em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+@media(max-width:560px){.also li{grid-template-columns:minmax(0,1fr) 52px}.also i{grid-column:1/-1;grid-row:2}}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast small"><a href="../index.html"><h1>Haus of Makers</h1></a></header>
+  <nav aria-label="Topics">
+    <a href="../index.html#all">All guides</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools" aria-current="page">Tools</a>
+    <a href="../index.html#search">Search</a>
+  </nav>
+
+  <header style="padding:4px 0 18px">
+    <div class="meta"><span><b>Tools</b> | Quiz</span><span>6 questions · 1 minute</span></div>
+    <h1 style="font-size:clamp(34px,4.6vw,56px);text-transform:uppercase;margin:12px 0 8px">Which machine should I buy?</h1>
+    <p class="dek">Answer six quick questions about what you want to make, your budget and your space. We'll match you with a first machine.</p>
+  </header>
+
+  <section class="quiz" id="quiz" aria-live="polite">
+    <div class="prog"><span id="step"></span><span id="ptxt"></span></div>
+    <div class="bar"><b id="pbar" style="width:0"></b></div>
+    <div class="q" id="q"></div>
+    <div class="nav2"><button class="btn ghost" id="back" type="button">Back</button></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="res" id="res"></div>
+    <div class="also"><h2>Also a good fit</h2><ul id="also"></ul></div>
+    <div class="nav2"><button class="btn" id="again" type="button">Take the quiz again</button><button class="btn ghost" id="change" type="button">Change my answers</button></div>
+    <p class="note">Prices are rough ranges for new machines and change often. Check current prices and reviews before you buy, and try machines at a local makerspace first if you can.</p>
+  </section>
+</div>
+
+<footer class="wrap" style="margin-top:48px">
+  <div class="base"><h2>Haus of Makers</h2><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
+</footer>
+
+<script src="../js/art.js"></script>
+<script>
+{
+// ---- machines ----
+const M={
+fdm:{mat:'PLA, PETG, TPU and other filaments',n:'FDM 3D printer',art:'printer',bg:'#ff5b1f',
+ what:'Melts plastic filament and builds objects layer by layer. The most popular first machine, and the most versatile.',
+ good:'Functional parts, gadgets, brackets, toys, prototypes, cosplay pieces',
+ price:'About $200–1,200',space:'A desk or shelf in a ventilated room',learn:'Easy to start; days to get good',first:'A phone stand, cable clips or a calibration cube',
+ warn:'Ventilate the room, and stay nearby for your first prints.',
+ links:[['Your first 3D print','../guides/first-3d-print.html'],['Print cost estimator','print-cost.html']]},
+resin:{mat:'Standard, tough and castable resins',n:'Resin 3D printer',art:'resin',bg:'#8fb4cc',
+ what:'Cures liquid resin with UV light for extremely fine detail. Smaller build area than FDM, and messier.',
+ good:'Miniatures, figurines, jewelry masters, dental and small detailed parts',
+ price:'About $200–700, plus a wash and cure station',space:'A ventilated room or vented enclosure, away from living areas',learn:'Moderate; handling resin safely takes care',first:'A tabletop miniature or a small detailed figure',
+ warn:'Liquid resin irritates skin and gives off fumes. Wear nitrile gloves and eye protection, and ventilate well.',
+ links:[]},
+diode:{mat:'Wood, leather, slate, card, dark acrylic',n:'Diode laser engraver',art:'laser',bg:'#d8cbb3',
+ what:'A compact, open-frame laser that engraves wood, leather and slate, and cuts thin wood and dark acrylic.',
+ good:'Engraved gifts, signs, coasters, leather patches, thin plywood cuts',
+ price:'About $250–1,500',space:'A garage or workshop where smoke can be vented outside',learn:'Easy to start; settings take testing',first:'Engraved wooden coasters or a name sign',
+ warn:'Always wear eye protection made for your laser’s wavelength, vent the smoke, and never leave it running unattended.',
+ links:[]},
+co2:{mat:'Wood, acrylic, leather, paper, fabric',n:'CO₂ laser cutter',art:'laser',bg:'#262624',
+ what:'An enclosed laser that cuts and engraves wood, acrylic (including clear), leather, paper and fabric quickly and cleanly.',
+ good:'Boxes, signs, acrylic jewelry, puzzles, product packaging, small-batch products',
+ price:'About $2,500–7,000 for desktop models',space:'A room with an outside wall to vent through, and a solid table',learn:'Moderate; the most useful machine for selling what you make',first:'A finger-joint box or layered acrylic sign',
+ warn:'Must vent outside. Keep a CO₂ fire extinguisher beside it, never leave it unattended, and never cut PVC or vinyl.',
+ links:[]},
+vinyl:{mat:'Vinyl, heat-transfer film, paper, card',n:'Vinyl cutter',art:'card',bg:'#ff5b1f',
+ what:'A small blade plotter that cuts vinyl, heat-transfer film, paper and card from your designs.',
+ good:'Stickers, decals, custom T-shirts, labels, stencils, cards',
+ price:'About $250–450',space:'Any desk; quiet and clean',learn:'Easiest of all; great for total beginners',first:'Laptop stickers or a custom T-shirt with heat-transfer vinyl',
+ warn:'Low risk. Keep fingers clear of the blade, and use a heat press or iron carefully for shirts.',
+ links:[]},
+cnc:{mat:'Wood, plastics, aluminum',n:'Desktop CNC router',art:'cnc',bg:'#cfd7d9',
+ what:'A spinning cutting bit carves wood, plastics and soft metals like aluminum, following your design.',
+ good:'Carved signs, furniture parts, wooden boxes, inlays, aluminum brackets',
+ price:'About $300–3,000',space:'A garage or shop: it’s loud and makes chips and dust',learn:'Hardest to learn; most rewarding for woodworkers',first:'A carved wooden sign',
+ warn:'Wear eye and ear protection, use dust collection, clamp work down firmly, and keep hands away from the spinning bit.',
+ links:[]},
+solder:{mat:'Circuit boards, wires and components',n:'Soldering station and kit',art:'solder',bg:'#e9dcc4',
+ what:'A temperature-controlled soldering iron, a few tools and a beginner kit. The cheapest way into electronics.',
+ good:'Blinking LEDs, synthesizers, game controllers, repairs, smart-home gadgets',
+ price:'About $50–150 to get started',space:'A desk with a fan or fume extractor',learn:'Easy basics; endless depth',first:'A through-hole LED or badge kit',
+ warn:'The tip is about 300 °C or more. Use a stand, wear eye protection, ventilate the fumes and wash your hands after handling solder.',
+ links:[]}
+};
+const K=Object.keys(M);
+
+// ---- questions: each answer adds points to machines ----
+const Q=[
+{h:'What do you most want to make?',p:'Pick the one that excites you most.',o:[
+ ['Useful parts and gadgets','Brackets, organizers, replacement parts',{fdm:4,cnc:1,resin:1}],
+ ['Tiny, detailed things','Miniatures, figurines, jewelry',{resin:4,fdm:1}],
+ ['Engraved gifts and signs','Names on wood, coasters, leather',{diode:4,co2:3,cnc:1}],
+ ['Stickers and custom shirts','Decals, labels, T-shirts',{vinyl:5}],
+ ['Wooden projects','Signs, furniture parts, carvings',{cnc:4,co2:2,diode:1}],
+ ['Flat cut parts and products','Boxes, acrylic jewelry, puzzles',{co2:4,diode:2}],
+ ['Things that light up or beep','Circuits, LEDs, controllers',{solder:5,fdm:1}]]},
+{h:'What’s your budget?',p:'For the machine itself, roughly.',o:[
+ ['Under $300','Starting small',{solder:3,vinyl:3,fdm:2,resin:1,diode:1,co2:-4,cnc:-1}],
+ ['$300 to $800','The sweet spot for most first machines',{fdm:2,resin:2,diode:2,vinyl:1,cnc:1,solder:1,co2:-3}],
+ ['$800 to $2,500','Room for a bigger or faster machine',{fdm:1,cnc:2,diode:1,resin:1,co2:-1}],
+ ['Over $2,500','Ready to invest',{co2:4,cnc:2,fdm:1}]]},
+{h:'Where will it live?',p:'Fumes, dust and noise matter here.',o:[
+ ['Bedroom or apartment','No way to vent outside',{fdm:2,vinyl:3,solder:2,resin:-2,diode:-2,co2:-4,cnc:-3}],
+ ['Spare room with a window','Can open a window or add a fan',{fdm:2,resin:1,diode:1,vinyl:1,solder:1,co2:-1,cnc:-1}],
+ ['Garage or workshop','Room to vent, make noise and get dusty',{diode:2,co2:2,cnc:3,resin:1}],
+ ['I’ll use a makerspace','Machines shared with others',{co2:3,cnc:2,fdm:1}]]},
+{h:'How much mess and noise is OK?',p:'Be honest; it decides a lot.',o:[
+ ['Keep it quiet and clean','Nothing smelly, dusty or loud',{vinyl:3,fdm:2,solder:1,resin:-2,cnc:-4,diode:-1,co2:-1}],
+ ['Some smell or smoke is fine','I can ventilate',{diode:2,co2:2,resin:2,solder:1,fdm:1}],
+ ['Sawdust and noise don’t bother me','It’s a workshop',{cnc:4,co2:1,diode:1}]]},
+{h:'How comfortable are you with tools and software?',p:'There’s a machine for every level.',o:[
+ ['Total beginner','I want quick wins',{vinyl:2,fdm:2,diode:1,solder:1,cnc:-2}],
+ ['Some DIY experience','I’ve built or fixed a few things',{fdm:1,diode:1,resin:1,solder:1}],
+ ['Very comfortable','I like a learning curve',{cnc:2,co2:1,resin:1}]]},
+{h:'Which material do you want to work with most?',p:'Your main material, not every one.',o:[
+ ['Plastic','Printed parts and objects',{fdm:3,resin:2}],
+ ['Wood','Plywood, hardwood, MDF',{cnc:3,co2:2,diode:2}],
+ ['Acrylic','Clear and colored sheets',{co2:4,diode:-1}],
+ ['Vinyl, paper or fabric','Thin, flexible materials',{vinyl:4,co2:1}],
+ ['Electronic parts','Boards, wires and components',{solder:5}],
+ ['Metal','Aluminum and other soft metals',{cnc:3}]]}
+];
+
+const $=id=>document.getElementById(id);
+let ans=Array(Q.length).fill(null), i=0;
+
+function show(){
+  $('quiz').hidden=false;$('result').hidden=true;
+  const q=Q[i];
+  $('step').textContent=`Question ${i+1} of ${Q.length}`;
+  $('ptxt').textContent=`${Math.round(i/Q.length*100)}% done`;
+  $('pbar').style.width=(i/Q.length*100)+'%';
+  $('q').innerHTML=`<h2>${q.h}</h2><p>${q.p}</p><div class="opts">${q.o.map((o,k)=>`<button type="button" data-k="${k}" aria-pressed="${ans[i]===k}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div>`;
+  $('back').disabled=i===0;
+  const f=$('q').querySelector('[aria-pressed=true]')||$('q').querySelector('button');
+  if(document.activeElement&&document.activeElement.closest('#quiz'))f.focus();
+}
+$('q').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  ans[i]=+b.dataset.k;
+  if(i<Q.length-1){i++;show();$('q').querySelector('button').focus()}else result();
+});
+$('back').onclick=()=>{if(i>0){i--;show()}};
+
+function result(){
+  const sc=Object.fromEntries(K.map(k=>[k,0]));
+  const why=Object.fromEntries(K.map(k=>[k,[]]));
+  ans.forEach((a,qi)=>{const o=Q[qi].o[a];for(const [k,v] of Object.entries(o[2])){sc[k]+=v;if(v>=2)why[k].push(o[0])}});
+  const rank=K.slice().sort((a,b)=>sc[b]-sc[a]);
+  const top=rank[0],m=M[top],hi=sc[top],lo=Math.min(...K.map(k=>sc[k]));
+  const pct=k=>Math.max(0,Math.round((sc[k]-lo)/((hi-lo)||1)*100));
+  $('res').innerHTML=`<div class="art">${window.HOM_ART[m.art](m.bg)}</div><div>
+    <small class="k">Your best match</small>
+    <h2><em>${m.n}</em></h2>
+    <p>${m.what}</p>
+    ${why[top].length?`<p style="margin-bottom:4px">Why it fits your answers:</p><ul class="why">${why[top].map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
+    <div class="facts"><div><small>Great for</small>${m.good}</div><div><small>Price</small>${m.price}</div><div><small>Space</small>${m.space}</div><div><small>Learning curve</small>${m.learn}</div><div><small>First project</small>${m.first}</div><div><small>Works with</small>${m.mat}</div></div>
+    <div class="warn"><b>Stay safe:</b> ${m.warn}</div>
+    ${m.links.length?`<div class="links">${m.links.map(([t,u])=>`<a href="${u}">${t} →</a>`).join('')}</div>`:''}
+  </div>`;
+  $('also').innerHTML=rank.slice(1,4).map(k=>`<li><b>${M[k].n}</b><i><span style="width:${pct(k)}%"></span></i><em>${pct(k)}%</em></li>`).join('');
+  $('quiz').hidden=true;$('result').hidden=false;
+  $('pbar').style.width='100%';
+  $('result').scrollIntoView({block:'start'});
+  $('again').focus({preventScroll:true});
+}
+$('again').onclick=()=>{ans=Array(Q.length).fill(null);i=0;show();$('quiz').scrollIntoView({block:'start'})};
+$('change').onclick=()=>{i=0;show();$('quiz').scrollIntoView({block:'start'})};
+show();
+}
+</script>
+</body>
+</html>
