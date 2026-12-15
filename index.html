@@ -24,6 +24,18 @@
     <label for="q"><input id="q" type="search" placeholder="Search…" aria-label="Search guides"></label>
   </nav>
 
+  <section class="show" id="show" aria-roledescription="carousel" aria-label="Featured">
+    <div class="track" id="track"></div>
+    <div class="ctrl">
+      <span class="lbl">Featured</span>
+      <div class="dots" id="dots" role="group" aria-label="Choose slide"></div>
+      <span class="cnt" id="cnt"></span>
+      <button type="button" id="pause" aria-label="Pause slideshow">Pause</button>
+      <button type="button" id="sprev" aria-label="Previous slide">←</button>
+      <button type="button" id="snext" aria-label="Next slide">→</button>
+    </div>
+  </section>
+
   <section class="front" id="front">
     <div class="top" id="top"></div>
     <div class="mini" id="mini"></div>
@@ -55,10 +67,10 @@ const I=window.HOM_ART;
 // ---------- content ----------
 const CAT={'run-a-space':'Run a makerspace','3d-printing':'3D printing','laser-cutting':'Laser cutting','shop-tools':'Electronics & tools'};
 const A=[
-{t:'How to start a makerspace from zero',c:'run-a-space',k:'Guide',d:'Dec 14, 2026',u:'guides/start-a-makerspace.html',i:'plan',x:'Gather your people first, pick a structure and a space that can take the power and the fumes, then buy the few machines that earn their floor space.',lead:1},
-{t:'Your first 3D print, start to finish',c:'3d-printing',k:'Beginner',d:'Dec 14, 2026',u:'guides/first-3d-print.html',i:'printer',x:'Level the bed, slice a test model, and learn to read a first layer — the single most useful skill on any FDM printer.',lead:1},
-{t:'3D print time and cost estimator',c:'3d-printing',k:'Tool',d:'Free calculator',u:'tools/print-cost.html',i:'spools',x:'Enter what your slicer says and see the real cost of a print: filament, electricity, wear and failures, plus a price to charge.'},
-{t:'Which 3D printer should I buy?',c:'3d-printing',k:'Tool',d:'Quiz · 1 minute',u:'tools/machine-quiz.html',i:'printer',bg:'#262624',x:'Six quick questions about what you want to print, your budget and your space, matched to one of ten leading 3D printer brands.'},
+{pop:4,t:'How to start a makerspace from zero',c:'run-a-space',k:'Guide',d:'Dec 14, 2026',u:'guides/start-a-makerspace.html',i:'plan',x:'Gather your people first, pick a structure and a space that can take the power and the fumes, then buy the few machines that earn their floor space.',lead:1},
+{pop:3,t:'Your first 3D print, start to finish',c:'3d-printing',k:'Beginner',d:'Dec 14, 2026',u:'guides/first-3d-print.html',i:'printer',x:'Level the bed, slice a test model, and learn to read a first layer — the single most useful skill on any FDM printer.',lead:1},
+{pop:2,t:'3D print time and cost estimator',c:'3d-printing',k:'Tool',d:'Free calculator',u:'tools/print-cost.html',i:'spools',x:'Enter what your slicer says and see the real cost of a print: filament, electricity, wear and failures, plus a price to charge.'},
+{pop:1,t:'Which 3D printer should I buy?',c:'3d-printing',k:'Tool',d:'Quiz · 1 minute',u:'tools/machine-quiz.html',i:'printer',bg:'#262624',x:'Six quick questions about what you want to print, your budget and your space, matched to one of ten leading 3D printer brands.'},
 {t:'Laser cutter kerf, explained',c:'laser-cutting',k:'Technique',d:'Coming soon',i:'laser',bg:'#262624',x:'Why your press-fit joints are loose, and how to measure and compensate for kerf in any design tool.',feat:1},
 {t:'PLA, PETG or TPU?',c:'3d-printing',k:'Materials',d:'Coming soon',i:'spools',x:'A plain comparison of the three filaments most shops stock: strength, heat, flexibility and how hard each is to print.',feat:1},
 {t:'Membership models that keep the lights on',c:'run-a-space',k:'Operations',d:'Coming soon',i:'card',x:'Monthly, day-pass, studio rental and sponsor tiers — how to mix them so rent is covered without pricing out beginners.',feat:1},
@@ -75,13 +87,14 @@ const art=(a)=>`<div class="art">${I[a.i](a.bg)}</div>`;
 const wrap=(a,h)=>a.u?`<a href="${a.u}">${h}</a>`:h;
 const meta=(a)=>`<div class="meta"><span><b>${CAT[a.c]}</b> | ${a.k}</span><span>${a.d}</span></div>`;
 
-const front=document.getElementById('front'),grid=document.getElementById('grid'),q=document.getElementById('q');
+const front=document.getElementById('front'),show=document.getElementById('show'),grid=document.getElementById('grid'),q=document.getElementById('q');
 function render(){
   const h=location.hash.slice(1),cat=CAT[h]||h==='tools'?h:'all',s=q.value.trim().toLowerCase();
   document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+cat?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   let list=A.slice().sort((x,y)=>!!y.u-!!x.u).filter(a=>(cat==='all'||(cat==='tools'?a.k==='Tool':a.c===cat))&&(!s||(a.t+' '+a.x+' '+a.k+' '+CAT[a.c]).toLowerCase().includes(s)));
   const showFront=cat==='all'&&!s;
   front.style.display=showFront?'':'none';
+  show.style.display=showFront?'':'none';
   if(showFront){
     const [top,...mini]=list.slice(0,4);
     document.getElementById('top').innerHTML=wrap(top,`${art(top)}<h2>${top.t}</h2><p>${top.x}</p>${meta(top)}`);
@@ -96,6 +109,31 @@ window.addEventListener('hashchange',()=>{render();if(location.hash==='#all')scr
 q.addEventListener('input',render);
 document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nmsg').textContent='Thanks — signups aren’t connected yet, so nothing was sent.'});
 render();
+// ---- featured slideshow ----
+{
+  const S=A.filter(a=>a.pop).sort((x,y)=>x.pop-y.pop),tr=document.getElementById('track'),dots=document.getElementById('dots'),cnt=document.getElementById('cnt'),pb=document.getElementById('pause');
+  const cta=a=>a.k==='Tool'?(a.d.startsWith('Quiz')?'Take the quiz':'Try the tool'):'Read the guide';
+  tr.innerHTML=S.map((a,n)=>`<a class="slide" href="${a.u}" role="group" aria-roledescription="slide" aria-label="${n+1} of ${S.length}"><div class="art">${I[a.i](a.bg)}</div><div class="txt"><div class="meta"><span><b>${CAT[a.c]}</b> | ${a.k}</span><span>${a.d}</span></div><h2>${a.t}</h2><p>${a.x}</p><span class="go">${cta(a)} →</span></div></a>`).join('');
+  dots.innerHTML=S.map((a,n)=>`<button type="button" aria-label="Slide ${n+1}: ${a.t.replace(/"/g,'&quot;')}"></button>`).join('');
+  const at=()=>Math.round(tr.scrollLeft/(tr.clientWidth||1));
+  const go=n=>{n=(n+S.length)%S.length;tr.scrollTo({left:n*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  const mark=()=>{const n=at();cnt.textContent=`${n+1} / ${S.length}`;[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===n))};
+  tr.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go([...dots.children].indexOf(b));stop(true)}});
+  document.getElementById('sprev').onclick=()=>{go(at()-1);stop(true)};
+  document.getElementById('snext').onclick=()=>{go(at()+1);stop(true)};
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(at()+1);stop(true)}if(e.key==='ArrowLeft'){go(at()-1);stop(true)}});
+  // autoplay: off with reduced motion, pauses on hover/focus, stops when the visitor takes control
+  let timer=null,user=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=()=>{if(user||timer)return;timer=setInterval(()=>{if(!document.hidden&&show.style.display!=='none')go(at()+1)},6000);pb.textContent='Pause';pb.setAttribute('aria-label','Pause slideshow')};
+  const stop=(byUser)=>{clearInterval(timer);timer=null;if(byUser){user=true;pb.textContent='Play';pb.setAttribute('aria-label','Play slideshow')}};
+  pb.onclick=()=>{if(timer||!user){stop(true)}else{user=false;start();go(at()+1)}};
+  show.addEventListener('mouseenter',()=>stop());show.addEventListener('mouseleave',start);
+  show.addEventListener('focusin',()=>stop());show.addEventListener('focusout',e=>{if(!show.contains(e.relatedTarget))start()});
+  addEventListener('resize',()=>go(at()));
+  mark();
+  if(user){pb.textContent='Play';pb.setAttribute('aria-label','Play slideshow')}else start();
+}
 if(location.hash==='#search')q.focus();
 }
 </script>
