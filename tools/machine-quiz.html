@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which machine should I buy? · Haus of Makers</title>
-<meta name="description" content="A six-question quiz for new makers: find out whether a 3D printer, resin printer, laser engraver, laser cutter, vinyl cutter, CNC router or soldering kit fits what you want to make, your budget and your space.">
+<title>Which 3D printer should I buy? · Haus of Makers</title>
+<meta name="description" content="A six-question quiz for new makers: find which 3D printer brand fits what you want to print, your budget and your space, from Bambu Lab, Prusa, Creality, Elegoo, Anycubic, Flashforge, Snapmaker, AnkerMake, UltiMaker and Markforged.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -69,9 +69,9 @@
   </nav>
 
   <header style="padding:4px 0 18px">
-    <div class="meta"><span><b>Tools</b> | Quiz</span><span>6 questions · 1 minute</span></div>
-    <h1 style="font-size:clamp(34px,4.6vw,56px);text-transform:uppercase;margin:12px 0 8px">Which machine should I buy?</h1>
-    <p class="dek">Answer six quick questions about what you want to make, your budget and your space. We'll match you with a first machine.</p>
+    <div class="meta"><span><b>Tools</b> | Quiz</span><span>6 questions · 10 brands</span></div>
+    <h1 style="font-size:clamp(34px,4.6vw,56px);text-transform:uppercase;margin:12px 0 8px">Which 3D printer should I buy?</h1>
+    <p class="dek">Answer six quick questions about what you want to make, your budget and your space. We'll match you with a 3D printer brand and models to look at.</p>
   </header>
 
   <section class="quiz" id="quiz" aria-live="polite">
@@ -85,7 +85,7 @@
     <div class="res" id="res"></div>
     <div class="also"><h2>Also a good fit</h2><ul id="also"></ul></div>
     <div class="nav2"><button class="btn" id="again" type="button">Take the quiz again</button><button class="btn ghost" id="change" type="button">Change my answers</button></div>
-    <p class="note">Prices are rough ranges for new machines and change often. Check current prices and reviews before you buy, and try machines at a local makerspace first if you can.</p>
+    <p class="note">Brand facts, models and prices are general and change often. Check current models, prices and reviews on each maker’s site before you buy, and try printers at a local makerspace first if you can. Haus of Makers isn’t affiliated with any of these brands.</p>
   </section>
 </div>
 
@@ -96,90 +96,98 @@
 <script src="../js/art.js"></script>
 <script>
 {
-// ---- machines ----
+// ---- brands ----
+// Facts are general and current lineups change often; the page says so.
+const L=[['Your first 3D print','../guides/first-3d-print.html'],['Print cost estimator','print-cost.html']];
 const M={
-fdm:{mat:'PLA, PETG, TPU and other filaments',n:'FDM 3D printer',art:'printer',bg:'#ff5b1f',
- what:'Melts plastic filament and builds objects layer by layer. The most popular first machine, and the most versatile.',
- good:'Functional parts, gadgets, brackets, toys, prototypes, cosplay pieces',
- price:'About $200–1,200',space:'A desk or shelf in a ventilated room',learn:'Easy to start; days to get good',first:'A phone stand, cable clips or a calibration cube',
- warn:'Ventilate the room, and stay nearby for your first prints.',
- links:[['Your first 3D print','../guides/first-3d-print.html'],['Print cost estimator','print-cost.html']]},
-resin:{mat:'Standard, tough and castable resins',n:'Resin 3D printer',art:'resin',bg:'#8fb4cc',
- what:'Cures liquid resin with UV light for extremely fine detail. Smaller build area than FDM, and messier.',
- good:'Miniatures, figurines, jewelry masters, dental and small detailed parts',
- price:'About $200–700, plus a wash and cure station',space:'A ventilated room or vented enclosure, away from living areas',learn:'Moderate; handling resin safely takes care',first:'A tabletop miniature or a small detailed figure',
- warn:'Liquid resin irritates skin and gives off fumes. Wear nitrile gloves and eye protection, and ventilate well.',
- links:[]},
-diode:{mat:'Wood, leather, slate, card, dark acrylic',n:'Diode laser engraver',art:'laser',bg:'#d8cbb3',
- what:'A compact, open-frame laser that engraves wood, leather and slate, and cuts thin wood and dark acrylic.',
- good:'Engraved gifts, signs, coasters, leather patches, thin plywood cuts',
- price:'About $250–1,500',space:'A garage or workshop where smoke can be vented outside',learn:'Easy to start; settings take testing',first:'Engraved wooden coasters or a name sign',
- warn:'Always wear eye protection made for your laser’s wavelength, vent the smoke, and never leave it running unattended.',
- links:[]},
-co2:{mat:'Wood, acrylic, leather, paper, fabric',n:'CO₂ laser cutter',art:'laser',bg:'#262624',
- what:'An enclosed laser that cuts and engraves wood, acrylic (including clear), leather, paper and fabric quickly and cleanly.',
- good:'Boxes, signs, acrylic jewelry, puzzles, product packaging, small-batch products',
- price:'About $2,500–7,000 for desktop models',space:'A room with an outside wall to vent through, and a solid table',learn:'Moderate; the most useful machine for selling what you make',first:'A finger-joint box or layered acrylic sign',
- warn:'Must vent outside. Keep a CO₂ fire extinguisher beside it, never leave it unattended, and never cut PVC or vinyl.',
- links:[]},
-vinyl:{mat:'Vinyl, heat-transfer film, paper, card',n:'Vinyl cutter',art:'card',bg:'#ff5b1f',
- what:'A small blade plotter that cuts vinyl, heat-transfer film, paper and card from your designs.',
- good:'Stickers, decals, custom T-shirts, labels, stencils, cards',
- price:'About $250–450',space:'Any desk; quiet and clean',learn:'Easiest of all; great for total beginners',first:'Laptop stickers or a custom T-shirt with heat-transfer vinyl',
- warn:'Low risk. Keep fingers clear of the blade, and use a heat press or iron carefully for shirts.',
- links:[]},
-cnc:{mat:'Wood, plastics, aluminum',n:'Desktop CNC router',art:'cnc',bg:'#cfd7d9',
- what:'A spinning cutting bit carves wood, plastics and soft metals like aluminum, following your design.',
- good:'Carved signs, furniture parts, wooden boxes, inlays, aluminum brackets',
- price:'About $300–3,000',space:'A garage or shop: it’s loud and makes chips and dust',learn:'Hardest to learn; most rewarding for woodworkers',first:'A carved wooden sign',
- warn:'Wear eye and ear protection, use dust collection, clamp work down firmly, and keep hands away from the spinning bit.',
- links:[]},
-solder:{mat:'Circuit boards, wires and components',n:'Soldering station and kit',art:'solder',bg:'#e9dcc4',
- what:'A temperature-controlled soldering iron, a few tools and a beginner kit. The cheapest way into electronics.',
- good:'Blinking LEDs, synthesizers, game controllers, repairs, smart-home gadgets',
- price:'About $50–150 to get started',space:'A desk with a fan or fume extractor',learn:'Easy basics; endless depth',first:'A through-hole LED or badge kit',
- warn:'The tip is about 300 °C or more. Use a stand, wear eye protection, ventilate the fumes and wash your hands after handling solder.',
- links:[]}
+bambu:{n:'Bambu Lab',art:'printer',bg:'#ff5b1f',
+ what:'Fast, polished printers that work well straight out of the box, with easy multicolor printing through the AMS add-on.',
+ best:'Beginners who want great prints fast, multicolor printing, busy makerspaces',
+ price:'About $250 to $2,000+',models:'A1 mini, A1, P1S, X1-Carbon, H2D',soft:'Bambu Studio and the Bambu Handy app',
+ watch:'A more closed system than some brands: parts, firmware and cloud features come mostly from Bambu.',links:L},
+prusa:{n:'Prusa Research',art:'printer',bg:'#262624',
+ what:'Reliable, open-source printers designed and built in the Czech Republic, sold as kits or assembled, with excellent support.',
+ best:'People who value reliability, repairability and open hardware',
+ price:'About $460 to $2,000+, more for the XL',models:'MINI+, MK4S, CORE One, XL',soft:'PrusaSlicer and Prusa Connect',
+ watch:'Costs more than budget brands, and kits take a day or two to build.',links:L},
+creality:{n:'Creality',art:'printer',bg:'#8fb4cc',
+ what:'The best-known budget brand, with a huge community and a range from cheap starter printers to fast enclosed machines.',
+ best:'Tight budgets, and people who enjoy tinkering and upgrades',
+ price:'About $200 to $1,500',models:'Ender-3 V3 series, K1C, K2 Plus, Hi',soft:'Creality Print, or other common slicers',
+ watch:'Quality and setup can vary between models, so expect some tuning and read recent reviews.',links:L},
+elegoo:{n:'Elegoo',art:'resin',bg:'#d8cbb3',
+ what:'Great-value resin printers for fine detail, and affordable FDM printers too.',
+ best:'Miniatures, figurines and detailed models on a budget',
+ price:'About $150 to $800',models:'Saturn and Mars resin printers, Centauri Carbon and Neptune FDM printers',soft:'Chitubox or Lychee for resin; Elegoo Slicer or OrcaSlicer for FDM',
+ watch:'Resin printing needs gloves, ventilation and a wash and cure setup.',links:L},
+anycubic:{n:'Anycubic',art:'resin',bg:'#8fb4cc',
+ what:'Affordable resin printers and good-value FDM printers, including multicolor options.',
+ best:'Budget-friendly resin printing, and value FDM with multicolor',
+ price:'About $150 to $800',models:'Photon Mono resin printers, Kobra FDM printers',soft:'Anycubic Photon Workshop for resin; Anycubic Slicer for FDM',
+ watch:'Resin printing needs gloves, ventilation and a wash and cure setup.',links:L},
+flashforge:{n:'Flashforge',art:'printer',bg:'#e9dcc4',
+ what:'Enclosed, easy printers popular in homes and classrooms, with a focus on safety and simple setup.',
+ best:'Classrooms, libraries, home offices and families',
+ price:'About $300 to $1,000 for home models; more for education and pro models',models:'Adventurer 5M, AD5X, Guider series',soft:'Orca-Flashforge and FlashPrint',
+ watch:'Some models use brand-specific parts; check what replacement parts cost.',links:L},
+snapmaker:{n:'Snapmaker',art:'cnc',bg:'#cfd7d9',
+ what:'Modular machines that can switch between 3D printing, laser engraving and CNC carving, plus multi-material printers.',
+ best:'Makers who want printing, laser and CNC in one machine, or multi-material printing',
+ price:'About $500 to $2,500+',models:'Artisan 3-in-1, J1s, U1',soft:'Snapmaker Luban and Snapmaker Orca',
+ watch:'A 3-in-1 machine does each job well, but dedicated machines are faster. Laser and CNC need ventilation and dust control.',links:L},
+anker:{n:'AnkerMake (eufyMake)',art:'printer',bg:'#ff5b1f',
+ what:'Fast, app-friendly printers from Anker, now sold under the eufyMake name.',
+ best:'People who want quick, simple printing controlled from their phone',
+ price:'About $300 to $800',models:'M5 and M5C',soft:'AnkerMake / eufyMake Studio and app',
+ watch:'A smaller lineup and community than the bigger brands; check current models and support before buying.',links:L},
+ultimaker:{n:'UltiMaker (incl. MakerBot)',art:'printer',bg:'#e9dcc4',
+ what:'Professional and education printers with dual extrusion, strong materials support and the widely used Cura software.',
+ best:'Schools, businesses and engineering teams',
+ price:'About $1,500 to $10,000+',models:'UltiMaker S-series, MakerBot Method and Sketch',soft:'UltiMaker Cura and Digital Factory',
+ watch:'Expensive for home use; you pay for reliability, support and fleet tools.',links:L},
+markforged:{n:'Markforged',art:'printer',bg:'#262624',
+ what:'Industrial printers that reinforce parts with continuous carbon fiber for very strong, metal-like parts.',
+ best:'Factories and engineering teams making jigs, fixtures and end-use parts',
+ price:'Several thousand dollars and up, usually quoted',models:'Onyx One, Mark Two, FX10',soft:'Eiger cloud software',
+ watch:'Built for businesses: proprietary materials, quotes and service plans, not hobby budgets.',links:L}
 };
 const K=Object.keys(M);
 
-// ---- questions: each answer adds points to machines ----
+// ---- questions: each answer adds points to brands ----
 const Q=[
-{h:'What do you most want to make?',p:'Pick the one that excites you most.',o:[
- ['Useful parts and gadgets','Brackets, organizers, replacement parts',{fdm:4,cnc:1,resin:1}],
- ['Tiny, detailed things','Miniatures, figurines, jewelry',{resin:4,fdm:1}],
- ['Engraved gifts and signs','Names on wood, coasters, leather',{diode:4,co2:3,cnc:1}],
- ['Stickers and custom shirts','Decals, labels, T-shirts',{vinyl:5}],
- ['Wooden projects','Signs, furniture parts, carvings',{cnc:4,co2:2,diode:1}],
- ['Flat cut parts and products','Boxes, acrylic jewelry, puzzles',{co2:4,diode:2}],
- ['Things that light up or beep','Circuits, LEDs, controllers',{solder:5,fdm:1}]]},
-{h:'What’s your budget?',p:'For the machine itself, roughly.',o:[
- ['Under $300','Starting small',{solder:3,vinyl:3,fdm:2,resin:1,diode:1,co2:-4,cnc:-1}],
- ['$300 to $800','The sweet spot for most first machines',{fdm:2,resin:2,diode:2,vinyl:1,cnc:1,solder:1,co2:-3}],
- ['$800 to $2,500','Room for a bigger or faster machine',{fdm:1,cnc:2,diode:1,resin:1,co2:-1}],
- ['Over $2,500','Ready to invest',{co2:4,cnc:2,fdm:1}]]},
-{h:'Where will it live?',p:'Fumes, dust and noise matter here.',o:[
- ['Bedroom or apartment','No way to vent outside',{fdm:2,vinyl:3,solder:2,resin:-2,diode:-2,co2:-4,cnc:-3}],
- ['Spare room with a window','Can open a window or add a fan',{fdm:2,resin:1,diode:1,vinyl:1,solder:1,co2:-1,cnc:-1}],
- ['Garage or workshop','Room to vent, make noise and get dusty',{diode:2,co2:2,cnc:3,resin:1}],
- ['I’ll use a makerspace','Machines shared with others',{co2:3,cnc:2,fdm:1}]]},
-{h:'How much mess and noise is OK?',p:'Be honest; it decides a lot.',o:[
- ['Keep it quiet and clean','Nothing smelly, dusty or loud',{vinyl:3,fdm:2,solder:1,resin:-2,cnc:-4,diode:-1,co2:-1}],
- ['Some smell or smoke is fine','I can ventilate',{diode:2,co2:2,resin:2,solder:1,fdm:1}],
- ['Sawdust and noise don’t bother me','It’s a workshop',{cnc:4,co2:1,diode:1}]]},
-{h:'How comfortable are you with tools and software?',p:'There’s a machine for every level.',o:[
- ['Total beginner','I want quick wins',{vinyl:2,fdm:2,diode:1,solder:1,cnc:-2}],
- ['Some DIY experience','I’ve built or fixed a few things',{fdm:1,diode:1,resin:1,solder:1}],
- ['Very comfortable','I like a learning curve',{cnc:2,co2:1,resin:1}]]},
-{h:'Which material do you want to work with most?',p:'Your main material, not every one.',o:[
- ['Plastic','Printed parts and objects',{fdm:3,resin:2}],
- ['Wood','Plywood, hardwood, MDF',{cnc:3,co2:2,diode:2}],
- ['Acrylic','Clear and colored sheets',{co2:4,diode:-1}],
- ['Vinyl, paper or fabric','Thin, flexible materials',{vinyl:4,co2:1}],
- ['Electronic parts','Boards, wires and components',{solder:5}],
- ['Metal','Aluminum and other soft metals',{cnc:3}]]}
+{h:'What will you print most?',p:'Pick the closest fit.',o:[
+ ['Gadgets, toys and household fixes','Everyday useful prints',{bambu:3,creality:3,elegoo:2,anycubic:2,anker:3,flashforge:2,prusa:2}],
+ ['Miniatures and detailed figures','Tabletop minis, busts, jewelry',{elegoo:5,anycubic:5}],
+ ['Multicolor prints','Signs, models and gifts in many colors',{bambu:5,creality:2,anycubic:3,flashforge:2,snapmaker:3,prusa:2}],
+ ['Strong engineering parts','Brackets, jigs, tough materials',{prusa:3,bambu:2,ultimaker:3,markforged:5}],
+ ['Classroom or library projects','Lots of users, safety first',{flashforge:4,ultimaker:4,prusa:2,bambu:1}],
+ ['Printing plus laser or CNC','One machine for more than printing',{snapmaker:6}]]},
+{h:'What’s your budget?',p:'For the printer itself, roughly.',o:[
+ ['Under $300','Getting started',{creality:3,elegoo:3,anycubic:3,bambu:2,flashforge:1,prusa:-3,snapmaker:-3,ultimaker:-5,markforged:-6}],
+ ['$300 to $800','Where most people land',{bambu:3,creality:2,elegoo:2,anycubic:2,flashforge:2,anker:3,prusa:1,snapmaker:1,ultimaker:-3,markforged:-6}],
+ ['$800 to $2,000','Room for a premium machine',{bambu:3,prusa:4,snapmaker:3,creality:1,ultimaker:-1,markforged:-4}],
+ ['$2,000 and up','A business or school budget',{ultimaker:4,markforged:4,prusa:2,bambu:1,snapmaker:1,elegoo:-2,anycubic:-2}]]},
+{h:'What matters most to you?',p:'Pick one.',o:[
+ ['It just works','Unbox, print, done',{bambu:4,anker:3,flashforge:2,elegoo:1,ultimaker:1}],
+ ['Control it from my phone','Start and watch prints from an app',{anker:5,bambu:2,flashforge:1}],
+ ['Open source and repairable','Parts and designs I can fix myself',{prusa:5,creality:2}],
+ ['The lowest price','Best value for money',{creality:4,elegoo:3,anycubic:4}],
+ ['Support for a business or school','Reliability, service and training',{ultimaker:4,markforged:4,prusa:2,flashforge:2}]]},
+{h:'How do you feel about tinkering?',p:'Some printers reward fiddling more than others.',o:[
+ ['I just want it to print','No upgrades, no fuss',{bambu:2,anker:2,flashforge:2,ultimaker:1}],
+ ['A little is fine','Some tuning now and then',{prusa:2,elegoo:1,anycubic:1,snapmaker:1}],
+ ['I love modding','Upgrades are half the fun',{creality:4,prusa:2}]]},
+{h:'Where will it live?',p:'Noise, fumes and curious hands matter.',o:[
+ ['A home office or living space','Enclosed and quiet is best',{bambu:2,flashforge:2,prusa:1,anker:2,elegoo:1}],
+ ['A classroom or shared space','Lots of people using it',{flashforge:3,ultimaker:3,prusa:2,bambu:1}],
+ ['A garage or workshop','Room for anything',{creality:1,snapmaker:2,elegoo:1,anycubic:1,markforged:1}],
+ ['A business or lab','Part of a professional workflow',{ultimaker:3,markforged:3,prusa:1}]]},
+{h:'Which material do you want to print with?',p:'Your main material.',o:[
+ ['PLA, the basics','Easy, colorful, low smell',{bambu:1,creality:1,elegoo:1,anycubic:1,anker:1,flashforge:1,prusa:1}],
+ ['Resin, for fine detail','Liquid resin cured by light',{elegoo:5,anycubic:5,bambu:-2,prusa:-2,anker:-2,flashforge:-2}],
+ ['Tough plastics','PETG, ABS, ASA, nylon, carbon-filled',{bambu:2,prusa:2,ultimaker:2,creality:1,flashforge:1}],
+ ['Continuous carbon fiber','Industrial-strength parts',{markforged:6}]]}
 ];
-
 const $=id=>document.getElementById(id);
 let ans=Array(Q.length).fill(null), i=0;
 
@@ -213,9 +221,9 @@ function result(){
     <h2><em>${m.n}</em></h2>
     <p>${m.what}</p>
     ${why[top].length?`<p style="margin-bottom:4px">Why it fits your answers:</p><ul class="why">${why[top].map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
-    <div class="facts"><div><small>Great for</small>${m.good}</div><div><small>Price</small>${m.price}</div><div><small>Space</small>${m.space}</div><div><small>Learning curve</small>${m.learn}</div><div><small>First project</small>${m.first}</div><div><small>Works with</small>${m.mat}</div></div>
-    <div class="warn"><b>Stay safe:</b> ${m.warn}</div>
-    ${m.links.length?`<div class="links">${m.links.map(([t,u])=>`<a href="${u}">${t} →</a>`).join('')}</div>`:''}
+    <div class="facts"><div><small>Best for</small>${m.best}</div><div><small>Price</small>${m.price}</div><div><small>Models to look at</small>${m.models}</div><div><small>Software</small>${m.soft}</div></div>
+    <div class="warn"><b>Good to know:</b> ${m.watch}</div>
+    <div class="links">${m.links.map(([t,u])=>`<a href="${u}">${t} →</a>`).join('')}</div>
   </div>`;
   $('also').innerHTML=rank.slice(1,4).map(k=>`<li><b>${M[k].n}</b><i><span style="width:${pct(k)}%"></span></i><em>${pct(k)}%</em></li>`).join('');
   $('quiz').hidden=true;$('result').hidden=false;
