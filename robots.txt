@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /examples/
+
+Sitemap: https://hausofmakers.com/sitemap.xml
