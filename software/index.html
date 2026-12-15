@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free software for makers · Haus of Makers</title>
+<meta name="description" content="The best free and open-source software for makers: 3D design and CAD, slicers for 3D printing, laser and vector design, electronics and PCB tools, and CNC CAM, with platforms and licenses at a glance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+.starter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);color:var(--bg);margin:8px 0 28px}
+.starter>a{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.starter>a+a{border-left:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
+.starter small{font-size:12px;text-transform:uppercase;opacity:.7}
+.starter b{font:26px/1.05 var(--d);font-weight:400;text-transform:uppercase}
+.starter span{font-size:14px;opacity:.85}
+.starter>a:hover b{color:var(--acc)}
+.starter h2{grid-column:1/-1;font-size:24px;text-transform:uppercase;padding:16px 20px 0}
+@media(max-width:820px){.starter{grid-template-columns:repeat(2,minmax(0,1fr))}.starter>a:nth-of-type(3){border-left:0}.starter>a:nth-of-type(n+3){border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}}
+.filters{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;border-block:1px solid var(--rule);padding:12px 0;margin-bottom:0}
+.filters>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.filters small{font-size:12px;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.chip{font:500 13px var(--s);text-transform:uppercase;border:1px solid var(--rule);background:none;color:var(--ink);padding:0 12px;min-height:36px;cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.count{margin-left:auto;font:italic 500 18px var(--i);color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));border-left:1px solid var(--hair)}
+.app{padding:18px 18px 16px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;flex-direction:column;gap:8px}
+.app .hd{display:flex;justify-content:space-between;gap:8px;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.app h3{font-size:26px;text-transform:uppercase}
+.app h3 a:hover{color:var(--acc)}
+.app p{margin:0;font-size:15px}
+.app .best{color:var(--mute);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:6px}
+.tag{font-size:12px;text-transform:uppercase;border:1px solid var(--hair);padding:2px 7px}
+.tag.lic{border-color:var(--ink);font-weight:500}
+.tag.oss{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.visit{font:500 13px var(--s);text-transform:uppercase;border-bottom:1px solid var(--acc);align-self:flex-start;padding:2px 0;margin-top:4px}
+.visit:hover{color:var(--acc)}
+.empty{padding:30px 0;font:italic 500 22px var(--i);color:var(--mute)}
+.fine{font-size:13px;color:var(--mute);margin:14px 0 0;max-width:80ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast small"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="./" aria-current="page">Software</a>
+  </nav>
+
+  <header style="padding:4px 0 18px">
+    <div class="meta"><span><b>Software</b> | Resource list</span><span>All free to start</span></div>
+    <h1 style="font-size:clamp(34px,4.6vw,56px);text-transform:uppercase;margin:12px 0 8px">Free software for makers</h1>
+    <p class="dek">Everything you need to design, slice, cut and code, without paying for a license. Most of it is open source.</p>
+  </header>
+
+  <section class="starter" aria-label="Starter kit">
+    <h2>New here? Start with these four</h2>
+    <a href="https://www.tinkercad.com" target="_blank" rel="noopener"><small>Design in 3D</small><b>Tinkercad</b><span>Drag-and-drop 3D design in your browser.</span></a>
+    <a href="https://github.com/SoftFever/OrcaSlicer" target="_blank" rel="noopener"><small>Slice for printing</small><b>OrcaSlicer</b><span>Turns models into printer instructions for most printers.</span></a>
+    <a href="https://inkscape.org" target="_blank" rel="noopener"><small>Draw for the laser</small><b>Inkscape</b><span>Vector drawing for laser cutting and vinyl.</span></a>
+    <a href="https://www.kicad.org" target="_blank" rel="noopener"><small>Design circuits</small><b>KiCad</b><span>Schematics and circuit boards, used by pros too.</span></a>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter software">
+    <div id="cats"><small>Show</small></div>
+    <div id="plats"><small>Runs on</small></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="list" id="list"></div>
+  <p class="fine">“Free plan” and “free for personal use” tools have limits; check each license before using them for paid work. Plans and terms change, so confirm on each official site. Haus of Makers isn’t affiliated with any of these projects or companies.</p>
+
+  <div class="next" style="margin-top:28px">
+    <a href="../guides/first-3d-print.html"><small>Guide</small><span>Your first 3D print</span></a>
+    <a href="../tools/machine-quiz.html"><small>Tool</small><span>Which 3D printer should I buy?</span></a>
+  </div>
+</div>
+
+<footer class="wrap" style="margin-top:48px">
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
+</footer>
+
+<script>
+{
+const CATS={cad:'3D design & CAD',slice:'3D print slicers',laser:'Laser & vector',elec:'Electronics',cnc:'CNC',util:'Mesh & image tools'};
+const PL={w:'Windows',m:'Mac',l:'Linux',web:'Browser'};
+// license: oss = open source; free = free; plan = free plan with limits; personal = free for personal use
+const LIC={oss:'Open source',free:'Free',plan:'Free plan',personal:'Free for personal use'};
+const S=[
+{n:'Tinkercad',c:'cad',u:'https://www.tinkercad.com',p:['web'],l:'free',lv:'Beginner',d:'Build 3D models by stacking and cutting simple shapes, right in your browser. Also does basic circuits.',b:'First designs, kids, classrooms'},
+{n:'FreeCAD',c:'cad',u:'https://www.freecad.org',p:['w','m','l'],l:'oss',lv:'Intermediate',d:'Full parametric CAD for precise mechanical parts, with sketches, constraints and assemblies.',b:'Functional parts you’ll want to tweak later'},
+{n:'Onshape',c:'cad',u:'https://www.onshape.com',p:['web'],l:'plan',lv:'Intermediate',d:'Professional CAD that runs in the browser. On the free plan your designs are public.',b:'Pro-style CAD on any computer, including Chromebooks'},
+{n:'Autodesk Fusion',c:'cad',u:'https://www.autodesk.com/products/fusion-360/personal',p:['w','m'],l:'personal',lv:'Intermediate',d:'Popular CAD and CAM in one. The personal-use license is free for non-commercial projects, with some features limited.',b:'Hobby CAD plus CNC toolpaths'},
+{n:'Blender',c:'cad',u:'https://www.blender.org',p:['w','m','l'],l:'oss',lv:'Advanced',d:'3D modeling, sculpting and rendering. Great for organic shapes, figures and art pieces.',b:'Sculpted and artistic models'},
+{n:'OpenSCAD',c:'cad',u:'https://openscad.org',p:['w','m','l'],l:'oss',lv:'Intermediate',d:'Design 3D models by writing simple code. Perfect for customizable, parametric parts.',b:'People who like code; customizable designs'},
+{n:'OrcaSlicer',c:'slice',u:'https://github.com/SoftFever/OrcaSlicer',p:['w','m','l'],l:'oss',lv:'Beginner',d:'A feature-rich slicer with profiles for most popular FDM printers and built-in calibration tests.',b:'Most FDM printers, especially if you own more than one brand'},
+{n:'PrusaSlicer',c:'slice',u:'https://github.com/prusa3d/PrusaSlicer',p:['w','m','l'],l:'oss',lv:'Beginner',d:'Prusa’s polished slicer, which also supports many other brands of printer.',b:'Prusa printers and reliable everyday slicing'},
+{n:'UltiMaker Cura',c:'slice',u:'https://ultimaker.com/software/ultimaker-cura/',p:['w','m','l'],l:'oss',lv:'Beginner',d:'One of the most widely used slicers, with hundreds of printer profiles and plugins.',b:'UltiMaker printers and a huge range of others'},
+{n:'Bambu Studio',c:'slice',u:'https://bambulab.com/en/download/studio',p:['w','m','l'],l:'oss',lv:'Beginner',d:'Bambu Lab’s slicer, with multicolor painting and direct printing to Bambu printers.',b:'Bambu Lab printers and multicolor prints'},
+{n:'CHITUBOX Basic',c:'slice',u:'https://www.chitubox.com',p:['w','m','l'],l:'free',lv:'Beginner',d:'The free version of a popular resin slicer for adding supports and hollowing models.',b:'Resin printers'},
+{n:'Lychee Slicer',c:'slice',u:'https://mango3d.io',p:['w','m','l'],l:'plan',lv:'Beginner',d:'A resin slicer known for its smart auto-supports. The free plan covers the basics.',b:'Resin miniatures and figures'},
+{n:'Inkscape',c:'laser',u:'https://inkscape.org',p:['w','m','l'],l:'oss',lv:'Beginner',d:'Vector drawing, like Illustrator. Draw cut lines, trace images and design signs.',b:'Laser cutting, vinyl cutting and SVG files'},
+{n:'LaserGRBL',c:'laser',u:'https://lasergrbl.com',p:['w'],l:'oss',lv:'Beginner',d:'Sends designs to GRBL-based diode laser engravers, with good photo-engraving tools.',b:'Budget diode lasers on Windows'},
+{n:'Boxes.py',c:'laser',u:'https://festi.info/boxes.py/',p:['web'],l:'oss',lv:'Beginner',d:'Generates laser-cut box, tray and enclosure designs with finger joints from your measurements.',b:'Quick boxes and enclosures'},
+{n:'MakerCase',c:'laser',u:'https://en.makercase.com',p:['web'],l:'free',lv:'Beginner',d:'Enter dimensions and material thickness, then download a ready-to-cut box.',b:'Simple laser-cut boxes'},
+{n:'KiCad',c:'elec',u:'https://www.kicad.org',p:['w','m','l'],l:'oss',lv:'Intermediate',d:'Draw schematics and design printed circuit boards, ready to send to a board maker.',b:'Your own circuit boards'},
+{n:'Arduino IDE',c:'elec',u:'https://www.arduino.cc/en/software',p:['w','m','l'],l:'oss',lv:'Beginner',d:'Write and upload code to Arduino and many other microcontroller boards.',b:'First electronics and coding projects'},
+{n:'Wokwi',c:'elec',u:'https://wokwi.com',p:['web'],l:'plan',lv:'Beginner',d:'Simulate Arduino, ESP32 and Raspberry Pi Pico projects in the browser, no hardware needed.',b:'Trying circuits before buying parts'},
+{n:'Thonny',c:'elec',u:'https://thonny.org',p:['w','m','l'],l:'oss',lv:'Beginner',d:'A simple Python editor that also programs MicroPython boards like the Raspberry Pi Pico.',b:'Learning Python and MicroPython'},
+{n:'Falstad Circuit Simulator',c:'elec',u:'https://www.falstad.com/circuit/',p:['web'],l:'free',lv:'Beginner',d:'Watch current flow through animated circuits to understand how they work.',b:'Learning how circuits behave'},
+{n:'Carbide Create',c:'cnc',u:'https://carbide3d.com/carbidecreate/',p:['w','m'],l:'free',lv:'Beginner',d:'Simple 2D design and toolpaths for CNC routers. Free to use; some advanced features cost extra.',b:'Carved signs and first CNC projects'},
+{n:'Easel',c:'cnc',u:'https://www.inventables.com/technologies/easel',p:['web'],l:'plan',lv:'Beginner',d:'Design and carve in one browser app. Made for Inventables machines, and works with other GRBL routers.',b:'Beginner CNC carving'},
+{n:'Universal Gcode Sender',c:'cnc',u:'https://winder.github.io/ugs_website/',p:['w','m','l'],l:'oss',lv:'Intermediate',d:'Sends G-code to GRBL-based CNC machines and lets you jog, zero and monitor jobs.',b:'Running hobby CNC routers'},
+{n:'Kiri:Moto',c:'cnc',u:'https://grid.space/kiri',p:['web'],l:'oss',lv:'Intermediate',d:'A browser-based slicer and CAM tool for 3D printing, CNC milling and laser cutting.',b:'One free tool for several machines'},
+{n:'MeshLab',c:'util',u:'https://www.meshlab.net',p:['w','m','l'],l:'oss',lv:'Intermediate',d:'Repair, clean up and simplify 3D meshes, including 3D scans.',b:'Fixing broken STL files'},
+{n:'GIMP',c:'util',u:'https://www.gimp.org',p:['w','m','l'],l:'oss',lv:'Intermediate',d:'Photo editing, like Photoshop. Prepare images for laser engraving and print graphics.',b:'Photo engraving prep'}
+];
+const $=id=>document.getElementById(id);
+let cat='all',plat='any';
+try{const v=JSON.parse(sessionStorage.getItem('hom-sw')||'{}');if(CATS[v.cat])cat=v.cat;if(PL[v.plat])plat=v.plat}catch(e){}
+const chip=(g,k,t,on)=>`<button type="button" class="chip" data-g="${g}" data-k="${k}" aria-pressed="${on}">${t}</button>`;
+function draw(){
+  $('cats').innerHTML='<small>Show</small>'+chip('c','all','All',cat==='all')+Object.entries(CATS).map(([k,t])=>chip('c',k,t,cat===k)).join('');
+  $('plats').innerHTML='<small>Runs on</small>'+chip('p','any','Any',plat==='any')+Object.entries(PL).map(([k,t])=>chip('p',k,t,plat===k)).join('');
+  const L=S.filter(s=>(cat==='all'||s.c===cat)&&(plat==='any'||s.p.includes(plat)));
+  $('count').textContent=L.length+(L.length===1?' program':' programs');
+  $('list').innerHTML=L.length?L.map(s=>`<article class="app"><div class="hd"><span>${CATS[s.c]}</span><span>${s.lv}</span></div><h3><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a></h3><p>${s.d}</p><p class="best">Best for: ${s.b}</p><div class="tags"><span class="tag lic ${s.l==='oss'?'oss':''}">${LIC[s.l]}</span>${s.p.map(p=>`<span class="tag">${PL[p]}</span>`).join('')}</div><a class="visit" href="${s.u}" target="_blank" rel="noopener">Official site ↗</a></article>`).join(''):'<p class="empty">Nothing matches both filters. Try “Any”.</p>';
+  try{sessionStorage.setItem('hom-sw',JSON.stringify({cat,plat}))}catch(e){}
+}
+document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g==='c')cat=b.dataset.k;else plat=b.dataset.k;draw();document.querySelector(`.chip[data-g="${b.dataset.g}"][data-k="${b.dataset.k}"]`).focus()});
+draw();
+}
+</script>
+</body>
+</html>
