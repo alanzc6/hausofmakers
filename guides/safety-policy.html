@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makerspace safety and sign-off policy · Haus of Makers</title>
+<meta name="description" content="How to write a makerspace safety and sign-off policy: machine risk tiers, one-page machine guides, what a sign-off includes, who can train, tracking, house rules, fair enforcement, emergency planning and a copyable policy template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261215b">
+<script src="../js/site.js?v=20261215b" defer></script>
+<style>
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);margin:16px 0 8px}
+.tiers>div{padding:16px 18px;display:flex;flex-direction:column;gap:6px;border-top:8px solid}
+.tiers>div+div{border-left:1px solid var(--rule)}
+.tiers .t1{border-top-color:#8fb4cc}.tiers .t2{border-top-color:#e0b94a}.tiers .t3{border-top-color:var(--acc)}
+.tiers .lvl{font-size:12px;text-transform:uppercase;color:var(--mute)}
+.tiers h4{font:22px/1.1 var(--d);text-transform:uppercase;margin:0}
+.tiers p{margin:0;font-size:15px!important}
+.tiers small{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.tiers{grid-template-columns:minmax(0,1fr)}.tiers>div+div{border-left:0}}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0;border-top:1px solid var(--rule)}
+.ladder div{display:flex;gap:10px;align-items:flex-start;padding:12px 12px 12px 0;font-size:15px}
+.ladder b{font:30px/1 var(--d);font-weight:400;color:var(--acc)}
+@media(max-width:700px){.ladder{grid-template-columns:minmax(0,1fr)}.ladder div{border-bottom:1px solid var(--hair)}}
+.tplbar{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--rule);border-bottom:0;padding:8px 8px 8px 14px;margin-top:14px;font-size:13px;text-transform:uppercase;color:var(--mute)}
+#tpl{margin:0;padding:16px;border:1px solid var(--rule);background:var(--paper);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg{font-size:13px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="pegboard" data-bg="#f26419"></div>
+    <div>
+      <div class="meta"><span><b>Run a makerspace</b> | Safety</span><span>Dec 14, 2026 · 11 min read</span></div>
+      <h1>Writing a safety and sign-off policy</h1>
+      <p class="dek">Who can use which machine, how they learn, and how you keep track, written down before opening day, not after the first accident.</p>
+    </div>
+  </header>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Sort every machine into risk tiers. The riskier the machine, the more training before solo use.</li>
+      <li>Write a one-page guide for each machine: safety gear, allowed materials, steps, emergency stop and cleanup.</li>
+      <li>Only trained, approved members can sign others off, and every sign-off is recorded in one place.</li>
+      <li>Set house rules everyone follows, and a clear, fair process when someone breaks them.</li>
+      <li>Post emergency information at every exit and review the whole policy at least once a year.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#tiers">Risk tiers</a><a href="#guides">Machine guides</a><a href="#signoff">Sign-offs</a><a href="#trainers">Trainers</a><a href="#tracking">Tracking</a><a href="#rules">House rules</a><a href="#enforce">Enforcement</a><a href="#emergency">Emergencies</a><a href="#template">Template</a>
+  </div>
+
+  <article class="body">
+    <section id="tiers">
+      <h2>Sort machines into risk tiers</h2>
+      <p>Not every tool needs a class. A simple three-tier system keeps training proportional: quick for low-risk tools, thorough for the ones that can cause serious injury or fire.</p>
+      <div class="tiers wide">
+        <div class="t1"><span class="lvl">Tier 1</span><h4>Orientation only</h4><p>Covered in the general new-member tour.</p><small>Examples: hand tools, glue guns, sewing machines, the electronics bench</small></div>
+        <div class="t2"><span class="lvl">Tier 2</span><h4>Short checkout</h4><p>A hands-on session with a trainer, then the member shows they can do it.</p><small>Examples: 3D printers, vinyl cutter, soldering stations, drill press</small></div>
+        <div class="t3"><span class="lvl">Tier 3</span><h4>Class and test</h4><p>A full class, supervised practice, and a practical test before solo use.</p><small>Examples: laser cutter, table saw, bandsaw, CNC router, lathe, welding</small></div>
+      </div>
+      <p class="src">Example placement only. Put each machine where it fits your space, your members and your insurer’s requirements.</p>
+    </section>
+
+    <section id="guides">
+      <h2>Write a one-page guide for each machine</h2>
+      <p>A short written guide, sometimes called a standard operating procedure, is the backbone of every sign-off. Post it on or beside the machine and keep a copy online. Each one covers:</p>
+      <div class="cols">
+        <div><h4>Before you start</h4><p>Checks to do first, like the laser’s air assist and exhaust, or a saw blade’s condition.</p></div>
+        <div><h4>Safety gear</h4><p>What to wear, such as eye and ear protection, and what not to wear, like loose sleeves, gloves near spinning blades, or dangling jewelry.</p></div>
+        <div><h4>Materials</h4><p>What’s allowed and what’s banned. For a laser, list both, and always ban PVC and vinyl.</p></div>
+        <div><h4>Step by step</h4><p>The normal way to run a job, in short numbered steps with photos if you can.</p></div>
+        <div><h4>Emergency stop</h4><p>Where the stop button or power switch is, and what to do if something goes wrong.</p></div>
+        <div><h4>Cleanup and reporting</h4><p>How to leave the machine for the next person, and who to tell if it’s damaged.</p></div>
+      </div>
+    </section>
+
+    <section id="signoff">
+      <h2>What a sign-off includes</h2>
+      <ol class="steps">
+        <li><div><h3>Read the guide</h3><p>The member reads the machine guide before the session, so time with the trainer goes on hands-on practice.</p></div></li>
+        <li><div><h3>Watch a demonstration</h3><p>The trainer runs a real job, explains the risks and shows the emergency stop.</p></div></li>
+        <li><div><h3>Practice with help</h3><p>The member runs a job while the trainer watches and coaches.</p></div></li>
+        <li><div><h3>Show they can do it</h3><p>The member completes a job on their own, including setup, safety checks and cleanup, while the trainer observes without helping.</p></div></li>
+        <li><div><h3>Record it</h3><p>The trainer records the sign-off: who, which machine, the date and who signed them off.</p></div></li>
+      </ol>
+      <p class="tip">A sign-off is about showing safe habits, not passing a quiz. If someone isn’t ready, schedule another practice session. No shame in it.</p>
+    </section>
+
+    <section id="trainers">
+      <h2>Decide who can sign people off</h2>
+      <ul>
+        <li><b>Approve trainers by machine.</b> Someone can be a laser trainer without being a table saw trainer.</li>
+        <li><b>Set a bar for trainers:</b> for example, signed off for a while, regular use of the machine, and observed teaching at least one session alongside an existing trainer.</li>
+        <li><b>Name an area lead</b> for each zone, like wood shop, lasers or 3D printing, who keeps the guides up to date and decides when a machine is out of service.</li>
+        <li><b>Thank your trainers.</b> Reduced dues, free materials or simple recognition keeps volunteers teaching.</li>
+      </ul>
+    </section>
+
+    <section id="tracking">
+      <h2>Track sign-offs in one place</h2>
+      <p>The classic failure is a spreadsheet nobody updates. Pick one system and make it the only source of truth.</p>
+      <div class="cols">
+        <div><h4>Membership software</h4><p>Many makerspace membership tools record sign-offs and can even control machine access with key fobs.</p></div>
+        <div><h4>A shared form</h4><p>Trainers submit a short online form after each sign-off, which fills a list anyone can check.</p></div>
+        <div><h4>Something visible</h4><p>A board of member names with colored tags per machine, so anyone can check before helping someone.</p></div>
+      </div>
+      <p><b>Plan for refreshers.</b> For tier 3 machines, consider asking members who haven’t used a machine in a long time to do a quick refresher before working solo again.</p>
+    </section>
+
+    <section id="rules">
+      <h2>Set house rules for everyone</h2>
+      <ul class="check">
+        <li>Only use machines you’re signed off on, and help others only on machines you’re signed off on too</li>
+        <li>Wear the safety gear listed in each machine’s guide</li>
+        <li>Never leave the laser cutter or other fire-risk machines running unattended</li>
+        <li>No working alone on tier 3 machines; someone else must be in the space</li>
+        <li>No using machines while impaired by alcohol, drugs or exhaustion</li>
+        <li>Under-18s follow your youth rules, such as working with a parent or a signed-off adult</li>
+        <li>Report every injury, near miss and broken machine, the same day</li>
+        <li>Tag a broken machine “Out of order” and don’t use it until it’s fixed</li>
+        <li>Clean up your work area and return tools before you leave</li>
+      </ul>
+    </section>
+
+    <section id="enforce">
+      <h2>Handle rule-breaking fairly</h2>
+      <p>Most safety slips are honest mistakes. A clear, step-by-step process means everyone is treated the same, and serious problems are still dealt with firmly.</p>
+      <div class="ladder">
+        <div><b>1</b><span>A friendly reminder on the spot</span></div>
+        <div><b>2</b><span>A conversation with the area lead and retraining</span></div>
+        <div><b>3</b><span>Sign-off suspended until retrained</span></div>
+        <div><b>4</b><span>Membership reviewed by your board or organizers</span></div>
+      </div>
+      <p>Skip straight to a suspension for anything that put someone in real danger, and write down every step so decisions are consistent.</p>
+    </section>
+
+    <section id="emergency">
+      <h2>Plan for emergencies</h2>
+      <ul>
+        <li><b>Post emergency numbers</b> by every exit and phone: your local number (911 in the US and Canada, 112 in Europe, 999 in the UK), the space’s address, and key contacts.</li>
+        <li><b>Fire extinguishers:</b> a CO₂ extinguisher by the laser, and general-purpose ones near the exits. Show members where they are.</li>
+        <li><b>First aid:</b> a well-stocked kit, an eye-wash station near chemicals and power tools, and ideally some members trained in first aid.</li>
+        <li><b>Exits and shutoffs:</b> keep exits clear, and label the main electrical panel and any emergency stop buttons.</li>
+        <li><b>Incident reports:</b> a short form for what happened, who was involved, and what will change. Review them at members’ meetings.</li>
+      </ul>
+      <div class="warn"><b>In an emergency, call your local emergency number first,</b> then follow your space’s plan.</div>
+    </section>
+
+    <section id="template">
+      <h2>Starter policy template</h2>
+      <p>Copy this outline, fill in the brackets with your own details, and adapt it to your space.</p>
+      <div class="tplbar"><span>Plain-text template</span><button type="button" class="btn" id="copy">Copy template</button></div>
+      <pre id="tpl">[SPACE NAME] SAFETY AND SIGN-OFF POLICY
+Last reviewed: [DATE]
+
+1. PURPOSE
+Keep everyone safe and our equipment working. All members and visitors agree to follow this policy.
+
+2. MACHINE TIERS
+Tier 1, orientation only: [LIST]
+Tier 2, short checkout: [LIST]
+Tier 3, class and practical test: [LIST]
+
+3. SIGN-OFFS
+- Members may only use machines they are signed off on.
+- Sign-offs are given by approved trainers for that machine.
+- Each sign-off is recorded in [SYSTEM] with the member, machine, date and trainer.
+- Tier 3 users who have not used a machine for [TIME] complete a refresher before working alone.
+
+4. HOUSE RULES
+- Wear the safety gear listed in each machine guide.
+- Never leave fire-risk machines running unattended.
+- No working alone on tier 3 machines.
+- No machine use while impaired.
+- Under-18s: [YOUR YOUTH RULES].
+- Report injuries, near misses and damage the same day to [CONTACT].
+- Tag broken machines "Out of order" and do not use them.
+
+5. ENFORCEMENT
+Reminder, then retraining, then suspended sign-off, then membership review. Serious safety breaches may lead to immediate suspension.
+
+6. EMERGENCIES
+Emergency number: [NUMBER]. Address: [ADDRESS].
+First aid kit: [LOCATION]. Fire extinguishers: [LOCATIONS].
+Main power shutoff: [LOCATION].
+
+7. REVIEW
+This policy is reviewed every [PERIOD] by [ROLE].</pre>
+      <p class="msg" id="msg"></p>
+      <p class="src">This guide and template are a starting point, not legal advice. Check what your insurer, landlord and local workplace safety rules require.</p>
+    </section>
+
+    <div class="next">
+      <a href="membership-models.html"><small>Guide</small><span>Membership models</span></a>
+      <a href="start-a-makerspace.html"><small>Guide</small><span>Start a makerspace from zero</span></a>
+    </div>
+  </article>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>The shop letter</h3>
+      <p style="margin:0;max-width:44ch">One email a month: a new guide, a machine tip and a makerspace worth visiting.</p>
+      <form id="news"><input id="em" type="email" required placeholder="you@example.com" aria-label="Email address"><button>Subscribe</button></form>
+      <p class="note" id="nmsg">Signups aren’t connected yet.</p>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p></div>
+</footer>
+<script src="../js/art.js?v=20261215b"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+<script>
+{
+const b=document.getElementById('copy'),m=document.getElementById('msg');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('tpl').textContent);m.textContent='Template copied. Paste it into your own document.'}catch(e){m.textContent='Couldn’t copy here. Select the text and copy it instead.'}});
+}
+</script>
+</body>
+</html>
