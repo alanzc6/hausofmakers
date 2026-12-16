@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Bambu Studio · Haus of Makers</title>
+<meta name="description" content="A friendly beginner’s guide to Bambu Studio for Bambu Lab printers: connecting your printer, picking plate, filament and presets, placing models, the settings that matter, AMS multicolor and sending a print.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261216b">
+<script src="../js/site.js?v=20261216b" defer></script>
+<style>
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
+.layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
+.layers svg{width:100%;height:auto;margin:0 auto 8px}
+.layers h4{font:20px/1.1 var(--d);text-transform:uppercase;margin:0 0 4px}
+.layers p{font-size:14px;margin:0;color:var(--mute)}
+.layers .ok h4{color:var(--acc)}
+@media(max-width:560px){.layers{grid-template-columns:minmax(0,1fr)}.layers>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing" aria-current="page">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="printer" data-bg="#262624"></div>
+    <div>
+      <div class="meta"><span><b>3D printing</b> | Software</span><span>Dec 16, 2026 · 11 min read</span></div>
+      <h1>How to use Bambu Studio</h1>
+      <p class="dek">Got a Bambu Lab printer? Bambu Studio is its home base: slice, send and watch your print from one app. Here’s how to go from a downloaded model to a finished print without getting lost in the menus.</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Download Bambu Studio free, sign in to your Bambu account, and bind your printer.</li>
+      <li>In <b>Prepare</b>, pick your printer, plate type, filament and a process preset like 0.20 mm Standard.</li>
+      <li>Import your model, lay it flat, and turn on supports only if you need them.</li>
+      <li>Click <b>Slice plate</b> and check the <b>Preview</b>.</li>
+      <li>Click <b>Print plate</b>, match your filament to the right AMS slot, and hit <b>Send</b>.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#what">What it is</a><a href="#setup">Setup</a><a href="#tabs">The tabs</a><a href="#left">Printer and filament</a><a href="#model">Place the model</a><a href="#settings">Settings</a><a href="#color">Multicolor</a><a href="#send">Slice and send</a><a href="#tips">Pro tips</a>
+  </div>
+
+  <article class="body">
+    <section id="what">
+      <h2>What Bambu Studio is</h2>
+      <p>Bambu Studio is the free slicer made by Bambu Lab for its printers: the A1 mini, A1, P1S, X1 Carbon, H2D and the rest of the family. It turns a 3D model into print instructions, just like any slicer, but it also sends the job straight to your printer, shows you the camera, and handles multicolor printing with the AMS (Bambu’s automatic filament changer).</p>
+      <p>It’s open source and based on PrusaSlicer, so if you’ve used that, a lot will feel familiar. It runs on Windows, Mac and Linux, and Bambu updates it often (version 2.x in 2026). Buttons occasionally move between updates, but the flow stays the same.</p>
+      <p class="tip">Not using a Bambu printer? Try <a href="cura-guide.html">UltiMaker Cura</a> or OrcaSlicer instead. OrcaSlicer is a free community spin-off of Bambu Studio that supports lots of other brands.</p>
+    </section>
+
+    <section id="setup">
+      <h2>Install and connect your printer</h2>
+      <ol class="steps">
+        <li><div><h3>Download it</h3><p>Get Bambu Studio from bambulab.com. When you first open it, pick your region and sign in to your Bambu Lab account.</p></div></li>
+        <li><div><h3>Pick your printers</h3><p>The setup wizard asks which printer models and filaments you have. Just tick yours. You can add more later.</p></div></li>
+        <li><div><h3>Bind your printer</h3><p>Link the printer to your account, either through the <b>Bambu Handy</b> phone app or in Bambu Studio’s Device tab. Once it’s bound, you can print from anywhere and watch from your phone.</p></div></li>
+        <li><div><h3>Allow the network plug-in</h3><p>Bambu Studio will ask to install its network plug-in. You need it to send prints over Wi-Fi. Your computer and printer should be on the same network for the smoothest experience.</p></div></li>
+      </ol>
+      <p>Prefer to stay off the cloud? Bambu printers have a <b>LAN-only mode</b> you can turn on from the printer’s screen, or you can export a file to a microSD card and print from that.</p>
+    </section>
+
+    <section id="tabs">
+      <h2>The tabs across the top</h2>
+      <div class="cols">
+        <div><h4>Home</h4><p>Recent projects, plus a shortcut to MakerWorld, Bambu’s free model site.</p></div>
+        <div><h4>Prepare</h4><p>Where the work happens: printer, filament, settings and your models on the plate.</p></div>
+        <div><h4>Preview</h4><p>Shows the sliced layers, print time, filament used and estimated cost.</p></div>
+        <div><h4>Device</h4><p>Live camera, temperatures, AMS slots and print controls for your printer.</p></div>
+      </div>
+      <p>You’ll also see Project (notes and pictures saved with a file) and Calibration (tests for tuning filament). Feel free to ignore those for now.</p>
+    </section>
+
+    <section id="left">
+      <h2>Printer, plate and filament</h2>
+      <p>The left side of the Prepare tab is all about your setup. Get these right and most of the hard work is done for you:</p>
+      <ul>
+        <li><b>Printer:</b> choose your exact model and nozzle size (0.4 mm unless you swapped it).</li>
+        <li><b>Plate type:</b> pick the build plate that’s actually on your printer, like Textured PEI or Cool Plate. It changes the bed temperature, so it matters.</li>
+        <li><b>Filament:</b> one row for each filament. If you have an AMS, click the sync button and Bambu Studio reads what’s loaded, colors included. Without an AMS, pick your filament type and brand from the list. “Generic PLA” works fine for most PLA.</li>
+        <li><b>Process:</b> the preset with all your print settings, like “0.20mm Standard.” Lower numbers mean finer layers (and longer prints); “Strength” presets add more walls.</li>
+      </ul>
+    </section>
+
+    <section id="model">
+      <h2>Import and place your model</h2>
+      <p>Click <b>Import</b> (or press Ctrl+I, Cmd+I on a Mac), or just drag an STL, 3MF, OBJ or STEP file onto the plate. Then use the toolbar above the plate:</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Tool</th><th>Shortcut</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Auto orient</td><td></td><td>Turns the model to what Bambu Studio thinks is the best side down.</td></tr>
+          <tr><td>Arrange</td><td>A</td><td>Spreads everything out neatly on the plate.</td></tr>
+          <tr><td>Move, rotate, scale</td><td>M, R, S</td><td>Exactly what they sound like. Type exact numbers for precise sizes.</td></tr>
+          <tr><td>Lay on face</td><td>F</td><td>Click any flat face and it becomes the bottom. The single most useful button here.</td></tr>
+          <tr><td>Cut</td><td>C</td><td>Slice a model into pieces, so big things fit or print without supports.</td></tr>
+          <tr><td>Support painting</td><td>L</td><td>Paint exactly where you do and don’t want supports.</td></tr>
+          <tr><td>Color painting</td><td>N</td><td>Paint colors onto a model for multicolor prints.</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Plates:</b> click the little plus to add more plates when one is full. Each plate is its own print, and you can slice and print them one at a time or all together. Projects from MakerWorld often come with several plates already set up.</p>
+    </section>
+
+    <section id="settings">
+      <h2>The settings that matter</h2>
+      <p>The process settings sit below the printer and filament. There’s a <b>Global</b> tab (applies to everything) and an <b>Objects</b> tab (settings for just one model). Flip the <b>Advanced</b> switch to see everything. For most prints, these are all you’ll touch:</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Setting</th><th>Where</th><th>Good starting point</th></tr></thead>
+        <tbody>
+          <tr><td>Layer height</td><td>Quality</td><td>0.20 mm for everyday; 0.12–0.16 mm for detailed figures; 0.28 mm for quick drafts.</td></tr>
+          <tr><td>Wall loops</td><td>Strength</td><td>2 for decorations, 3–4 for parts that need to be tough.</td></tr>
+          <tr><td>Sparse infill density</td><td>Strength</td><td>15% for most things; 25–40% for strong parts.</td></tr>
+          <tr><td>Infill pattern</td><td>Strength</td><td>Grid is the default. Gyroid looks cool and is strong in every direction.</td></tr>
+          <tr><td>Enable support</td><td>Support</td><td>Off unless parts hang in mid-air. When it’s on, <b>tree (auto)</b> is easy to peel off and great for figures.</td></tr>
+          <tr><td>Brim type</td><td>Others</td><td>Auto works well. Use a bigger brim for tall, skinny or warpy parts.</td></tr>
+          <tr><td>Seam position</td><td>Quality</td><td>“Aligned” or “Back” keeps the little seam line in one place.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Any setting you change gets a little undo arrow next to it, so you can see what’s different from the preset. Click the arrow to put it back. Like your changes? Save them as your own preset with the save icon.</p>
+    </section>
+
+    <section id="color">
+      <h2>Multicolor printing (with an AMS)</h2>
+      <p>This is where Bambu printers really shine. If you have an AMS (or an AMS lite), you can print up to four colors per unit, more if you chain them:</p>
+      <ul>
+        <li><b>Multi-part models</b> (like a keychain with separate text) let you assign a filament to each part in the Objects list. Just click the color number next to each part.</li>
+        <li><b>Color painting</b> lets you brush colors right onto a single model. Use the fill tool to color whole faces at once.</li>
+        <li><b>Expect some waste.</b> Every color change purges a bit of filament into the “poop” chute, plus a prime tower on the plate. Fewer color changes per layer means less waste and a faster print.</li>
+        <li><b>Check the preview.</b> It shows each color and how much filament each one uses, including what gets flushed.</li>
+      </ul>
+      <p>Designing your own two-color keychain? Our <a href="tinkercad-guide.html">Tinkercad guide</a> shows you how to keep the text and the tag as separate parts so they’re easy to color.</p>
+    </section>
+
+    <section id="send">
+      <h2>Slice, check, and send</h2>
+      <ol class="steps">
+        <li><div><h3>Slice the plate</h3><p>Click <b>Slice plate</b> at the top right. Bambu Studio flips to the Preview tab when it’s done.</p></div></li>
+        <li><div><h3>Check the preview</h3><p>Drag the slider on the right to go through the layers. Look for anything floating with nothing underneath, and make sure the first layer fully touches the plate. The summary shows time, filament and cost.</p></div></li>
+        <li><div><h3>Click Print plate</h3><p>A window pops up. Pick your printer, then check the filament mapping: each color in your file needs to point at the right AMS slot.</p></div></li>
+        <li><div><h3>Leave the checks on</h3><p>Keep <b>Bed leveling</b> and <b>Flow dynamics calibration</b> ticked, especially when you change filament. They take a couple of extra minutes and save a lot of failed prints. Timelapse is optional, but fun.</p></div></li>
+        <li><div><h3>Send it</h3><p>Hit <b>Send</b>. Switch to the Device tab (or the Bambu Handy app) to watch the first layer on the camera.</p></div></li>
+      </ol>
+      <p>No network? Use the arrow next to Print plate to <b>Export plate sliced file</b>, save it to a microSD card, and start the print from the printer’s screen.</p>
+    </section>
+
+    <section id="tips">
+      <h2>Pro tips</h2>
+      <ul>
+        <li><b>Open MakerWorld projects directly.</b> Many models on MakerWorld come with print profiles already tuned for Bambu printers. Click “Open in Bambu Studio” and they load with the right plates and settings. More on that in <a href="free-3d-models.html">where to find free 3D models</a>.</li>
+        <li><b>Run the calibration tests</b> in the Calibration tab when a new filament isn’t printing well. Flow rate and pressure advance are the usual fixes.</li>
+        <li><b>Dry your filament.</b> Stringing and rough surfaces are often just damp filament, not a settings problem. See <a href="pla-petg-tpu.html">PLA, PETG or TPU?</a> for storage tips.</li>
+        <li><b>Use “Print by object”</b> (in the Others settings) when printing several small things, so one failure doesn’t take down the whole plate. It only works if the parts are short enough to clear the toolhead.</li>
+        <li><b>Keep it updated</b>, along with your printer’s firmware. New releases often bring new features and fix bugs.</li>
+        <li><b>Work out what it costs.</b> Plug the time and grams from the preview into our <a href="../tools/print-cost.html">print cost estimator</a>.</li>
+      </ul>
+    </section>
+
+    <div class="next">
+      <a href="free-3d-models.html"><small>Resource</small><span>Where to find free 3D models</span></a>
+      <a href="cura-guide.html"><small>Guide</small><span>Using UltiMaker Cura</span></a>
+    </div>
+  </article>
+  </div>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261216b"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>

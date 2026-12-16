@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use UltiMaker Cura · Haus of Makers</title>
+<meta name="description" content="A friendly beginner’s guide to UltiMaker Cura: adding your printer, placing models, the Recommended and Custom settings that matter, supports and brims, slicing, previewing and printing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261216b">
+<script src="../js/site.js?v=20261216b" defer></script>
+<style>
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
+.layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
+.layers svg{width:100%;height:auto;margin:0 auto 8px}
+.layers h4{font:20px/1.1 var(--d);text-transform:uppercase;margin:0 0 4px}
+.layers p{font-size:14px;margin:0;color:var(--mute)}
+.layers .ok h4{color:var(--acc)}
+@media(max-width:560px){.layers{grid-template-columns:minmax(0,1fr)}.layers>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing" aria-current="page">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="printer" data-bg="#8fb4cc"></div>
+    <div>
+      <div class="meta"><span><b>3D printing</b> | Software</span><span>Dec 16, 2026 · 11 min read</span></div>
+      <h1>How to use UltiMaker Cura</h1>
+      <p class="dek">Cura is the free slicer that works with almost any printer. It looks a little overwhelming at first (there are hundreds of settings), but you only need about ten of them. Here they are.</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Download Cura free from UltiMaker’s website and add your printer from the list.</li>
+      <li>Open your model, pick your material, and choose a profile like 0.2 mm.</li>
+      <li>Set infill, turn supports on if parts hang in mid-air, and add a brim if it’s small or tall.</li>
+      <li>Click <b>Slice</b>, check the <b>Preview</b>, then save to a USB stick or SD card (or send it over the network).</li>
+      <li>Only open Custom settings when you need to. Change one thing at a time.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#what">What it is</a><a href="#setup">Setup</a><a href="#screen">The screen</a><a href="#model">Place the model</a><a href="#settings">Recommended settings</a><a href="#custom">Custom settings</a><a href="#preview">Slice and preview</a><a href="#print">Print it</a><a href="#tips">Pro tips</a>
+  </div>
+
+  <article class="body">
+    <section id="what">
+      <h2>What Cura actually does</h2>
+      <p>Your printer can’t read a 3D model directly. A <b>slicer</b> chops the model into hundreds of thin layers and writes the exact path the nozzle should follow for each one, saved as a G-code file. Cura is one of the most popular slicers around. It’s free and open source, made by UltiMaker, and works with UltiMaker printers plus hundreds of others like Creality, Elegoo, Anycubic and Prusa.</p>
+      <p>It runs on Windows, Mac and Linux, and gets updated a few times a year (it’s on version 5.14 as of late 2026). Menus shift around a little between versions, but everything in this guide has been in the same place for years.</p>
+      <p class="tip">Got a Bambu Lab printer? Use <a href="bambu-studio-guide.html">Bambu Studio</a> instead. It talks to Bambu printers directly.</p>
+    </section>
+
+    <section id="setup">
+      <h2>Install it and add your printer</h2>
+      <ol class="steps">
+        <li><div><h3>Download it</h3><p>Grab UltiMaker Cura from ultimaker.com. It’s free. You can skip signing in to an UltiMaker account unless you’re using their cloud features.</p></div></li>
+        <li><div><h3>Add your printer</h3><p>The first time you open it, Cura asks you to add a printer. UltiMaker printers on your network show up on their own. For everything else, choose <b>Add a non-networked printer</b>, find your brand, and pick your exact model.</p></div></li>
+        <li><div><h3>Check the machine settings</h3><p>Under <b>Preferences → Printers → Machine Settings</b>, make sure the bed size and nozzle size (usually 0.4 mm) match your printer. If your exact model isn’t listed, pick the closest one and fix the bed size here.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="screen">
+      <h2>A quick tour</h2>
+      <p>Cura has three stages, as tabs across the top: <b>Prepare</b> (set everything up), <b>Preview</b> (see the sliced layers) and <b>Monitor</b> (watch networked printers). You’ll spend most of your time in Prepare.</p>
+      <div class="cols">
+        <div><h4>The build plate</h4><p>The 3D view in the middle, sized to your printer. Right-click and drag to orbit, scroll to zoom, Shift + drag (or the middle button) to pan.</p></div>
+        <div><h4>Top bar</h4><p>Three dropdowns: your printer, your material and nozzle, and the print settings panel. This is mission control.</p></div>
+        <div><h4>Left toolbar</h4><p>Shows up when you click a model: Move, Scale, Rotate, Mirror, Per-model settings and Support blockers.</p></div>
+        <div><h4>Bottom right</h4><p>The big <b>Slice</b> button, then print time, material used and your save or print options.</p></div>
+      </div>
+    </section>
+
+    <section id="model">
+      <h2>Open and place your model</h2>
+      <p>Click the folder icon (or press Ctrl+O, Cmd+O on a Mac) and open an STL, 3MF or OBJ file, or just drag it onto the window. Then click the model to use the tools on the left:</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Tool</th><th>Use it to</th><th>Tip</th></tr></thead>
+        <tbody>
+          <tr><td>Move (T)</td><td>Slide the model around the plate</td><td>Keep it near the middle for your first prints.</td></tr>
+          <tr><td>Scale (S)</td><td>Make it bigger or smaller</td><td>Keep “Uniform scaling” ticked so it doesn’t stretch. If a model shows up teeny tiny, it was probably made in inches; scale it by 2540%.</td></tr>
+          <tr><td>Rotate (R)</td><td>Turn the model</td><td>Use <b>Lay flat</b> or <b>Select face to align to the build plate</b> to put the flattest side down. This one tool saves more prints than any other.</td></tr>
+          <tr><td>Mirror (M)</td><td>Flip it, like making a left and right version</td><td></td></tr>
+          <tr><td>Per-model settings</td><td>Give one model different settings from the others</td><td>Handy when printing a few things at once.</td></tr>
+          <tr><td>Support blocker</td><td>Stop supports from growing in a spot</td><td>Click on the model to drop a little block where you don’t want support.</td></tr>
+        </tbody>
+      </table></div>
+      <p>If a model turns yellow and striped, it’s outside the printable area. Move it, shrink it or rotate it until it goes back to normal.</p>
+    </section>
+
+    <section id="settings">
+      <h2>The Recommended settings (start here)</h2>
+      <p>Click the print settings panel at the top right. You’ll see the <b>Recommended</b> view, which honestly covers most prints:</p>
+      <div class="cols">
+        <div><h4>Profile</h4><p>Picks your layer height. 0.2 mm is the classic all-rounder. Smaller numbers look smoother but take longer; 0.28 mm or so is great for quick drafts.</p></div>
+        <div><h4>Infill</h4><p>How full the inside is. 15–20% is plenty for most things. Go up to 40% or more for parts that take a beating.</p></div>
+        <div><h4>Support</h4><p>Tick it if your model has parts hanging in mid-air with nothing underneath. Leave it off if everything is built on something below.</p></div>
+        <div><h4>Adhesion</h4><p>Adds a brim, a thin ring around the base that helps small or tall parts stay stuck. Turn it on if corners keep lifting.</p></div>
+      </div>
+      <p>Make sure the right <b>material</b> is selected in the top bar (PLA, PETG and so on). That one choice sets the temperatures for you. Not sure which material to use? See <a href="pla-petg-tpu.html">PLA, PETG or TPU?</a></p>
+    </section>
+
+    <section id="custom">
+      <h2>Custom settings (when you need them)</h2>
+      <p>Click <b>Custom</b> and you’ll see every setting, grouped into sections. It’s a lot. Don’t panic. Use the search box at the top; just type what you’re looking for. These are the ones worth knowing:</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Setting</th><th>Where</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Wall Line Count</td><td>Walls</td><td>Number of outer shells. 3 walls makes a part noticeably stronger than 2, more than cranking the infill does.</td></tr>
+          <tr><td>Top/Bottom Layers</td><td>Top/Bottom</td><td>Solid layers on top and bottom. Add more if you see gaps on the top surface.</td></tr>
+          <tr><td>Infill Pattern</td><td>Infill</td><td>Gyroid and cubic are strong in every direction. Lines and grid are faster.</td></tr>
+          <tr><td>Printing Temperature</td><td>Material</td><td>Nozzle temperature. Nudge it 5 °C at a time to fix stringing (lower) or weak layers (higher).</td></tr>
+          <tr><td>Print Speed</td><td>Speed</td><td>Slower usually looks better. Your printer profile has a sensible default.</td></tr>
+          <tr><td>Enable Retraction</td><td>Travel</td><td>Pulls filament back when moving between spots, which cuts down on stringing.</td></tr>
+          <tr><td>Support Structure</td><td>Support</td><td><b>Tree</b> supports wrap around the model and peel off easier than <b>Normal</b> ones. Great for figures.</td></tr>
+          <tr><td>Support Overhang Angle</td><td>Support</td><td>How steep an overhang gets before support kicks in. Around 50–60° is typical.</td></tr>
+          <tr><td>Build Plate Adhesion Type</td><td>Build Plate Adhesion</td><td>Skirt (just primes the nozzle), Brim (helps stick), or Raft (a whole base layer, rarely needed).</td></tr>
+          <tr><td>Z Seam Alignment</td><td>Walls</td><td>Where each layer starts and stops. Set it to “Sharpest corner” to hide the seam.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Can’t find a setting? Click the little gear next to the search box, or go to <b>Preferences → Configure Cura → Settings</b> and tick it so it shows up.</p>
+      <p class="tip">Found settings you love? Save them as your own profile with the profile dropdown → <b>Create profile from current settings</b>. Then you can switch back any time.</p>
+    </section>
+
+    <section id="preview">
+      <h2>Slice and preview</h2>
+      <p>Click <b>Slice</b> in the bottom right. A few seconds later you’ll see the estimated print time and how much filament it’ll use. Before printing, always click <b>Preview</b>:</p>
+      <ul>
+        <li><b>Drag the slider</b> on the right to step through the layers. You’re looking for anything floating in mid-air with nothing below it. That needs supports.</li>
+        <li><b>Check the first layer.</b> Is the whole bottom touching the plate? If only a tiny point touches, rotate the model.</li>
+        <li><b>Look at the colors.</b> Red is the outer wall, green is the inner walls, yellow is the solid top and bottom, orange is infill, and cyan is supports. You can switch the color scheme to show speed or line width instead.</li>
+        <li><b>Press play</b> on the slider to watch the nozzle path. Strangely satisfying.</li>
+      </ul>
+      <p>Want a cost estimate too? Plug Cura’s time and filament numbers into our <a href="../tools/print-cost.html">print cost estimator</a>.</p>
+    </section>
+
+    <section id="print">
+      <h2>Send it to the printer</h2>
+      <div class="cols">
+        <div><h4>USB stick or SD card</h4><p>Pop in the card, click <b>Save to Removable Drive</b>, eject it, and plug it into your printer. Works with almost every printer.</p></div>
+        <div><h4>Over the network</h4><p>UltiMaker printers (and others with the right plugin) show a <b>Print over network</b> button instead. Then use the Monitor tab to keep an eye on it.</p></div>
+        <div><h4>Save to disk</h4><p>Saves the G-code to your computer, for printers that use an app or OctoPrint.</p></div>
+      </div>
+      <p>Then hang out for the first layer. If it looks off, our <a href="first-3d-print.html">first print guide</a> shows you what good, too-high and too-low look like.</p>
+    </section>
+
+    <section id="tips">
+      <h2>Pro tips</h2>
+      <ul>
+        <li><b>Change one setting at a time</b>, and write down what you changed. Otherwise you’ll never know what actually fixed it.</li>
+        <li><b>Check out the Marketplace</b> (top right). It has free plugins and material profiles from filament brands. Calibration Shapes is a popular one.</li>
+        <li><b>Use “Arrange all models”</b> (Ctrl/Cmd+R) when printing several things to spread them out neatly.</li>
+        <li><b>Hit Ctrl/Cmd+M</b> to multiply a selected model and fill the plate with copies.</li>
+        <li><b>Save your project as 3MF.</b> It keeps the model and your settings together, so you can reopen it exactly the way you left it.</li>
+        <li><b>Keep Cura updated.</b> Updates bring new printer profiles and fixes. Late 2026’s 5.14.1 update also fixed a security problem with opening project files, so it’s worth being current.</li>
+      </ul>
+    </section>
+
+    <div class="next">
+      <a href="bambu-studio-guide.html"><small>Next guide</small><span>Using Bambu Studio</span></a>
+      <a href="tinkercad-guide.html"><small>Guide</small><span>Getting started with Tinkercad</span></a>
+    </div>
+  </article>
+  </div>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261216b"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>

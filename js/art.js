@@ -47,6 +47,30 @@ ${sh(146,262,128)}${sh(326,262,62)}
 <rect x="210" y="160" width="16" height="20" rx="2" fill="#f2efe8"/><path d="M226 165h5a4 4 0 0 1 0 10h-5" fill="none" stroke="#f2efe8" stroke-width="3"/><rect x="232" y="174" width="22" height="6" fill="#f26419"/>
 <g stroke="#2b2b29" stroke-width="2"><line x1="96" y1="0" x2="96" y2="20"/><line x1="214" y1="0" x2="214" y2="20"/></g>${[96,214].map(x=>`<path d="M${x-15} 32l6-12h18l6 12z" fill="#2b2b29"/><ellipse cx="${x}" cy="33" rx="10" ry="3" fill="#fde0c8"/><path d="M${x-15} 33L${x-46} 180h92L${x+15} 33z" fill="#fff" opacity=".1"/>`).join('')}
 <path d="M14 262h26l-4-26H18z" fill="#f26419"/><path d="M27 236c-14-16-10-34-2-40 2 14 6 22 2 40zM27 236c10-14 22-18 26-14-8 6-14 10-26 14zM27 236c-12-6-22-4-24 2 8 0 14 0 24-2z" fill="#4f7a4a"/></svg>`,
+shapes:(bg='#e9dfcb')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>
+<path d="M200 128 L372 200 L200 272 L28 200z" fill="#5b8db8"/><g stroke="#8fb4cc" stroke-width="1">${Array.from({length:11},(_,i)=>`<line x1="${28+i*17.2}" y1="${200-i*7.2}" x2="${200+i*17.2}" y2="${272-i*7.2}"/><line x1="${28+i*17.2}" y1="${200+i*7.2}" x2="${200+i*17.2}" y2="${128+i*7.2}"/>`).join('')}</g>
+<path d="M200 128 L372 200 L200 272 L28 200z" fill="none" stroke="#2b2b29" stroke-width="3"/>
+<path d="M96 196 l44 -18 l44 18 l-44 18z" fill="#f89a63"/><path d="M96 196 v-56 l44 18 v56z" fill="#f26419"/><path d="M184 196 v-56 l-44 18 v56z" fill="#c94f12"/><path d="M96 140 l44 -18 l44 18 l-44 18z" fill="#f89a63"/>
+<ellipse cx="262" cy="212" rx="34" ry="14" fill="#9b7b50"/><rect x="228" y="150" width="68" height="62" fill="#c4a77a"/><ellipse cx="262" cy="150" rx="34" ry="14" fill="#e3cfa8"/><rect x="228" y="150" width="14" height="62" fill="#d4b48a"/>
+<ellipse cx="318" cy="200" rx="26" ry="9" fill="#e3e0d7"/><path d="M292 200 l26 -78 l26 78z" fill="#f2efe8"/><path d="M318 122 l26 78 h-14z" fill="#cfcabd"/>
+<g stroke="#2b2b29" stroke-width="2" stroke-dasharray="5 4" fill="#fff" fill-opacity=".35"><ellipse cx="140" cy="128" rx="16" ry="7"/><path d="M124 128 v-44 M156 128 v-44"/><ellipse cx="140" cy="84" rx="16" ry="7"/></g>
+<circle cx="140" cy="62" r="7" fill="#2b2b29"/><path d="M136 70 l4 10 l4 -10z" fill="#2b2b29"/>
+<rect x="172" y="34" width="56" height="34" rx="4" fill="#2b2b29"/><text x="200" y="57" text-anchor="middle" font-family="Archivo Narrow,sans-serif" font-size="16" fill="#fff">HOLE</text></svg>`,
+shelf:(bg='#8fb4cc')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>
+<rect x="30" y="20" width="340" height="250" fill="#c4a77a"/><rect x="42" y="30" width="316" height="232" fill="#2b2b29" opacity=".12"/>
+${[108,190,262].map(y=>`<rect x="30" y="${y}" width="340" height="10" fill="#9b7b50"/><rect x="30" y="${y}" width="340" height="3" fill="#b8956a"/>`).join('')}
+<path d="M62 108 l18 -48 l18 48z" fill="#f26419"/><path d="M80 60 l18 48 h-8z" fill="#c94f12"/>
+<rect x="118" y="70" width="38" height="38" fill="#f2efe8"/><rect x="118" y="70" width="38" height="6" fill="#fff"/><text x="137" y="98" text-anchor="middle" font-family="Archivo Narrow,sans-serif" font-size="18" fill="#2b2b29">XYZ</text>
+<path d="M176 108 q0 -46 24 -46 q24 0 24 46z" fill="#5b8db8"/><circle cx="192" cy="80" r="4" fill="#2b2b29"/><circle cx="208" cy="80" r="4" fill="#2b2b29"/>
+<path d="M248 108 v-30 q0 -14 14 -14 h18 q14 0 14 14 v30z" fill="#4f7a4a"/><path d="M262 64 q9 -20 18 0" fill="none" stroke="#4f7a4a" stroke-width="5"/>
+<path d="M312 108 l12 -40 h16 l12 40z" fill="#e9dfcb"/><path d="M316 96 h32" stroke="#c4a77a" stroke-width="3"/>
+<rect x="60" y="150" width="56" height="40" rx="6" fill="#f26419"/><circle cx="74" cy="170" r="6" fill="#e9dfcb"/><rect x="88" y="160" width="20" height="20" rx="3" fill="#c94f12"/>
+<path d="M140 190 c-4 -30 10 -46 26 -46 c18 0 30 18 22 46z" fill="#f2efe8"/><path d="M152 150 l-6 -12 M178 150 l6 -12" stroke="#f2efe8" stroke-width="5"/><circle cx="160" cy="166" r="3" fill="#2b2b29"/><circle cx="176" cy="166" r="3" fill="#2b2b29"/>
+<g fill="#5b8db8"><rect x="214" y="150" width="18" height="40"/><rect x="236" y="162" width="18" height="28"/><rect x="258" y="140" width="18" height="50"/></g>
+<path d="M300 190 l20 -54 l20 54z" fill="#2b2b29"/><circle cx="320" cy="168" r="6" fill="#f26419"/>
+<rect x="70" y="232" width="74" height="30" fill="#f2efe8"/><rect x="78" y="222" width="58" height="10" fill="#e3e0d7"/>
+<circle cx="200" cy="246" r="16" fill="#f26419"/><circle cx="200" cy="246" r="7" fill="#c94f12"/>
+<path d="M250 262 l30 -40 l30 40z" fill="#4f7a4a"/><path d="M262 262 l18 -24 l18 24z" fill="#6b9a63"/></svg>`,
 plan:(bg='#f2efe8')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/>
 <g fill="none" stroke="#2b2b29" stroke-width="5"><path d="M30 30h340v240H30z"/><path d="M180 30v110M180 170v100M30 160h110M260 160h110M260 160v40M260 230v40"/></g>
 <rect x="34" y="34" width="144" height="124" fill="#d8cbb3"/><rect x="182" y="34" width="184" height="124" fill="#8fb4cc" opacity=".55"/><rect x="34" y="162" width="144" height="104" fill="#f26419" opacity=".85"/><rect x="262" y="162" width="104" height="104" fill="#e3e0d7"/>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with Tinkercad · Haus of Makers</title>
+<meta name="description" content="A friendly beginner’s guide to Tinkercad: signing up, moving and sizing shapes, solids and holes, a first keychain project, handy shortcuts, and exporting an STL for 3D printing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261216b">
+<script src="../js/site.js?v=20261216b" defer></script>
+<style>
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
+.layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
+.layers svg{width:100%;height:auto;margin:0 auto 8px}
+.layers h4{font:20px/1.1 var(--d);text-transform:uppercase;margin:0 0 4px}
+.layers p{font-size:14px;margin:0;color:var(--mute)}
+.layers .ok h4{color:var(--acc)}
+@media(max-width:560px){.layers{grid-template-columns:minmax(0,1fr)}.layers>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing" aria-current="page">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="shapes"></div>
+    <div>
+      <div class="meta"><span><b>3D printing</b> | Software</span><span>Dec 16, 2026 · 10 min read</span></div>
+      <h1>Getting started with Tinkercad</h1>
+      <p class="dek">Tinkercad is how a lot of people design their very first 3D print. It’s free, it runs in your browser, and if you can stack blocks, you can use it. Let’s make something.</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Tinkercad is free 3D design software from Autodesk. Sign up at tinkercad.com and you’re in. Nothing to install.</li>
+      <li>You build things by dragging simple shapes onto the workplane and squishing them together.</li>
+      <li>Any shape can be a <b>solid</b> or a <b>hole</b>. Group a hole with a solid and it cuts into it. That’s the whole trick.</li>
+      <li>Work in millimeters, keep walls at least 2 mm thick, and give your design a flat bottom.</li>
+      <li>Hit <b>Export → .STL</b>, open the file in your slicer, and print.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#what">What it is</a><a href="#start">Sign up</a><a href="#screen">The screen</a><a href="#moves">Basic moves</a><a href="#holes">Solids and holes</a><a href="#project">First project</a><a href="#shortcuts">Shortcuts</a><a href="#print">Make it printable</a><a href="#export">Export</a><a href="#next">What next</a>
+  </div>
+
+  <article class="body">
+    <section id="what">
+      <h2>What Tinkercad is (and isn’t)</h2>
+      <p>Tinkercad is a free, browser-based 3D design tool made by Autodesk, the same company behind Fusion and AutoCAD. Instead of drawing lines and dimensions like “real” CAD, you grab ready-made shapes (boxes, cylinders, spheres, text) and combine them. It’s used everywhere from elementary schools to makerspaces, and plenty of grown-up engineers still use it for quick stuff.</p>
+      <div class="cols">
+        <div><h4>Great for</h4><p>Name tags, keychains, simple boxes, organizers, replacement knobs, cookie cutters, signs, and learning how 3D design works.</p></div>
+        <div><h4>Not great for</h4><p>Super precise mechanical parts, smooth organic sculpting, or anything with lots of rounded edges and fillets. That’s when you graduate to something like Fusion or Onshape.</p></div>
+      </div>
+      <p>It also has two bonus workspaces, Circuits (for simulating Arduino projects) and Codeblocks (designing with code blocks). This guide sticks to regular 3D design.</p>
+    </section>
+
+    <section id="start">
+      <h2>Sign up and open a design</h2>
+      <ol class="steps">
+        <li><div><h3>Make an account</h3><p>Head to tinkercad.com and sign up. It’s free. Students can join through a class code from their teacher, which keeps things safe for kids.</p></div></li>
+        <li><div><h3>Create a new design</h3><p>From your dashboard, click <b>Create</b>, then <b>3D Design</b>. Tinkercad gives your project a goofy random name; click it in the top left to rename it.</p></div></li>
+        <li><div><h3>Don’t worry about saving</h3><p>Tinkercad saves automatically as you work. Everything lives in your account, so you can pick it up on another computer later.</p></div></li>
+      </ol>
+      <p class="tip">Tinkercad runs best in Chrome, Edge or Firefox on a laptop or desktop with a mouse. It works on an iPad too, but a mouse makes life way easier.</p>
+    </section>
+
+    <section id="screen">
+      <h2>A quick tour of the screen</h2>
+      <div class="cols">
+        <div><h4>The workplane</h4><p>The big blue grid in the middle. It’s your build surface, and each square is 1 mm by default.</p></div>
+        <div><h4>Shapes panel</h4><p>On the right. Basic Shapes is where you’ll live at first: box, cylinder, sphere, cone, roof, text and more. The dropdown has tons of extra shape libraries.</p></div>
+        <div><h4>View cube</h4><p>The little cube on the left. Click its faces to snap to front, top or side views. The house icon below it takes you back home.</p></div>
+        <div><h4>Toolbar</h4><p>Along the top: copy, paste, duplicate, delete, undo, plus Group, Align and Mirror once you’ve selected something.</p></div>
+      </div>
+      <p><b>Moving the camera:</b> right-click and drag to orbit around, scroll to zoom, and hold the middle mouse button (or Shift + right-click) to pan. Press <b>F</b> to zoom in on whatever you’ve selected. If you get lost, hit the home button on the view cube.</p>
+    </section>
+
+    <section id="moves">
+      <h2>The basic moves</h2>
+      <p>Drag a box from the shapes panel onto the workplane and click it. You’ll see little handles appear. Here’s what they do:</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Handle</th><th>What it does</th><th>Tip</th></tr></thead>
+        <tbody>
+          <tr><td>White corner squares</td><td>Stretch length and width</td><td>Hold Shift to keep the proportions.</td></tr>
+          <tr><td>White square on top</td><td>Change the height</td><td>Hold Alt (Option on a Mac) to resize from both sides at once.</td></tr>
+          <tr><td>Black cone on top</td><td>Lift the shape off the workplane</td><td>Great for stacking or making floating holes.</td></tr>
+          <tr><td>Curved arrows</td><td>Rotate the shape</td><td>Moves in 22.5° steps if you let go inside the ring, or 1° steps if you drag out further.</td></tr>
+          <tr><td>Drag the shape itself</td><td>Move it around the workplane</td><td>Arrow keys nudge it 1 mm at a time.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Want exact sizes? Click a handle and type a number into the little box that pops up. This is how you get a part that’s exactly 40 mm wide instead of “about 40-ish.”</p>
+    </section>
+
+    <section id="holes">
+      <h2>Solids and holes: the whole trick</h2>
+      <p>Every shape has a little settings panel (the Shape inspector) where you can set it to <b>Solid</b> (with a color) or <b>Hole</b> (see-through and striped). On its own, a hole doesn’t do anything. The magic happens when you <b>group</b> it with a solid.</p>
+      <ol class="steps">
+        <li><div><h3>Place a solid</h3><p>Drag a box onto the workplane.</p></div></li>
+        <li><div><h3>Place a hole</h3><p>Drag a cylinder over it, and set it to Hole in the Shape inspector.</p></div></li>
+        <li><div><h3>Select both</h3><p>Drag a box around both of them, or Shift-click each one.</p></div></li>
+        <li><div><h3>Group them</h3><p>Click <b>Group</b> in the toolbar (or press Ctrl+G, Cmd+G on a Mac). Boom, the cylinder punches a hole through the box.</p></div></li>
+      </ol>
+      <p>Nearly every design in Tinkercad is just this, over and over: add solids, cut holes, group. Need to change something later? Select the group and click <b>Ungroup</b>; all the original pieces come back.</p>
+      <p class="tip">Newer versions of Tinkercad have a couple of group types. The normal one merges everything into one solid, which is what you want for most prints.</p>
+    </section>
+
+    <section id="project">
+      <h2>Your first project: a name keychain</h2>
+      <p>This is a classic for a reason. It takes about ten minutes, uses every basic move, and prints in under an hour.</p>
+      <ol class="steps">
+        <li><div><h3>Make the tag</h3><p>Drag a box onto the workplane. Set it to 50 mm long, 20 mm wide and 3 mm tall.</p></div></li>
+        <li><div><h3>Add your name</h3><p>Drag in the Text shape. Type your name in the Shape inspector, shrink it so it fits on the tag, and set its height to about 2 mm.</p></div></li>
+        <li><div><h3>Raise the letters</h3><p>Use the black cone to lift the text exactly 3 mm, so it sits right on top of the tag. Want it to look more polished? Lift it a hair less, like 2.8 mm, so the letters sink in slightly.</p></div></li>
+        <li><div><h3>Punch the ring hole</h3><p>Drag a cylinder to one end, make it 5 mm across and set it to Hole. Leave at least 2 mm of plastic between the hole and the edge.</p></div></li>
+        <li><div><h3>Group and check</h3><p>Select everything and group it. Spin it around and look from underneath to make sure nothing’s floating.</p></div></li>
+      </ol>
+      <p>Want two colors? Leave the text and the tag as separate parts. Bambu printers with an AMS can print them in different colors, or you can pause the print and swap filament when it reaches the letters.</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Shortcuts worth learning</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Shortcut</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Ctrl/Cmd + D</td><td>Duplicate. Do it, move the copy, then press it again and Tinkercad repeats the move. Perfect for rows of holes.</td></tr>
+          <tr><td>Ctrl/Cmd + G</td><td>Group selected shapes</td></tr>
+          <tr><td>Ctrl/Cmd + Shift + G</td><td>Ungroup</td></tr>
+          <tr><td>L</td><td>Align tool: line up selected shapes by their edges or centers</td></tr>
+          <tr><td>M</td><td>Mirror</td></tr>
+          <tr><td>D</td><td>Drop the selected shape down onto the workplane</td></tr>
+          <tr><td>W</td><td>Place a temporary workplane on any face, so you can build on the side of things</td></tr>
+          <tr><td>F</td><td>Zoom to the selected shape</td></tr>
+          <tr><td>Ctrl/Cmd + Z</td><td>Undo. Your best friend.</td></tr>
+        </tbody>
+      </table></div>
+      <p>There’s also a <b>Ruler</b> in the top right. Drop it on the workplane and you get live measurements from that point, which is super handy for placing holes exactly.</p>
+    </section>
+
+    <section id="print">
+      <h2>Make it printable</h2>
+      <p>Tinkercad will happily let you design things that can’t be printed. A few habits save a lot of failed prints:</p>
+      <ul>
+        <li><b>Give it a flat bottom.</b> Prints start on the bed, so the bottom should sit flat on the workplane. Press D to drop shapes down.</li>
+        <li><b>Keep walls thick enough.</b> Aim for at least 1.2 mm, and 2 mm or more for anything that needs to be sturdy.</li>
+        <li><b>Watch for overhangs.</b> Parts sticking out in mid-air need supports. Try to keep overhangs under about 45°, or flip the design so they’re not needed.</li>
+        <li><b>Check the size.</b> The workplane goes on forever, but your printer bed doesn’t. Most beds are somewhere around 180–256 mm across.</li>
+        <li><b>Leave room for fit.</b> If two printed parts need to slide together, make the hole about 0.2–0.4 mm bigger than the peg.</li>
+        <li><b>Make sure it’s all connected.</b> Shapes that only touch at a corner or float slightly above another shape will print as separate bits, or not at all.</li>
+      </ul>
+    </section>
+
+    <section id="export">
+      <h2>Export and print</h2>
+      <ol class="steps">
+        <li><div><h3>Click Export</h3><p>It’s in the top right. Choose whether to export everything in the design or just what’s selected.</p></div></li>
+        <li><div><h3>Pick .STL</h3><p>Under “For 3D Print,” click <b>.STL</b> (or .OBJ). The file downloads to your computer.</p></div></li>
+        <li><div><h3>Open it in your slicer</h3><p>Drag it into your slicer, like <a href="cura-guide.html">UltiMaker Cura</a> or <a href="bambu-studio-guide.html">Bambu Studio</a>, set it up and print. New to printing? Start with <a href="first-3d-print.html">your first 3D print</a>.</p></div></li>
+      </ol>
+      <p class="tip">Tinkercad uses millimeters, and so do slicers. If your print shows up tiny or huge, check the units on export and import.</p>
+    </section>
+
+    <section id="next">
+      <h2>Where to go next</h2>
+      <ul>
+        <li><b>Do the built-in lessons.</b> Tinkercad has free starter lessons right in the app. They’re short and genuinely good.</li>
+        <li><b>Remix other people’s stuff.</b> Lots of Tinkercad designs are public. Copy one and pull it apart to see how it was made.</li>
+        <li><b>Import and modify.</b> You can bring an STL into Tinkercad (keep it reasonably small) and add holes, text or mounts to it. Need models? See <a href="free-3d-models.html">where to find free 3D models</a>.</li>
+        <li><b>Graduate when you’re ready.</b> When you start wishing for rounded edges and exact sketches, try Fusion (free for personal use), Onshape or FreeCAD. They’re all on our <a href="../software/">free software list</a>.</li>
+      </ul>
+    </section>
+
+    <div class="next">
+      <a href="cura-guide.html"><small>Next guide</small><span>Using UltiMaker Cura</span></a>
+      <a href="free-3d-models.html"><small>Resource</small><span>Free 3D models</span></a>
+    </div>
+  </article>
+  </div>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261216b"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>
