@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261215g">
-<script src="../js/site.js?v=20261215g" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261216a">
+<script src="../js/site.js?v=20261216a" defer></script>
 <style>
 .tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
 .tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
@@ -68,7 +68,7 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
   <header class="phead">
     <div class="meta"><span><b>3D printing</b> | Tool</span><span>Free calculator</span></div>
     <h1>3D print time &amp; cost estimator</h1>
-    <p class="dek">Enter the numbers your slicer gives you. See what a print really costs, and what to charge for it.</p>
+    <p class="dek">Pop in the numbers your slicer gives you and see what a print actually costs, and what you should charge for it.</p>
   </header>
 
   <section class="tool">
@@ -106,7 +106,7 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
           </select></label>
           <button type="button" class="btn ghost" id="guess">Estimate time</button>
         </div>
-        <p class="hint">Your slicer's time is far more accurate. The estimate only uses how much filament a printer typically lays down per hour.</p>
+        <p class="hint">Honestly, your slicer’s time is way more accurate. This guess just uses how much filament a typical printer lays down in an hour.</p>
       </fieldset>
 
       <fieldset>
@@ -116,7 +116,7 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
           <label class="f">Electricity price<span class="unit"><input id="kwh" type="number" inputmode="decimal" min="0" step="any" value="0.17"><span class="cur">$</span></span></label>
           <label class="f">Wear and upkeep<span class="unit"><input id="wear" type="number" inputmode="decimal" min="0" step="any" value="0.10"><span>/ h</span></span></label>
         </div>
-        <p class="hint">Power is the average draw while printing, about 100–150 W for most printers with a heated bed. Electricity is per kWh; check your bill. Wear covers nozzles, build plates, belts and the printer itself wearing out.</p>
+        <p class="hint">Power is what the printer pulls on average while printing, around 100–150 W for most printers with a heated bed. Electricity is per kWh (it’s on your bill). Wear covers nozzles, build plates, belts and the printer slowly wearing out.</p>
       </fieldset>
 
       <fieldset>
@@ -126,7 +126,7 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
           <label class="f">Markup<span class="unit"><input id="mark" type="number" inputmode="decimal" min="0" step="any" value="0"><span>%</span></span></label>
           <label class="f">Currency<select id="cur"><option value="$">$ Dollar</option><option value="€">€ Euro</option><option value="£">£ Pound</option></select></label>
         </div>
-        <p class="hint">The buffer covers prints that fail and get reprinted. Add markup if you sell prints or charge non-members; leave it at 0 to see the cost.</p>
+        <p class="hint">The buffer covers the prints that fail and have to be redone (it happens to everyone). Add a markup if you sell prints or charge non-members, or leave it at 0 to see your cost.</p>
       </fieldset>
       <div class="acts" style="margin-top:8px"><button type="button" class="btn ghost" id="reset">Reset to defaults</button></div>
     </form>
@@ -149,9 +149,9 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
   </section>
 
   <section class="how">
-    <div><h3>Get numbers from your slicer</h3><p>After slicing, your slicer shows the estimated print time and filament used in grams or meters. Copy them in for the most accurate result.</p></div>
-    <div><h3>How it adds up</h3><p>Filament is grams used times the price per gram of your spool. Electricity is printer power times hours. Wear is a flat rate per hour. The failure buffer and markup are added on top.</p></div>
-    <div><h3>Pricing for a makerspace</h3><p>Many spaces charge members close to cost, with a small buffer for failures, and add a markup for non-members or commissioned prints.</p></div>
+    <div><h3>Get numbers from your slicer</h3><p>Once you slice a model, your slicer shows the print time and how much filament it’ll use, in grams or meters. Copy those in for the best answer.</p></div>
+    <div><h3>How it adds up</h3><p>Filament is the grams used times what each gram of your spool costs. Electricity is printer power times hours. Wear is a flat rate per hour. Then the failure buffer and markup go on top. No magic.</p></div>
+    <div><h3>Pricing for a makerspace</h3><p>Lots of spaces charge members close to cost with a little buffer for failures, then add a markup for non-members or custom orders.</p></div>
   </section>
 
   <div class="next" style="margin-top:28px">
