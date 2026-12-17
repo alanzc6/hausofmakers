@@ -204,3 +204,27 @@ td:first-child{font-weight:500}
 .lictbl .n{border:1.5px solid var(--ink);color:var(--ink)}
 .lictbl span{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.lictbl th,.lictbl td{padding:8px 6px;font-size:13px}.lictbl td:first-child{font-size:17px}.lictbl span{display:block}}
+/* Homepage hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-bottom:1px solid var(--rule);margin-bottom:28px}
+.hero-txt{padding:clamp(8px,2vw,24px) clamp(20px,4vw,56px) clamp(24px,3vw,40px) 0;display:flex;flex-direction:column;justify-content:center}
+.kick{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);font-weight:600}
+.hero h2{font-size:clamp(44px,6.2vw,96px);line-height:.95;text-transform:uppercase;margin:12px 0 18px}
+.hero h2 em{display:block;font:italic 500 1.02em/1 var(--i);text-transform:none;color:var(--acc)}
+.hero-txt>p{margin:0 0 22px;font-size:clamp(17px,1.4vw,20px);max-width:52ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-cta .btn{display:inline-flex;align-items:center}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--hair);font-size:14px;text-transform:uppercase;color:var(--mute)}
+.stats b{font:400 32px/1 var(--d);color:var(--ink);margin-right:6px;vertical-align:-3px}
+.starts{border-left:1px solid var(--rule);display:flex;flex-direction:column}
+.starts h3{font:italic 500 22px var(--i);color:var(--mute);padding:6px 0 12px clamp(16px,2vw,24px);border-bottom:1px solid var(--rule)}
+.starts a{display:grid;grid-template-columns:clamp(84px,9vw,128px) minmax(0,1fr) 32px;align-items:center;gap:clamp(12px,1.6vw,20px);padding:12px 0 12px clamp(16px,2vw,24px);border-bottom:1px solid var(--hair);flex:1}
+.starts a:last-child{border-bottom:0}
+.starts .art{aspect-ratio:4/3;display:block}
+.starts small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.starts b{font:400 clamp(22px,2vw,30px)/1.05 var(--d);text-transform:uppercase}
+.starts i{font-style:normal;font-size:24px;color:var(--acc);transition:transform .2s}
+.starts a:hover{background:var(--paper)}
+.starts a:hover b{color:var(--acc)}
+.starts a:hover i{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.starts i{transition:none}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero-txt{padding-right:0}.starts{border-left:0;border-top:1px solid var(--rule)}.starts h3{padding-left:0}.starts a{padding-left:0}}
