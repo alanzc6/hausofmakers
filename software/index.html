@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261216c">
-<script src="../js/site.js?v=20261216c" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261216d">
+<script src="../js/site.js?v=20261216d" defer></script>
 <style>
 .starter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);color:var(--bg);margin:8px 0 28px}
 .starter>a{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
@@ -42,6 +42,13 @@
 .visit:hover{color:var(--acc)}
 .empty{padding:30px 0;font:italic 500 22px var(--i);color:var(--mute)}
 .fine{font-size:13px;color:var(--mute);margin:14px 0 0;max-width:80ch}
+.grp-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:26px 0 12px;border-bottom:1px solid var(--rule)}
+.grp-h h2{font-size:clamp(26px,3vw,36px);text-transform:uppercase}
+.grp-h span{font:italic 500 18px var(--i);color:var(--mute)}
+.nm{display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:52px;height:52px;display:grid;place-items:center;background:#fff;border:1px solid var(--hair)}
+.logo img{width:36px;height:36px;object-fit:contain}
+.logo.mono{background:var(--ink);color:var(--bg);font:26px/1 var(--d);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -75,7 +82,7 @@
     <div id="plats"><small>Runs on</small></div>
     <span class="count" id="count"></span>
   </div>
-  <div class="list" id="list"></div>
+  <div id="list"></div>
   <p class="fine">Quick note: “free plan” and “free for personal use” tools come with limits, so check the license before using them for paid work. Plans change, so double-check on each official site. We’re not affiliated with any of these projects or companies.</p>
 
   <div class="next" style="margin-top:28px">
@@ -104,6 +111,8 @@ const CATS={cad:'3D design & CAD',slice:'3D print slicers',laser:'Laser & vector
 const PL={w:'Windows',m:'Mac',l:'Linux',web:'Browser'};
 // license: oss = open source; free = free; plan = free plan with limits; personal = free for personal use
 const LIC={oss:'Open source',free:'Free',plan:'Free plan',personal:'Free for personal use'};
+// Logos are each program's own icon, stored locally; programs without one get a letter tile.
+const LOGO={"Tinkercad": "tinkercad.png", "FreeCAD": "freecad.svg", "Onshape": "onshape.png", "Autodesk Fusion": "fusion.svg", "Blender": "blender.svg", "OpenSCAD": "openscad.png", "OrcaSlicer": "orcaslicer.png", "PrusaSlicer": "prusaslicer.png", "UltiMaker Cura": "cura.png", "Bambu Studio": "bambustudio.svg", "CHITUBOX Basic": "chitubox.png", "Lychee Slicer": "lychee.svg", "Inkscape": "inkscape.png", "LaserGRBL": "lasergrbl.png", "Boxes.py": "boxespy.svg", "KiCad": "kicad.png", "Arduino IDE": "arduino.png", "Thonny": "thonny.png", "Falstad Circuit Simulator": "falstad.png", "Carbide Create": "carbide.png", "Easel": "easel.png", "Universal Gcode Sender": "ugs.png", "Kiri:Moto": "kirimoto.png", "MeshLab": "meshlab.png", "GIMP": "gimp.png"};
 const S=[
 {n:'Tinkercad',c:'cad',u:'https://www.tinkercad.com',p:['web'],l:'free',lv:'Beginner',d:'Build 3D models by stacking and cutting simple shapes, right in your browser. Also does basic circuits.',b:'First designs, kids, classrooms'},
 {n:'FreeCAD',c:'cad',u:'https://www.freecad.org',p:['w','m','l'],l:'oss',lv:'Intermediate',d:'Full parametric CAD for precise mechanical parts, with sketches, constraints and assemblies.',b:'Functional parts you’ll want to tweak later'},
@@ -142,7 +151,11 @@ function draw(){
   $('plats').innerHTML='<small>Runs on</small>'+chip('p','any','Any',plat==='any')+Object.entries(PL).map(([k,t])=>chip('p',k,t,plat===k)).join('');
   const L=S.filter(s=>(cat==='all'||s.c===cat)&&(plat==='any'||s.p.includes(plat)));
   $('count').textContent=L.length+(L.length===1?' program':' programs');
-  $('list').innerHTML=L.length?L.map(s=>`<article class="app"><div class="hd"><span>${CATS[s.c]}</span><span>${s.lv}</span></div><h3><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a></h3><p>${s.d}</p><p class="best">Best for: ${s.b}</p><div class="tags"><span class="tag lic ${s.l==='oss'?'oss':''}">${LIC[s.l]}</span>${s.p.map(p=>`<span class="tag">${PL[p]}</span>`).join('')}</div><a class="visit" href="${s.u}" target="_blank" rel="noopener">Official site ↗</a></article>`).join(''):'<p class="empty">Nothing matches both filters. Try “Any”.</p>';
+  const mark=s=>LOGO[s.n]?`<span class="logo"><img src="../img/logos/${LOGO[s.n]}" alt="" width="40" height="40" loading="lazy"></span>`:`<span class="logo mono" aria-hidden="true">${s.n[0]}</span>`;
+  const card=s=>`<article class="app"><div class="hd"><span>${CATS[s.c]}</span><span>${s.lv}</span></div><div class="nm">${mark(s)}<h3><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a></h3></div><p>${s.d}</p><p class="best">Best for: ${s.b}</p><div class="tags"><span class="tag lic ${s.l==='oss'?'oss':''}">${LIC[s.l]}</span>${s.p.map(p=>`<span class="tag">${PL[p]}</span>`).join('')}</div><a class="visit" href="${s.u}" target="_blank" rel="noopener">Official site ↗</a></article>`;
+  // "All" shows one section per category; a single category shows just its cards.
+  const groups=Object.keys(CATS).filter(k=>cat==='all'||k===cat).map(k=>[k,L.filter(s=>s.c===k)]).filter(g=>g[1].length);
+  $('list').innerHTML=L.length?groups.map(([k,g])=>`<section class="grp" id="sw-${k}"><div class="grp-h"><h2>${CATS[k]}</h2><span>${g.length} ${g.length===1?'program':'programs'}</span></div><div class="list">${g.map(card).join('')}</div></section>`).join(''):'<p class="empty">Nothing matches both filters. Try “Any”.</p>';
   try{sessionStorage.setItem('hom-sw',JSON.stringify({cat,plat}))}catch(e){}
 }
 document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g==='c')cat=b.dataset.k;else plat=b.dataset.k;draw();document.querySelector(`.chip[data-g="${b.dataset.g}"][data-k="${b.dataset.k}"]`).focus()});

@@ -194,13 +194,13 @@ td:first-child{font-weight:500}
 .dia svg .a{fill:var(--acc)}
 .dia svg .ld{stroke:var(--ink);stroke-width:1.2;fill:none}
 .dia figcaption{padding:10px 14px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute);background:var(--bg)}
-.lic{width:100%;border-collapse:collapse;background:var(--bg)}
-.lic th,.lic td{padding:10px 12px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle;font-size:15px}
-.lic thead th{font-size:12px;border-bottom:1px solid var(--rule)}
-.lic td:first-child{font:20px/1.1 var(--d);white-space:nowrap}
-.lic td:first-child small{display:block;font:12px var(--s);color:var(--mute);text-transform:uppercase;white-space:normal}
-.lic i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-right:6px;font-weight:600;vertical-align:middle}
-.lic .y{background:var(--acc);color:var(--on-acc)}
-.lic .n{border:1.5px solid var(--ink);color:var(--ink)}
-.lic span{font-size:13px;color:var(--mute)}
-@media(max-width:600px){.lic th,.lic td{padding:8px 6px;font-size:13px}.lic td:first-child{font-size:17px}.lic span{display:block}}
+.lictbl{width:100%;border-collapse:collapse;background:var(--bg)}
+.lictbl th,.lictbl td{padding:10px 12px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle;font-size:15px}
+.lictbl thead th{font-size:12px;border-bottom:1px solid var(--rule)}
+.lictbl td:first-child{font:20px/1.1 var(--d);white-space:nowrap}
+.lictbl td:first-child small{display:block;font:12px var(--s);color:var(--mute);text-transform:uppercase;white-space:normal}
+.lictbl i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-right:6px;font-weight:600;vertical-align:middle}
+.lictbl .y{background:var(--acc);color:var(--on-acc)}
+.lictbl .n{border:1.5px solid var(--ink);color:var(--ink)}
+.lictbl span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.lictbl th,.lictbl td{padding:8px 6px;font-size:13px}.lictbl td:first-child{font-size:17px}.lictbl span{display:block}}
