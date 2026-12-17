@@ -44,6 +44,8 @@
 
   <div class="sec"><h2 id="gt">Latest guides</h2><span id="gc"></span></div>
   <div class="grid" id="grid"></div>
+  <div class="sec" id="tsec" style="display:none;margin-top:36px"><h2 id="tt">Tools</h2><span id="tc"></span></div>
+  <div class="grid" id="tgrid" style="display:none"></div>
 </div>
 
 <footer class="wrap">
@@ -103,9 +105,19 @@ function render(){
     document.getElementById('mini').innerHTML=mini.map(a=>`<${a.u?`a href="${a.u}"`:'div class="soon"'}>${art(a)}<div><h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</div></${a.u?'a':'div'}>`).join('');
     list=list.slice(4);
   }
-  document.getElementById('gt').textContent=s?'Search results':cat==='all'?'More guides':cat==='tools'?'Tools':CAT[cat];
-  const w=cat==='tools'?'tool':'guide';document.getElementById('gc').textContent=list.length+' '+w+(list.length===1?'':'s');
-  grid.innerHTML=list.length?list.map(a=>a.u?`<a class="card" href="${a.u}">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</a>`:`<article class="card soon">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</article>`).join(''):`<p class="empty">Nothing yet for “${s.replace(/[&<>"']/g,'')}”. Try “laser” or “filament”.</p>`;
+  // On a topic tab, guides and tools get their own sections.
+  const split=CAT[cat]&&!s,tools=split?list.filter(a=>a.k==='Tool'):[];
+  if(split)list=list.filter(a=>a.k!=='Tool');
+  const card=a=>a.u?`<a class="card" href="${a.u}">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</a>`:`<article class="card soon">${art(a)}<h3>${a.t}</h3><p>${a.x}</p>${meta(a)}</article>`;
+  const n=(k,w)=>k+' '+w+(k===1?'':'s');
+  document.getElementById('gt').textContent=s?'Search results':cat==='all'?'More guides':cat==='tools'?'Tools':CAT[cat]+' guides';
+  document.getElementById('gc').textContent=n(list.length,cat==='tools'?'tool':'guide');
+  grid.innerHTML=list.length?list.map(card).join(''):`<p class="empty">Nothing yet for “${s.replace(/[&<>"']/g,'')}”. Try “laser” or “filament”.</p>`;
+  const ts=document.getElementById('tsec'),tg=document.getElementById('tgrid');
+  ts.style.display=tools.length?'':'none';tg.style.display=tools.length?'':'none';
+  document.getElementById('tt').textContent=(CAT[cat]||'')+' tools';
+  document.getElementById('tc').textContent=n(tools.length,'tool');
+  tg.innerHTML=tools.map(card).join('');
 }
 window.addEventListener('hashchange',()=>{render();if(location.hash==='#all')scrollTo(0,0);else if(CAT[location.hash.slice(1)]||location.hash==='#tools')document.getElementById('nav').scrollIntoView()});
 render();
