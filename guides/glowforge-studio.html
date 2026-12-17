@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261216b">
-<script src="../js/site.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261216c">
+<script src="../js/site.js?v=20261216c" defer></script>
 <style>
 .cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border:1px solid var(--rule);margin:18px 0}
 .cost>div{padding:16px 18px}.cost>div+div{border-left:1px solid var(--rule)}
@@ -108,6 +108,33 @@
     <section id="ops">
       <h2>Cut, score and engrave: what’s the difference?</h2>
       <p>Every laser does three basic jobs. Each part of your design needs to be set to one of them (or skipped):</p>
+      <figure class="dia">
+        <svg viewBox="0 0 640 250" role="img" aria-label="Cross-sections of a wood sheet: a cut goes all the way through, a score makes a thin shallow line, and an engrave burns a wide shallow area">
+          <text x="110" y="32" class="t" text-anchor="middle">Cut</text>
+          <text x="320" y="32" class="t" text-anchor="middle">Score</text>
+          <text x="530" y="32" class="t" text-anchor="middle">Engrave</text>
+          <!-- cut -->
+          <polygon points="100,52 120,52 113,120 107,120" fill="#f26419"/>
+          <rect x="20" y="120" width="87" height="50" fill="#d8cbb3" stroke="#1b1b1a"/><rect x="113" y="120" width="87" height="50" fill="#d8cbb3" stroke="#1b1b1a"/>
+          <path d="M107 120V170M113 120V170" stroke="#5f4630" stroke-width="2"/>
+          <!-- score -->
+          <polygon points="314,52 326,52 322,120 318,120" fill="#f26419" opacity=".55"/>
+          <rect x="230" y="120" width="180" height="50" fill="#d8cbb3" stroke="#1b1b1a"/>
+          <path d="M315 120 L320 128 L325 120 Z" fill="#5f4630"/>
+          <!-- engrave -->
+          <path d="M478 48 H582 M488 42 L476 48 L488 54 M572 42 L584 48 L572 54" fill="none" stroke="#1b1b1a" stroke-width="2"/>
+          <polygon points="542,60 558,60 553,120 547,120" fill="#f26419" opacity=".8"/>
+          <rect x="440" y="120" width="180" height="50" fill="#d8cbb3" stroke="#1b1b1a"/>
+          <rect x="475" y="120" width="110" height="9" fill="#5f4630"/>
+          <text x="110" y="202" text-anchor="middle">all the way through</text>
+          <text x="320" y="202" text-anchor="middle">a thin line on top</text>
+          <text x="530" y="202" text-anchor="middle">fills in an area</text>
+          <text x="110" y="228" class="m" text-anchor="middle">slow, high power</text>
+          <text x="320" y="228" class="m" text-anchor="middle">fast, low power</text>
+          <text x="530" y="228" class="m" text-anchor="middle">sweeps back and forth</text>
+        </svg>
+        <figcaption>The same sheet of wood, sliced in half, after each kind of laser job.</figcaption>
+      </figure>
       <div class="cols">
         <div><h4>Cut</h4><p>The laser goes slowly along a line at high power and cuts all the way through. Use it for outlines and holes.</p></div>
         <div><h4>Score</h4><p>The laser goes fast along a line at low power and draws a thin line on the surface. Great for outlines, details and fold lines.</p></div>
@@ -180,7 +207,7 @@
   </div>
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
-<script src="../js/art.js?v=20261216b"></script>
+<script src="../js/art.js?v=20261216c"></script>
 <script>
 {for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
 </script>

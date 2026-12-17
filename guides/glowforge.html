@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261216b">
-<script src="../js/site.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261216c">
+<script src="../js/site.js?v=20261216c" defer></script>
 <style>
 .cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border:1px solid var(--rule);margin:18px 0}
 .cost>div{padding:16px 18px}.cost>div+div{border-left:1px solid var(--rule)}
@@ -66,6 +66,25 @@
         <div><h4>Craft series</h4><p>Spark and Aura. A 6-watt blue diode laser in a small, light box. Built for paper, thin wood, leather and engraving at home.</p></div>
         <div><h4>Performance series</h4><p>Plus HD and Pro HD. A 40–45-watt CO₂ laser in a machine about the size of a big printer. Cuts acrylic and wood way faster and handles a lot more materials.</p></div>
       </div>
+      <figure class="dia">
+        <svg viewBox="0 0 640 320" role="img" aria-label="Top view of a laser cutter: the beam leaves the laser tube at the back, bounces off two mirrors and travels along the gantry to the laser head, which focuses it onto the material">
+          <rect x="20" y="20" width="470" height="280" rx="10" fill="#fff" stroke="#1b1b1a" stroke-width="2"/>
+          <rect x="50" y="95" width="410" height="190" fill="#d8cbb3"/>
+          <rect x="60" y="40" width="380" height="22" fill="#8fb4cc" stroke="#1b1b1a" stroke-width="1.5"/>
+          <rect x="40" y="143" width="440" height="14" fill="#262624"/>
+          <g stroke="#f26419" stroke-width="3" fill="none"><path d="M440 51 H460 V150 H302"/></g>
+          <g fill="#1b1b1a"><rect x="452" y="49" width="18" height="5" transform="rotate(45 461 51)"/><rect x="452" y="148" width="18" height="5" transform="rotate(45 461 150)"/></g>
+          <rect x="262" y="132" width="40" height="36" fill="#f26419" stroke="#1b1b1a" stroke-width="2"/>
+          <circle cx="282" cy="150" r="7" fill="#fff" stroke="#1b1b1a"/>
+          <g class="ld"><path d="M470 51 H512"/><path d="M468 156 L512 110"/><path d="M290 172 L512 202"/><path d="M420 262 H512"/></g>
+          <text x="518" y="58">Laser tube</text>
+          <text x="518" y="116">Mirrors</text>
+          <text x="518" y="208">Laser head</text><text x="518" y="230" class="m">with the lens</text>
+          <text x="518" y="268">Material</text>
+          <text x="245" y="83" class="m" text-anchor="middle">the beam (orange)</text>
+        </svg>
+        <figcaption>Roughly how a Performance-series Glowforge (Plus HD, Pro HD) works, seen from above. Mirrors bounce the beam from the tube to the head, and a lens focuses it to a tiny point on your material. On the Spark and Aura, the diode laser rides right in the head, so there are no mirrors.</figcaption>
+      </figure>
     </section>
 
     <section id="models">
@@ -190,7 +209,7 @@
   </div>
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
-<script src="../js/art.js?v=20261216b"></script>
+<script src="../js/art.js?v=20261216c"></script>
 <script>
 {for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
 </script>

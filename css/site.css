@@ -185,3 +185,22 @@ td:first-child{font-weight:500}
 .src{font-size:13px;color:var(--mute)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:500;text-transform:uppercase;font-size:12px;color:var(--mute)}.stack td:empty{display:none}.next{grid-template-columns:minmax(0,1fr)}.next a+a{border-left:0;border-top:1px solid var(--rule);padding-left:0}}
 .base .legal a{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}.base .legal a:hover{color:var(--acc)}
+/* Diagrams inside guides */
+.dia{margin:24px 0;border:1px solid var(--rule);background:var(--paper)}
+.dia svg{display:block;width:100%;height:auto}
+.dia svg text{font-family:var(--s);fill:var(--ink);font-size:20px}
+.dia svg .t{font-family:var(--d);font-size:26px;text-transform:uppercase}
+.dia svg .m{fill:var(--mute);font-size:18px}
+.dia svg .a{fill:var(--acc)}
+.dia svg .ld{stroke:var(--ink);stroke-width:1.2;fill:none}
+.dia figcaption{padding:10px 14px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute);background:var(--bg)}
+.lic{width:100%;border-collapse:collapse;background:var(--bg)}
+.lic th,.lic td{padding:10px 12px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle;font-size:15px}
+.lic thead th{font-size:12px;border-bottom:1px solid var(--rule)}
+.lic td:first-child{font:20px/1.1 var(--d);white-space:nowrap}
+.lic td:first-child small{display:block;font:12px var(--s);color:var(--mute);text-transform:uppercase;white-space:normal}
+.lic i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-right:6px;font-weight:600;vertical-align:middle}
+.lic .y{background:var(--acc);color:var(--on-acc)}
+.lic .n{border:1.5px solid var(--ink);color:var(--ink)}
+.lic span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.lic th,.lic td{padding:8px 6px;font-size:13px}.lic td:first-child{font-size:17px}.lic span{display:block}}

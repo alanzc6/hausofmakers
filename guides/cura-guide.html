@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261216b">
-<script src="../js/site.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261216c">
+<script src="../js/site.js?v=20261216c" defer></script>
 <style>
 .layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
 .layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
@@ -122,6 +122,25 @@
     <section id="custom">
       <h2>Custom settings (when you need them)</h2>
       <p>Click <b>Custom</b> and you’ll see every setting, grouped into sections. It’s a lot. Don’t panic. Use the search box at the top; just type what you’re looking for. These are the ones worth knowing:</p>
+      <figure class="dia">
+        <svg viewBox="0 0 640 330" role="img" aria-label="Cutaway of a 3D printed part showing the walls on the outside, solid top and bottom layers, and a crisscross infill pattern inside">
+          <defs><pattern id="cura-inf" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0L34 34M34 0L0 34" stroke="#f26419" stroke-width="2.5"/></pattern></defs>
+          <rect x="84" y="72" width="272" height="186" fill="#fff"/>
+          <rect x="84" y="72" width="272" height="186" fill="url(#cura-inf)"/>
+          <rect x="60" y="40" width="24" height="250" fill="#f26419"/><rect x="356" y="40" width="24" height="250" fill="#f26419"/>
+          <g stroke="#f6f5f2" stroke-width="1.5"><path d="M68 40V290M76 40V290M364 40V290M372 40V290"/></g>
+          <rect x="84" y="40" width="272" height="32" fill="#f7a36d"/><rect x="84" y="258" width="272" height="32" fill="#f7a36d"/>
+          <g stroke="#f6f5f2" stroke-width="1.5"><path d="M84 48H356M84 56H356M84 64H356M84 266H356M84 274H356M84 282H356"/></g>
+          <rect x="60" y="40" width="320" height="250" fill="none" stroke="#1b1b1a" stroke-width="2"/>
+          <g class="ld"><path d="M300 56 H410"/><path d="M372 165 H410"/><path d="M250 120 H410"/><path d="M300 274 H410"/></g>
+          <g fill="#1b1b1a"><circle cx="300" cy="56" r="3.5"/><circle cx="372" cy="165" r="3.5"/><circle cx="250" cy="120" r="3.5"/><circle cx="300" cy="274" r="3.5"/></g>
+          <text x="418" y="62">Top layers</text>
+          <text x="418" y="126">Infill</text>
+          <text x="418" y="171">Walls</text>
+          <text x="418" y="280">Bottom layers</text>
+        </svg>
+        <figcaption>Slice a print in half and this is what you’d see. Walls are the outer shells, top and bottom layers are solid skins, and infill is the pattern inside. More walls usually beats more infill for strength.</figcaption>
+      </figure>
       <div class="tbl"><table class="stack">
         <thead><tr><th>Setting</th><th>Where</th><th>What it does</th></tr></thead>
         <tbody>
@@ -196,7 +215,7 @@
   </div>
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
-<script src="../js/art.js?v=20261216b"></script>
+<script src="../js/art.js?v=20261216c"></script>
 <script>
 {for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
 </script>

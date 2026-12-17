@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261216b">
-<script src="../js/site.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261216c">
+<script src="../js/site.js?v=20261216c" defer></script>
 <style>
 .layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
 .layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
@@ -113,6 +113,22 @@
     <section id="holes">
       <h2>Solids and holes: the whole trick</h2>
       <p>Every shape has a little settings panel (the Shape inspector) where you can set it to <b>Solid</b> (with a color) or <b>Hole</b> (see-through and striped). On its own, a hole doesn’t do anything. The magic happens when you <b>group</b> it with a solid.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 640 230" role="img" aria-label="A solid box plus a striped hole cylinder, grouped together, makes one box with a hole through it">
+          <defs><pattern id="tk-hole" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#f6f5f2"/><path d="M0 0V12" stroke="#b9b8b3" stroke-width="6"/></pattern></defs>
+          <rect x="30" y="50" width="150" height="110" fill="#f26419" stroke="#1b1b1a" stroke-width="2"/>
+          <text x="214" y="118" class="t" text-anchor="middle">+</text>
+          <circle cx="300" cy="105" r="48" fill="url(#tk-hole)" stroke="#1b1b1a" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="396" y="90" class="m" text-anchor="middle">Group</text>
+          <path d="M368 105 H418 M408 96 L420 105 L408 114" fill="none" stroke="#1b1b1a" stroke-width="2.5"/>
+          <rect x="440" y="50" width="170" height="110" fill="#f26419" stroke="#1b1b1a" stroke-width="2"/>
+          <circle cx="525" cy="105" r="36" fill="#f6f5f2" stroke="#1b1b1a" stroke-width="2"/>
+          <text x="105" y="200" text-anchor="middle">Solid</text>
+          <text x="300" y="200" text-anchor="middle">Hole</text>
+          <text x="525" y="200" text-anchor="middle">One part, with a hole</text>
+        </svg>
+        <figcaption>Seen from above. The hole on its own does nothing. Group it with the solid and it cuts itself out.</figcaption>
+      </figure>
       <ol class="steps">
         <li><div><h3>Place a solid</h3><p>Drag a box onto the workplane.</p></div></li>
         <li><div><h3>Place a hole</h3><p>Drag a cylinder over it, and set it to Hole in the Shape inspector.</p></div></li>
@@ -209,7 +225,7 @@
   </div>
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
-<script src="../js/art.js?v=20261216b"></script>
+<script src="../js/art.js?v=20261216c"></script>
 <script>
 {for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
 </script>

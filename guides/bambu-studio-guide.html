@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261216b">
-<script src="../js/site.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261216c">
+<script src="../js/site.js?v=20261216c" defer></script>
 <style>
 .layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
 .layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
@@ -142,6 +142,27 @@
     <section id="color">
       <h2>Multicolor printing (with an AMS)</h2>
       <p>This is where Bambu printers really shine. If you have an AMS (or an AMS lite), you can print up to four colors per unit, more if you chain them:</p>
+      <figure class="dia">
+        <svg viewBox="0 0 640 310" role="img" aria-label="Diagram of multicolor printing: four spools in the AMS feed one toolhead, which purges old color into a chute and onto a prime tower next to the print">
+          <text x="30" y="44">AMS: up to 4 spools</text>
+          <rect x="30" y="60" width="210" height="100" fill="#fff" stroke="#1b1b1a" stroke-width="2"/>
+          <g stroke="#1b1b1a" stroke-width="2"><circle cx="68" cy="110" r="20" fill="#f26419"/><circle cx="113" cy="110" r="20" fill="#8fb4cc"/><circle cx="158" cy="110" r="20" fill="#262624"/><circle cx="203" cy="110" r="20" fill="#d8cbb3"/></g>
+          <g fill="none" stroke-width="3"><path d="M68 90 C 68 70, 250 72, 260 72" stroke="#f26419"/><path d="M113 90 C 113 76, 250 76, 260 76" stroke="#8fb4cc"/><path d="M158 90 C 158 80, 250 80, 260 80" stroke="#262624"/><path d="M203 90 C 203 84, 250 84, 260 84" stroke="#d8cbb3"/></g>
+          <path d="M260 78 C 330 78, 360 40, 445 92" fill="none" stroke="#1b1b1a" stroke-width="3"/>
+          <rect x="330" y="40" width="280" height="230" fill="none" stroke="#1b1b1a" stroke-width="2"/>
+          <rect x="350" y="98" width="240" height="10" fill="#5f5e5a"/>
+          <rect x="425" y="88" width="44" height="44" fill="#1b1b1a"/><path d="M439 132 H455 L447 146 Z" fill="#1b1b1a"/>
+          <text x="478" y="78" class="m">swaps colors</text>
+          <rect x="350" y="236" width="240" height="10" fill="#d8cbb3" stroke="#1b1b1a"/>
+          <g><rect x="400" y="200" width="44" height="12" fill="#f26419"/><rect x="400" y="212" width="44" height="12" fill="#8fb4cc"/><rect x="400" y="224" width="44" height="12" fill="#262624"/></g>
+          <g><rect x="540" y="190" width="24" height="12" fill="#d8cbb3"/><rect x="540" y="202" width="24" height="12" fill="#262624"/><rect x="540" y="214" width="24" height="11" fill="#8fb4cc"/><rect x="540" y="225" width="24" height="11" fill="#f26419"/></g>
+          <g stroke="#1b1b1a"><ellipse cx="292" cy="258" rx="11" ry="8" fill="#8fb4cc"/><ellipse cx="308" cy="250" rx="9" ry="7" fill="#f26419"/><ellipse cx="300" cy="240" rx="8" ry="6" fill="#262624"/></g>
+          <text x="300" y="298" text-anchor="middle">Purged (“poop”)</text>
+          <text x="422" y="298" text-anchor="middle">Your print</text>
+          <text x="552" y="298" text-anchor="middle">Prime tower</text>
+        </svg>
+        <figcaption>One nozzle, many colors. Every color swap pushes out the old color into the poop chute and onto the prime tower, so fewer swaps means less waste.</figcaption>
+      </figure>
       <ul>
         <li><b>Multi-part models</b> (like a keychain with separate text) let you assign a filament to each part in the Objects list. Just click the color number next to each part.</li>
         <li><b>Color painting</b> lets you brush colors right onto a single model. Use the fill tool to color whole faces at once.</li>
@@ -196,7 +217,7 @@
   </div>
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
-<script src="../js/art.js?v=20261216b"></script>
+<script src="../js/art.js?v=20261216c"></script>
 <script>
 {for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
 </script>
