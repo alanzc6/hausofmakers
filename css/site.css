@@ -83,30 +83,6 @@ a.card:hover h3,.lead a:hover h2{color:var(--acc)}
 .mini>*>div{display:flex;flex-direction:column}.mini .meta{margin-top:auto}
 @media(max-width:720px){.front{grid-template-columns:minmax(0,1fr)}.mini>*{grid-template-columns:40% minmax(0,1fr)}.front>*{padding-inline:0}.front>*+*{border-left:0;border-top:1px solid var(--rule);padding-top:16px}}
 
-/* featured slideshow */
-.show{margin-bottom:28px;border-bottom:1px solid var(--rule)}
-.track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-2px}
-.track::-webkit-scrollbar{display:none}
-.slide{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--ink);color:var(--bg);min-width:0}
-.slide .art{aspect-ratio:16/9;height:100%}
-.slide .txt{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(20px,3vw,44px)}
-.slide .meta{color:inherit;opacity:.75}.slide .meta b{color:inherit}
-.slide h2{font-size:clamp(28px,3.4vw,46px);text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--bg) 40%,transparent)}
-.slide p{margin:0;font-size:17px;max-width:46ch;opacity:.9}
-.slide .go{align-self:flex-start;background:var(--acc);color:var(--on-acc);font:500 14px var(--s);text-transform:uppercase;padding:12px 18px}
-.slide:hover .go{background:var(--bg);color:var(--ink)}
-.ctrl{display:flex;align-items:center;gap:0;border-top:1px solid var(--rule);min-height:48px}
-.ctrl>*{padding:0 14px}
-.ctrl .lbl{font:italic 500 18px var(--i);color:var(--mute);padding-left:0;margin-right:auto}
-.dots{display:flex;gap:2px}
-.dots button{width:28px;min-height:44px;border:0;background:none;cursor:pointer;position:relative;padding:0}
-.dots button::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:3px;background:var(--hair)}
-.dots button[aria-current=true]::after{background:var(--acc)}
-.cnt{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ctrl button#pause,.ctrl button#sprev,.ctrl button#snext{border:0;border-left:1px solid var(--rule);background:none;color:var(--ink);font:500 13px var(--s);text-transform:uppercase;min-height:48px;min-width:48px;cursor:pointer}
-.ctrl button#sprev,.ctrl button#snext{font-size:18px}
-.ctrl button#pause:hover,.ctrl button#sprev:hover,.ctrl button#snext:hover{background:var(--acc);color:var(--on-acc)}
-@media(max-width:720px){.slide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.slide .art{height:auto}.ctrl .lbl{display:none}.dots{margin-right:auto}.ctrl>.dots{padding-left:0}}
 
 /* footer */
 footer{border-top:1px solid var(--rule)}
