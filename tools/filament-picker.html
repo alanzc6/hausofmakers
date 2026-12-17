@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which filament should I use? · Haus of Makers</title>
+<meta name="description" content="A quick six-question quiz that picks the right 3D printing filament for your project, PLA, PETG, TPU, ABS, ASA or nylon, with starting nozzle, bed and fan settings and a filament cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261216b">
+<script src="../js/site.js?v=20261216b" defer></script>
+<style>
+.quiz{border-top:1px solid var(--rule);padding-top:18px}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.bar{height:6px;background:var(--hair);margin-bottom:22px}.bar b{display:block;height:100%;background:var(--acc);transition:width .25s}
+@media(prefers-reduced-motion:reduce){.bar b{transition:none}}
+.q h2{font-size:clamp(30px,3.6vw,44px);text-transform:uppercase;margin-bottom:6px}
+.q>p{margin:0 0 18px;font:italic 500 20px/1.3 var(--i);color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.opts button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:16px 18px;min-height:96px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--bg)}
+.opts button b{font:22px/1.1 var(--d);text-transform:uppercase;font-weight:400}
+.opts button span{font-size:15px;color:var(--mute)}
+.opts button:hover{background:var(--ink);color:var(--bg)}.opts button:hover span{color:inherit;opacity:.8}
+.opts button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.opts button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}.opts button[aria-pressed=true] span{color:var(--on-acc)}
+.nav2{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-bottom:1px solid var(--rule)}
+.res .art{aspect-ratio:4/3}
+.res>div{padding:0 0 24px clamp(16px,3vw,40px)}
+.res small.k{font-size:13px;text-transform:uppercase;color:var(--mute)}
+.res h2{font-size:clamp(34px,4.4vw,54px);text-transform:uppercase;margin:6px 0 10px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.res h2 em{font-style:normal;color:var(--acc)}
+.res p{margin:0 0 12px;font-size:17px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);margin:16px 0}
+.facts div{padding:10px 12px 10px 0;border-bottom:1px solid var(--hair)}
+.facts div:nth-child(even){padding-left:12px;border-left:1px solid var(--hair)}
+.facts small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.why{margin:0 0 12px;padding-left:1.2em}.why li{margin:4px 0}.why li::marker{color:var(--acc)}
+.warn{background:var(--paper);border:1px solid var(--rule);padding:12px 16px;margin:12px 0;font-size:15px}
+.warn b{text-transform:uppercase;font-weight:600}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.links a{border-bottom:1px solid var(--acc);padding:4px 0}.links a:hover{color:var(--acc)}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}.res>div{padding:18px 0 24px}}
+.also h2{font-size:26px;text-transform:uppercase;margin:24px 0 8px}
+.also ul{list-style:none;margin:0;padding:0}
+.also li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 52px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.also li b{font:20px/1.1 var(--d);font-weight:400;text-transform:uppercase}
+.also i{height:8px;background:var(--hair);display:block}.also i span{display:block;height:100%;background:var(--ink)}
+.also li em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+@media(max-width:560px){.also li{grid-template-columns:minmax(0,1fr) 52px}.also i{grid-column:1/-1;grid-row:2}}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.cheat{margin-top:36px;border-top:1px solid var(--rule);padding-top:18px}
+.cheat h2,.how-h{font-size:clamp(28px,3.2vw,40px);text-transform:uppercase;margin-bottom:6px}
+.cheat>p{margin:0 0 6px;font-size:17px;max-width:70ch}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:8px;border-top:1px solid var(--hair)}
+.how>div{padding:18px 20px 18px 0}
+.how h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.how p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools" aria-current="page">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="phead">
+    <div class="meta"><span><b>Tools</b> | Quiz</span><span>6 questions · 6 filaments</span></div>
+    <h1>Which filament should I use?</h1>
+    <p class="dek">Tell us what you’re making, where it’ll live and what printer you’ve got. We’ll point you to the filament that fits, plus the settings to start with.</p>
+  </header>
+
+  <section class="quiz" id="quiz" aria-live="polite">
+    <div class="prog"><span id="step"></span><span id="ptxt"></span></div>
+    <div class="bar"><b id="pbar" style="width:0"></b></div>
+    <div class="q" id="q"></div>
+    <div class="nav2"><button class="btn ghost" id="back" type="button">Back</button></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="res" id="res"></div>
+    <div class="also"><h2>Also worth a look</h2><ul id="also"></ul></div>
+    <div class="nav2"><button class="btn" id="again" type="button">Start over</button><button class="btn ghost" id="change" type="button">Change my answers</button></div>
+    <p class="note">The temperatures here are starting points. Every brand is a little different, so check the label on your spool and print a quick test before the big job.</p>
+  </section>
+
+  <section class="cheat" id="cheat">
+    <h2>The filament cheat sheet</h2>
+    <p>Six filaments cover almost everything people print at home or in a makerspace. Here’s how they compare at a glance.</p>
+    <div class="tbl"><table class="stack">
+      <thead><tr><th>Filament</th><th>Good for</th><th>Nozzle</th><th>Bed</th><th>Handles heat to about</th><th>Enclosure?</th><th>Difficulty</th></tr></thead>
+      <tbody>
+        <tr><td><b>PLA</b></td><td>Decor, figures, prototypes, indoor gadgets</td><td>200–220 °C</td><td>55–60 °C</td><td>55 °C</td><td>No</td><td>Easy</td></tr>
+        <tr><td><b>PETG</b></td><td>Useful parts, brackets, things that get wet</td><td>230–250 °C</td><td>70–85 °C</td><td>75 °C</td><td>No</td><td>Easy-ish</td></tr>
+        <tr><td><b>TPU</b></td><td>Phone cases, feet, gaskets, anything squishy</td><td>210–230 °C</td><td>40–60 °C</td><td>Varies</td><td>No</td><td>Medium</td></tr>
+        <tr><td><b>ABS</b></td><td>Tough parts, car interiors, things you’ll sand</td><td>240–260 °C</td><td>95–110 °C</td><td>95 °C</td><td>Yes</td><td>Medium</td></tr>
+        <tr><td><b>ASA</b></td><td>Outdoor parts that sit in the sun</td><td>240–260 °C</td><td>90–110 °C</td><td>95 °C</td><td>Yes</td><td>Medium</td></tr>
+        <tr><td><b>Nylon</b></td><td>Gears, hinges, parts that rub and wear</td><td>250–280 °C</td><td>70–90 °C</td><td>Higher, depends on type</td><td>Helps a lot</td><td>Hard</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:0">“Handles heat to about” is roughly where the plastic starts to go soft and bend. It’s a ballpark, not a spec.</p>
+  </section>
+
+  <section class="how">
+    <div><h3>Start with PLA</h3><p>If you’re not sure, print it in PLA first. It’s cheap, easy and forgiving. If the part warps in the sun or snaps, you’ve learned what it actually needs, and you can switch to PETG or ASA.</p></div>
+    <div><h3>Keep it dry</h3><p>Most filament soaks up moisture from the air. Wet filament pops, strings and prints weak. PETG, TPU and nylon are the worst. A sealed box with desiccant goes a long way, and a filament dryer fixes the rest.</p></div>
+    <div><h3>What about food-safe?</h3><p>Be careful here. Even if the plastic itself is food-safe, the tiny gaps between layers hold onto bacteria, and the nozzle can add traces of metal. For cookie cutters and one-time use it’s usually fine. For cups and plates you use every day, skip it.</p></div>
+    <div><h3>Fumes and fresh air</h3><p>PLA smells a bit sweet and that’s about it. ABS and ASA give off fumes you don’t want to breathe, so print them in an enclosure and in a room with good airflow, not in your bedroom.</p></div>
+  </section>
+
+  <div class="next" style="margin-top:28px">
+    <a href="../guides/pla-petg-tpu.html"><small>Guide</small><span>PLA, PETG or TPU?</span></a>
+    <a href="print-troubleshooter.html"><small>Tool</small><span>3D print troubleshooter</span></a>
+  </div>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+
+<script src="../js/art.js?v=20261216b"></script>
+<script>
+{
+// ---- filaments ----
+// Temperatures are typical starting ranges; the page tells people to check their spool.
+const M={
+pla:{n:'PLA',art:'spools',bg:'#f26419',
+ what:'The easy one. PLA prints at low temperatures, barely warps, doesn’t really smell, and comes in every color you can think of. It’s stiff and looks great.',
+ noz:'200–220 °C',bed:'55–60 °C',fan:'100% after the first layer',needs:'Nothing special. Any printer can do it.',
+ watch:'PLA goes soft around 55 °C. Leave it in a hot car or a sunny window and it can sag or warp. It’s also a bit brittle, so it snaps instead of bending.'},
+petg:{n:'PETG',art:'spools',bg:'#8fb4cc',
+ what:'The tougher everyday filament. PETG has a little give, so it bends before it breaks, it handles more heat than PLA, and water doesn’t bother it.',
+ noz:'230–250 °C',bed:'70–85 °C',fan:'30–50%',needs:'Nothing special, but a glue stick on a smooth PEI bed helps it let go.',
+ watch:'PETG loves to string, so dial in retraction and keep it dry. It can also stick to smooth PEI so well it pulls chunks out, which is why people use glue stick as a release layer.'},
+tpu:{n:'TPU',art:'spools',bg:'#262624',
+ what:'Flexible, rubbery filament. Think phone cases, bumpers, feet for gadgets, gaskets and anything you want to squish or stretch.',
+ noz:'210–230 °C',bed:'40–60 °C',fan:'50–100%',needs:'Go slow, around 20–30 mm/s. A direct drive extruder makes it much easier.',
+ watch:'Bowden printers (where the filament travels through a long tube) can struggle with soft TPU. It also soaks up moisture and strings, so dry it before printing.'},
+abs:{n:'ABS',art:'spools',bg:'#d8cbb3',
+ what:'Tough, heat-resistant plastic, the same stuff LEGO bricks are made of. Good for parts that get warm, take hits or need sanding and finishing.',
+ noz:'240–260 °C',bed:'95–110 °C',fan:'Off, or very low',needs:'An enclosure and good airflow in the room.',
+ watch:'ABS shrinks as it cools, so without an enclosure it warps and splits between layers. It also gives off fumes you shouldn’t breathe, so ventilate the room.'},
+asa:{n:'ASA',art:'spools',bg:'#cfd7d9',
+ what:'Basically ABS that’s been made to live outside. It handles heat and holds its color in the sun and rain, where PLA would fade and sag.',
+ noz:'240–260 °C',bed:'90–110 °C',fan:'Low, around 0–30%',needs:'An enclosure and good airflow in the room.',
+ watch:'Like ABS, ASA warps without an enclosure and gives off fumes, so print it closed up and ventilate the room.'},
+nylon:{n:'Nylon',art:'spools',bg:'#e9dcc4',
+ what:'Super tough and slippery. Nylon is great for gears, hinges, clips and parts that rub against each other, because it wears slowly and doesn’t crack easily.',
+ noz:'250–280 °C',bed:'70–90 °C, with glue stick',fan:'Off',needs:'A filament dryer, an enclosure, and a hardened nozzle for carbon or glass-filled nylon.',
+ watch:'Nylon soaks up moisture from the air in hours, and wet nylon prints terribly. Plan to print it straight out of a dryer. Not a great first filament.'}
+};
+const K=Object.keys(M);
+const L=[['PLA, PETG or TPU?','../guides/pla-petg-tpu.html'],['Fix a bad print','print-troubleshooter.html'],['What will it cost?','print-cost.html']];
+
+// ---- questions: each answer adds points to filaments ----
+const Q=[
+{h:'What are you making?',p:'Pick the closest fit.',o:[
+ ['Decor, figures and prototypes','Stuff that mostly sits there and looks good',{pla:5,petg:1}],
+ ['Useful stuff around the house','Brackets, hooks, holders, organizers',{petg:4,pla:2,asa:1,abs:1}],
+ ['Something that bends or squishes','Phone cases, bumpers, feet, gaskets',{tpu:8}],
+ ['Stuff that lives outside','Garden, bikes, mailboxes, the patio',{asa:5,petg:3}],
+ ['Gears, hinges and moving parts','Things that rub, spin or click',{nylon:5,petg:2,abs:1}],
+ ['Car parts or things near heat','Mounts, clips, stuff near a motor',{asa:4,abs:3,nylon:2,pla:-4}]]},
+{h:'How hot will it get?',p:'Where’s the warmest place this part will ever be?',o:[
+ ['Room temperature','A shelf, a desk, a drawer',{pla:3,petg:1,tpu:1}],
+ ['A little warm','A sunny window, next to warm electronics',{petg:3,asa:2,abs:2,pla:-3}],
+ ['Really hot','Inside a car in summer, near a motor',{asa:3,abs:3,nylon:2,petg:-1,pla:-5}]]},
+{h:'Will it be outside?',p:'Sun and rain are hard on some plastics.',o:[
+ ['Nope, indoors','It’s staying inside',{pla:1}],
+ ['Now and then','A few days outside, mostly shade',{petg:2,asa:1}],
+ ['Outside all year','Full sun and rain',{asa:5,petg:1,abs:-1,pla:-3}]]},
+{h:'Stiff or flexible?',p:'How should it feel in your hand?',o:[
+ ['Stiff','Rigid, holds its shape',{pla:2,abs:1,asa:1}],
+ ['Tough with a little give','Snaps, clips, things that flex a bit',{petg:3,nylon:3}],
+ ['Soft and rubbery','Bends and squishes',{tpu:8,pla:-2,abs:-2,asa:-2}]]},
+{h:'What kind of printer do you have?',p:'An enclosure keeps the heat in, which some plastics need.',o:[
+ ['Open frame','No box or cover around it',{pla:2,petg:2,tpu:1,nylon:-2,abs:-4,asa:-4}],
+ ['Enclosed','It has a box, a cover or a door',{abs:2,asa:2,nylon:2}],
+ ['Not sure yet','Still shopping, or I’m not sure',{pla:1,petg:1}]]},
+{h:'How much printing have you done?',p:'Be honest, no judgment.',o:[
+ ['Just getting started','My first few prints',{pla:4,petg:1,tpu:-1,abs:-2,asa:-2,nylon:-3}],
+ ['I’m pretty comfortable','I can fix a bad first layer',{petg:2,tpu:1}],
+ ['Lots','I tune my own profiles',{abs:1,asa:1,nylon:2}]]}
+];
+const $=id=>document.getElementById(id);
+let ans=Array(Q.length).fill(null), i=0;
+
+function show(){
+  $('quiz').hidden=false;$('result').hidden=true;
+  const q=Q[i];
+  $('step').textContent=`Question ${i+1} of ${Q.length}`;
+  $('ptxt').textContent=`${Math.round(i/Q.length*100)}% done`;
+  $('pbar').style.width=(i/Q.length*100)+'%';
+  $('q').innerHTML=`<h2>${q.h}</h2><p>${q.p}</p><div class="opts">${q.o.map((o,k)=>`<button type="button" data-k="${k}" aria-pressed="${ans[i]===k}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div>`;
+  $('back').disabled=i===0;
+  const f=$('q').querySelector('[aria-pressed=true]')||$('q').querySelector('button');
+  if(document.activeElement&&document.activeElement.closest('#quiz'))f.focus();
+}
+$('q').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  ans[i]=+b.dataset.k;
+  if(i<Q.length-1){i++;show();$('q').querySelector('button').focus()}else result();
+});
+$('back').onclick=()=>{if(i>0){i--;show()}};
+
+function result(){
+  const sc=Object.fromEntries(K.map(k=>[k,0]));
+  const why=Object.fromEntries(K.map(k=>[k,[]]));
+  ans.forEach((a,qi)=>{const o=Q[qi].o[a];for(const [k,v] of Object.entries(o[2])){sc[k]+=v;if(v>=2)why[k].push(o[0])}});
+  const rank=K.slice().sort((a,b)=>sc[b]-sc[a]);
+  const top=rank[0],m=M[top],hi=sc[top],lo=Math.min(...K.map(k=>sc[k]));
+  const pct=k=>Math.max(0,Math.round((sc[k]-lo)/((hi-lo)||1)*100));
+  // extra heads-ups based on the answers
+  const extra=[];
+  if(['abs','asa','nylon'].includes(top)&&ans[4]===0)extra.push('You said your printer is open frame. You can try, but expect warping. A cheap cover or a cardboard box over the printer helps a lot.');
+  if(top==='pla'&&(ans[1]===2||ans[2]===2))extra.push('PLA won’t love the heat or sun you described. Try it, but if it sags, move up to PETG or ASA.');
+  $('res').innerHTML=`<div class="art">${window.HOM_ART[m.art](m.bg)}</div><div>
+    <small class="k">Your best match</small>
+    <h2><em>${m.n}</em></h2>
+    <p>${m.what}</p>
+    ${why[top].length?`<p style="margin-bottom:4px">Why it fits your answers:</p><ul class="why">${why[top].map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
+    <div class="facts"><div><small>Nozzle</small>${m.noz}</div><div><small>Bed</small>${m.bed}</div><div><small>Part cooling fan</small>${m.fan}</div><div><small>What you need</small>${m.needs}</div></div>
+    <div class="warn"><b>Good to know:</b> ${m.watch}</div>
+    ${extra.map(x=>`<div class="warn"><b>Heads up:</b> ${x}</div>`).join('')}
+    <div class="links">${L.map(([t,u])=>`<a href="${u}">${t} →</a>`).join('')}</div>
+  </div>`;
+  $('also').innerHTML=rank.slice(1,4).map(k=>`<li><b>${M[k].n}</b><i><span style="width:${pct(k)}%"></span></i><em>${pct(k)}%</em></li>`).join('');
+  $('quiz').hidden=true;$('result').hidden=false;
+  $('pbar').style.width='100%';
+  $('result').scrollIntoView({block:'start'});
+  $('again').focus({preventScroll:true});
+}
+$('again').onclick=()=>{ans=Array(Q.length).fill(null);i=0;show();$('quiz').scrollIntoView({block:'start'})};
+$('change').onclick=()=>{i=0;show();$('quiz').scrollIntoView({block:'start'})};
+show();
+}
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>

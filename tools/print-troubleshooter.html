@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D print troubleshooter · Haus of Makers</title>
+<meta name="description" content="Fix common 3D printing problems: bed adhesion, warping, stringing, under-extrusion, layer shifts, elephant's foot, clogs, droopy overhangs, ringing and more. Pick what your print looks like and get the likely causes and fixes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261216b">
+<script src="../js/site.js?v=20261216b" defer></script>
+<style>
+.quiz{border-top:1px solid var(--rule);padding-top:18px}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.bar{height:6px;background:var(--hair);margin-bottom:22px}.bar b{display:block;height:100%;background:var(--acc);transition:width .25s}
+@media(prefers-reduced-motion:reduce){.bar b{transition:none}}
+.q h2{font-size:clamp(30px,3.6vw,44px);text-transform:uppercase;margin-bottom:6px}
+.q>p{margin:0 0 18px;font:italic 500 20px/1.3 var(--i);color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.opts button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:16px 18px;min-height:96px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--bg)}
+.opts button b{font:22px/1.1 var(--d);text-transform:uppercase;font-weight:400}
+.opts button span{font-size:15px;color:var(--mute)}
+.opts button:hover{background:var(--ink);color:var(--bg)}.opts button:hover span{color:inherit;opacity:.8}
+.opts button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.opts button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}.opts button[aria-pressed=true] span{color:var(--on-acc)}
+.nav2{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-bottom:1px solid var(--rule)}
+.res .art{aspect-ratio:4/3}
+.res>div{padding:0 0 24px clamp(16px,3vw,40px)}
+.res small.k{font-size:13px;text-transform:uppercase;color:var(--mute)}
+.res h2{font-size:clamp(34px,4.4vw,54px);text-transform:uppercase;margin:6px 0 10px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.res h2 em{font-style:normal;color:var(--acc)}
+.res p{margin:0 0 12px;font-size:17px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);margin:16px 0}
+.facts div{padding:10px 12px 10px 0;border-bottom:1px solid var(--hair)}
+.facts div:nth-child(even){padding-left:12px;border-left:1px solid var(--hair)}
+.facts small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.why{margin:0 0 12px;padding-left:1.2em}.why li{margin:4px 0}.why li::marker{color:var(--acc)}
+.warn{background:var(--paper);border:1px solid var(--rule);padding:12px 16px;margin:12px 0;font-size:15px}
+.warn b{text-transform:uppercase;font-weight:600}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.links a{border-bottom:1px solid var(--acc);padding:4px 0}.links a:hover{color:var(--acc)}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}.res>div{padding:18px 0 24px}}
+.also h2{font-size:26px;text-transform:uppercase;margin:24px 0 8px}
+.also ul{list-style:none;margin:0;padding:0}
+.also li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 52px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.also li b{font:20px/1.1 var(--d);font-weight:400;text-transform:uppercase}
+.also i{height:8px;background:var(--hair);display:block}.also i span{display:block;height:100%;background:var(--ink)}
+.also li em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+@media(max-width:560px){.also li{grid-template-columns:minmax(0,1fr) 52px}.also i{grid-column:1/-1;grid-row:2}}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.cheat{margin-top:36px;border-top:1px solid var(--rule);padding-top:18px}
+.cheat h2,.how-h{font-size:clamp(28px,3.2vw,40px);text-transform:uppercase;margin-bottom:6px}
+.cheat>p{margin:0 0 6px;font-size:17px;max-width:70ch}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:8px;border-top:1px solid var(--hair)}
+.how>div{padding:18px 20px 18px 0}
+.how h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.how p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.pick{border-top:1px solid var(--rule);padding-top:18px}
+.pick h2{font-size:clamp(28px,3.2vw,40px);text-transform:uppercase;margin-bottom:14px}
+.opts a{box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:16px 18px;min-height:96px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--bg)}
+.opts a b{font:22px/1.1 var(--d);text-transform:uppercase;font-weight:400}
+.opts a span{font-size:15px;color:var(--mute)}
+.opts a:hover{background:var(--ink);color:var(--bg)}.opts a:hover span{color:inherit;opacity:.8}
+.opts a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.opts a[aria-current=true]{background:var(--acc);color:var(--on-acc)}.opts a[aria-current=true] span{color:var(--on-acc)}
+.fixes{margin-top:36px;border-top:1px solid var(--rule);padding-top:18px}
+.fx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.fx-top h2{font-size:clamp(28px,3.2vw,40px);text-transform:uppercase}
+.fix{border-bottom:1px solid var(--hair);scroll-margin-top:12px}
+.fix summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) 28px;gap:6px 20px;align-items:baseline;padding:16px 0}
+.fix summary::-webkit-details-marker{display:none}
+.fix summary::after{content:'+';font:28px/1 var(--d);text-align:right;color:var(--acc)}
+.fix[open] summary::after{content:'−'}
+.fix summary b{font:26px/1.1 var(--d);font-weight:400;text-transform:uppercase}
+.fix summary span{font-size:16px;color:var(--mute)}
+.fix summary:hover b{color:var(--acc)}
+.fix summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fix ol{margin:0 0 18px;padding-left:1.4em;max-width:80ch;columns:2 380px;column-gap:40px}
+.fix li{margin:0 0 10px;font-size:16px;break-inside:avoid}.fix li::marker{color:var(--acc);font-weight:600}
+.fix .tip{margin:-6px 0 18px;font-size:15px;color:var(--mute);font-style:italic}
+.fix.hit{background:var(--paper);padding-inline:14px;margin-inline:-14px}
+.check{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--hair)}
+.check li{padding:14px 20px 14px 0;border-bottom:1px solid var(--hair);font-size:16px}
+.check b{display:block;font:20px/1.2 var(--d);font-weight:400;text-transform:uppercase;margin-bottom:4px}
+@media(max-width:700px){.fix summary{grid-template-columns:minmax(0,1fr) 28px}.fix summary span{grid-column:1;grid-row:2}.fix summary::after{grid-row:1;grid-column:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools" aria-current="page">Tools</a>
+    <a href="../software/">Software</a>
+  </nav>
+
+  <header class="phead">
+    <div class="meta"><span><b>Tools</b> | Troubleshooter</span><span>12 common problems</span></div>
+    <h1>3D print troubleshooter</h1>
+    <p class="dek">Print came out weird? Pick what it looks like and we’ll walk you through the usual causes, most likely first. Change one thing at a time and print something small to test.</p>
+  </header>
+
+  <section class="pick" aria-labelledby="pickH">
+    <h2 id="pickH">What does your print look like?</h2>
+    <div class="opts" id="opts">
+      <a href="#first-layer"><b>Won’t stick to the bed</b><span>The first layer peels up or drags around</span></a>
+      <a href="#warping"><b>Corners lifting</b><span>Edges curl up off the bed</span></a>
+      <a href="#stringing"><b>Stringing</b><span>Thin hairs between parts</span></a>
+      <a href="#under-extrusion"><b>Gaps and thin walls</b><span>Not enough plastic coming out</span></a>
+      <a href="#over-extrusion"><b>Blobs and zits</b><span>Too much plastic, bumpy surface</span></a>
+      <a href="#layer-shift"><b>Layers shifted</b><span>The print jumped sideways partway up</span></a>
+      <a href="#layer-separation"><b>Cracks between layers</b><span>Layers split or snap apart easily</span></a>
+      <a href="#elephant-foot"><b>Bottom flares out</b><span>The first few layers bulge</span></a>
+      <a href="#no-extrusion"><b>Nothing comes out</b><span>Clogged nozzle or clicking extruder</span></a>
+      <a href="#overhangs"><b>Droopy overhangs</b><span>Saggy edges, messy bridges</span></a>
+      <a href="#ringing"><b>Ripples near corners</b><span>Echoes of edges, called ghosting</span></a>
+      <a href="#top-surface"><b>Holes in the top</b><span>Gaps or bumps on the top layer</span></a>
+    </div>
+  </section>
+
+  <section class="fixes" id="fixes">
+    <div class="fx-top"><h2>The fixes</h2><button class="btn ghost" id="toggle" type="button">Open all</button></div>
+
+    <details class="fix" id="first-layer">
+      <summary><b>Won’t stick to the bed</b><span>The first layer peels up, drags around or turns into a ball on the nozzle.</span></summary>
+      <ol>
+        <li><b>The nozzle is too high.</b> This is the big one. The first layer should be squished flat, not round like spaghetti. Lower your Z offset a little at a time until the lines touch and look slightly flattened.</li>
+        <li><b>The bed is dirty.</b> Fingerprints and dust ruin adhesion. Wash the plate with warm water and dish soap, dry it, and try not to touch the print area. A wipe with isopropyl alcohol works between washes.</li>
+        <li><b>The bed isn’t level.</b> Run your printer’s bed leveling or mesh again. If one side sticks and the other doesn’t, this is almost always why.</li>
+        <li><b>The first layer is too fast.</b> Slow it down to around 20–30 mm/s. Most slicers have a separate first layer speed.</li>
+        <li><b>The bed is too cold.</b> Check that you’re using the bed temperature on your spool. PLA likes about 55–60 °C.</li>
+        <li><b>Wrong plate for the plastic.</b> Some combos just don’t like each other. A glue stick is a cheap fix for most of them.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="warping">
+      <summary><b>Corners lifting</b><span>The edges or corners curl up off the bed, usually on bigger, flat parts.</span></summary>
+      <ol>
+        <li><b>The room is drafty or cold.</b> Plastic shrinks as it cools, and uneven cooling pulls the corners up. Keep the printer away from fans, windows and AC vents. An enclosure, or even a big box over the printer, helps a lot.</li>
+        <li><b>It needs more grip.</b> Add a brim (5–10 mm) in your slicer. It’s a thin skirt attached to the part that holds the edges down, and it peels off after.</li>
+        <li><b>The bed isn’t clean or warm enough.</b> Clean it, and check the bed temperature for your filament.</li>
+        <li><b>The fan is blowing too early.</b> Keep the part cooling fan off for the first few layers.</li>
+        <li><b>It’s the plastic.</b> ABS and ASA warp a lot on open printers. If you don’t have an enclosure, try PETG or PLA instead.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="stringing">
+      <summary><b>Stringing</b><span>Thin hairs or cobwebs between separate parts of the print.</span></summary>
+      <ol>
+        <li><b>The filament is wet.</b> Wet filament strings like crazy, and you’ll often hear popping or crackling too. Dry it in a filament dryer (a food dehydrator works too) and store it with desiccant. PETG and TPU are the worst for this.</li>
+        <li><b>It’s too hot.</b> Drop the nozzle temperature 5–10 °C and try again. A temperature tower is a quick way to find the sweet spot.</li>
+        <li><b>Retraction needs tuning.</b> Retraction pulls the filament back before the nozzle travels. As a rough start, try about 0.5–2 mm on a direct drive printer and 4–7 mm on a Bowden printer, then adjust.</li>
+        <li><b>Too much traveling over open air.</b> Turn on combing (Cura) or “avoid crossing perimeters” (PrusaSlicer, Bambu Studio, OrcaSlicer) so the nozzle travels over the part instead of across gaps.</li>
+      </ol>
+      <p class="tip">A few wisps are normal, especially with PETG. A quick pass with a heat gun or lighter cleans them up.</p>
+    </details>
+
+    <details class="fix" id="under-extrusion">
+      <summary><b>Gaps and thin walls</b><span>Missing lines, see-through walls, weak and spongy prints.</span></summary>
+      <ol>
+        <li><b>The nozzle is partly clogged.</b> Do a cold pull, or swap in a new nozzle. Nozzles are cheap and wear out.</li>
+        <li><b>The filament is wet.</b> Dry it. Moisture turns into steam in the nozzle and leaves gaps.</li>
+        <li><b>You’re printing faster than the hotend can melt.</b> Slow down, or raise the temperature 5–10 °C. Slicers call this limit “max volumetric speed.”</li>
+        <li><b>The filament is snagging.</b> Check that the spool turns freely and isn’t tangled, and that nothing is rubbing on the way to the extruder.</li>
+        <li><b>The extruder gear is slipping.</b> Look for plastic dust in the gear. Clean it and check the tension.</li>
+        <li><b>Flow is set too low.</b> Once the rest checks out, run your slicer’s flow rate calibration.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="over-extrusion">
+      <summary><b>Blobs and zits</b><span>Bumpy walls, blobs, little pimples on the surface, parts that are too tight to fit together.</span></summary>
+      <ol>
+        <li><b>Flow is too high.</b> Run your slicer’s flow calibration, or lower the flow by a few percent at a time.</li>
+        <li><b>Wrong filament diameter.</b> Make sure your slicer says 1.75 mm if that’s what you’re using (or 2.85 mm for some UltiMaker printers).</li>
+        <li><b>It’s too hot.</b> Drop the temperature 5 °C and see if the surface smooths out.</li>
+        <li><b>Zits are from the seam.</b> Each layer starts and stops somewhere, and that spot leaves a little bump. Set the seam to “aligned” or “rear” so they stack up in one spot you won’t see.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="layer-shift">
+      <summary><b>Layers shifted</b><span>Partway up, the whole print suddenly jumps sideways like a staircase.</span></summary>
+      <ol>
+        <li><b>The nozzle hit something.</b> A curled-up edge or a blob can knock the print head. Fix any warping, and turn on Z hop so the nozzle lifts when it travels.</li>
+        <li><b>A belt is loose.</b> Belts should twang like a low guitar string. Tighten loose ones, and check the little screws on the pulleys too.</li>
+        <li><b>It’s going too fast.</b> Lower the speed and acceleration, especially on an older or budget printer.</li>
+        <li><b>Something got in the way.</b> Check that cables and the filament can’t snag as the printer moves, and that nothing’s near the frame.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="layer-separation">
+      <summary><b>Cracks between layers</b><span>Layers split apart, or the part snaps along a layer line with barely any force.</span></summary>
+      <ol>
+        <li><b>It’s too cold.</b> Layers need heat to fuse. Raise the nozzle temperature 5–10 °C.</li>
+        <li><b>Too much cooling.</b> Turn the part fan down. This matters most for ABS and ASA, which also need an enclosure to stay warm.</li>
+        <li><b>The layers are too thick.</b> Keep your layer height under about 75% of your nozzle size, so 0.3 mm max on a standard 0.4 mm nozzle.</li>
+        <li><b>It’s under-extruding.</b> Thin layers don’t bond well. See “Gaps and thin walls” above.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="elephant-foot">
+      <summary><b>Bottom flares out</b><span>The first few layers bulge out wider than the rest of the part, so it doesn’t fit flush.</span></summary>
+      <ol>
+        <li><b>The nozzle is a little too close.</b> Good squish is good, too much squish spreads out. Raise the Z offset a tiny bit.</li>
+        <li><b>The bed is too hot.</b> The bottom layers stay soft and sag under the weight above. Try 5 °C lower.</li>
+        <li><b>Use the built-in fix.</b> PrusaSlicer, Bambu Studio and OrcaSlicer have “elephant foot compensation.” In Cura, set “Initial Layer Horizontal Expansion” to a small negative number like −0.1 mm.</li>
+        <li><b>Design it out.</b> If you’re designing the part, add a small chamfer to the bottom edge and the flare disappears.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="no-extrusion">
+      <summary><b>Nothing comes out</b><span>The nozzle moves but no plastic comes out, or the extruder clicks and grinds.</span></summary>
+      <ol>
+        <li><b>The nozzle is pressed into the bed.</b> If it’s too close on the first layer, the plastic has nowhere to go. Raise the Z offset.</li>
+        <li><b>It’s clogged.</b> Heat the nozzle to printing temp and push the filament by hand. If it won’t flow, do a cold pull or swap the nozzle.</li>
+        <li><b>Heat creep.</b> Heat travels up and softens the filament too early, which jams it. Check that the hotend fan (the one that’s always on) is spinning. Printing PLA in a closed, hot enclosure can cause this too, so crack the door.</li>
+        <li><b>The filament got chewed.</b> If the extruder ground a notch into it, cut off the bad part and load it fresh.</li>
+        <li><b>You ran out, or it’s tangled.</b> Worth checking before you take anything apart.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="overhangs">
+      <summary><b>Droopy overhangs</b><span>Saggy edges on parts that stick out, curled-up tips, or messy bridges.</span></summary>
+      <ol>
+        <li><b>It needs supports.</b> Most printers handle overhangs up to about 45 degrees. Past that, turn on supports. Tree supports use less plastic and peel off easier.</li>
+        <li><b>It needs more cooling.</b> Turn the part fan up to 100% for PLA. Overhangs need to cool fast.</li>
+        <li><b>It’s too hot or too fast.</b> Drop the temperature a bit and slow down overhangs. Many slicers have a separate overhang speed.</li>
+        <li><b>Turn the part.</b> Rotating the model on the bed is often the easiest fix of all. Look for the orientation with the fewest overhangs.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="ringing">
+      <summary><b>Ripples near corners</b><span>Wavy echoes of edges, holes or letters repeating across the surface. Also called ghosting.</span></summary>
+      <ol>
+        <li><b>It’s going too fast.</b> The print head shakes when it changes direction. Lower the acceleration first, then the speed.</li>
+        <li><b>The printer is wobbly.</b> Put it on a heavy, solid surface, not a wobbly table. Tighten the frame and check the belts.</li>
+        <li><b>Run input shaping.</b> Many newer printers (Bambu Lab, Prusa MK4 and Core One, Klipper machines) can measure their own vibration and cancel it out. Rerun the calibration if you moved the printer.</li>
+      </ol>
+    </details>
+
+    <details class="fix" id="top-surface">
+      <summary><b>Holes in the top</b><span>Gaps, sagging lines or bumps (called pillowing) on the top surface.</span></summary>
+      <ol>
+        <li><b>Not enough top layers.</b> Aim for a top that’s about 0.8–1 mm thick, which is usually 4–5 layers at 0.2 mm.</li>
+        <li><b>The infill is too sparse.</b> The top has to bridge across the infill. Bump it up a bit, or use a denser infill just under the top.</li>
+        <li><b>Not enough cooling.</b> Make sure the part fan is running for top layers.</li>
+        <li><b>It’s under-extruding.</b> If walls look thin too, see “Gaps and thin walls.”</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="cheat">
+    <h2>Before you change anything</h2>
+    <p>A lot of “broken” prints come down to the same few things. Run through these first and you’ll save yourself a lot of fiddling.</p>
+    <ul class="check">
+      <li><b>Is the bed clean?</b> Wash it with dish soap and water. This fixes more problems than anything else on this page.</li>
+      <li><b>Is the filament dry?</b> If it’s been sitting out for weeks, dry it before you blame the printer.</li>
+      <li><b>Are you using the right profile?</b> Make sure the slicer has your printer, nozzle size and filament type selected.</li>
+      <li><b>Did you change one thing at a time?</b> Change one setting, print something small, and compare. Change three at once and you’ll never know which one worked.</li>
+      <li><b>Is the nozzle worn?</b> Brass nozzles wear out, fast with glow-in-the-dark or carbon fiber filament. They’re cheap to replace.</li>
+    </ul>
+  </section>
+
+  <div class="next" style="margin-top:28px">
+    <a href="../guides/first-3d-print.html"><small>Guide</small><span>Your first 3D print</span></a>
+    <a href="filament-picker.html"><small>Tool</small><span>Which filament should I use?</span></a>
+  </div>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+
+<script>
+{
+// Opens the fix that matches the picked symptom (or the #hash in the link).
+const fx=[...document.querySelectorAll('.fix')],links=[...document.querySelectorAll('#opts a')],tg=document.getElementById('toggle');
+function go(scroll){
+  const id=location.hash.slice(1),d=document.getElementById(id);
+  links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id));
+  fx.forEach(f=>f.classList.toggle('hit',f===d));
+  if(d&&d.classList.contains('fix')){d.open=true;if(scroll)d.scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true})}
+  sync();
+}
+function sync(){tg.textContent=fx.every(f=>f.open)?'Close all':'Open all'}
+fx.forEach(f=>f.addEventListener('toggle',sync));
+tg.onclick=()=>{const open=!fx.every(f=>f.open);fx.forEach(f=>f.open=open)};
+addEventListener('hashchange',()=>go(true));
+go(true);
+}
+</script>
+</body>
+</html>
