@@ -3,13 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D print time and cost estimator · Haus of Makers</title>
-<meta name="description" content="Free 3D print cost calculator: work out filament, electricity, wear and failure costs for any FDM print, estimate print time, and set a price for members or customers.">
+<title>3D print cost calculator (free) · Haus of Makers</title>
+<meta name="description" content="Free 3D print cost calculator: work out filament, electricity, machine wear and failed prints, then see what to charge. Uses numbers from your slicer.">
+<link rel="canonical" href="https://hausofmakers.com/tools/print-cost.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="3D print cost calculator (free)">
+<meta property="og:description" content="Free 3D print cost calculator: work out filament, electricity, machine wear and failed prints, then see what to charge. Uses numbers from your slicer.">
+<meta property="og:url" content="https://hausofmakers.com/tools/print-cost.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/print-cost.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D print time &amp;amp; cost estimator">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D print time & cost estimator", "description": "Free 3D print cost calculator: work out filament, electricity, machine wear and failed prints, then see what to charge. Uses numbers from your slicer.", "url": "https://hausofmakers.com/tools/print-cost.html", "image": "https://hausofmakers.com/img/og/print-cost.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hausofmakers.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "3D print time & cost estimator", "item": "https://hausofmakers.com/tools/print-cost.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261216f">
-<script src="../js/site.js?v=20261216f" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261217a">
+<script src="../js/site.js?v=20261217a" defer></script>
 <style>
 .tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
 .tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
@@ -55,7 +72,7 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
 </head>
 <body>
 <div class="wrap">
-  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><h1>Haus of Makers</h1></a><p>Where making is for everyone.</p></header>
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
   <nav aria-label="Topics">
     <a href="../index.html">Home</a>
     <a href="../index.html#3d-printing">3D printing</a>
@@ -158,6 +175,14 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
     <a href="../guides/first-3d-print.html"><small>Guide</small><span>Your first 3D print</span></a>
     <a href="../index.html#3d-printing"><small>More on 3D printing</small><span>All 3D printing guides</span></a>
   </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../guides/membership-models.html"><div class="art" data-art="card"></div><h3>Membership models that keep the lights on</h3><p>How to mix monthly, day-pass, storage and sponsor tiers so the rent gets paid without pricing out beginners.</p><div class="meta"><span><b>Run a makerspace</b> | Operations</span><span>Dec 14, 2026</span></div></a>
+      <a class="card" href="../tools/filament-picker.html"><div class="art" data-art="spools" data-bg="#d8cbb3"></div><h3>Which filament should I use?</h3><p>PLA, PETG, TPU, ABS, ASA or nylon? Six quick questions about your project and printer, plus the settings to start with.</p><div class="meta"><span><b>3D printing</b> | Tool</span><span>Quiz · 1 minute</span></div></a>
+      <a class="card" href="../guides/first-3d-print.html"><div class="art" data-art="printer"></div><h3>Your first 3D print, start to finish</h3><p>Level the bed, slice something small, and learn to read the first layer. Nail that and most of 3D printing gets easy.</p><div class="meta"><span><b>3D printing</b> | Beginner</span><span>Dec 14, 2026</span></div></a>
+    </div>
+  </section>
 </div>
 
 <footer class="wrap">
@@ -174,6 +199,7 @@ label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-of
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
 
+<script src="../js/art.js?v=20261217a"></script>
 <script>
 {
 // filament densities, g/cm³ (typical values)
