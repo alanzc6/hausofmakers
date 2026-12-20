@@ -103,5 +103,34 @@ cnc:(bg='#cfd7d9')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid sl
 ${[0,1,2,3,4].map(i=>`<circle cx="${236+i*9}" cy="${176-i*6}" r="2.5" fill="#ecd5ae"/>`).join('')}</svg>`
 };
 
+// ---------- "fix it" covers ----------
+const hot=(x,y)=>`<rect x="0" y="${y-62}" width="400" height="10" fill="#9a9a95"/><rect x="0" y="${y-62}" width="400" height="3" fill="#c9c8c2"/><rect x="${x-30}" y="${y-76}" width="60" height="50" rx="4" fill="#e6e5df"/><rect x="${x-30}" y="${y-76}" width="60" height="10" rx="4" fill="#fff"/><circle cx="${x}" cy="${y-46}" r="12" fill="#2b2b29"/><circle cx="${x}" cy="${y-46}" r="4" fill="#9a9a95"/><rect x="${x-14}" y="${y-26}" width="28" height="12" fill="#3a3a37"/><path d="M${x-11} ${y-14}h22l-7 14h-8z" fill="#d9a441"/>`;
+const plate=(y)=>`<rect x="36" y="${y}" width="328" height="14" rx="2" fill="#2b2b29"/><rect x="36" y="${y}" width="328" height="4" rx="2" fill="#55554f"/><rect x="70" y="${y+14}" width="260" height="10" fill="#151514" opacity=".55"/>`;
+I.stringing=(bg='#8fb4cc')=>{
+  const row=(x,y,w,h=9)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#f26419"/><rect x="${x}" y="${y}" width="${w}" height="2.5" rx="1.2" fill="#fbbf95"/>`;
+  const tower=x=>Array.from({length:12},(_,i)=>row(x,230-i*9,62)).join('')+row(x-7,122,76)+row(x-7,113,76)+[0,1,2].map(i=>row(x-7+i*29,104,18)+row(x-7+i*29,95,18)).join('')+`<path d="M${x+22} 178v-14a9 9 0 0 1 18 0v14z" fill="#8f3a0c"/>`;
+  const web=[[104,102,14],[120,116,20],[136,128,12],[146,158,22],[166,160,16],[182,194,20],[204,200,12],[214,226,14]].map(([a,b,d],i)=>`<path d="M${i<2?145:138} ${a}Q${196+(i%3)*6} ${(a+b)/2+d*1.7} ${i<2?255:262} ${b}" stroke="${i%2?'#fff':'#ffd9bf'}" stroke-width="${i%3?1.5:2.4}" fill="none"/>`).join('');
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="252" width="400" height="48" fill="#000" opacity=".12"/>${sh(200,276,150)}${plate(239)}
+${tower(76)}${tower(262)}${web}${hot(200,78)}
+<path d="M197 78h6q0 10-3 14q-3-4-3-14z" fill="#f26419"/><path d="M200 90V178" stroke="#fff" stroke-width="1.5"/>
+<g stroke="#1b1b1a" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M194 186q-12-10-18-2l-4 8M193 191q-12-4-17 5l-1 9M194 196q-8 2-11 10l2 7M206 186q12-10 18-2l4 8M207 191q12-4 17 5l1 9M206 196q8 2 11 10l-2 7"/></g>
+<ellipse cx="200" cy="186" rx="8" ry="7" fill="#1b1b1a"/><ellipse cx="200" cy="198" rx="11" ry="12" fill="#1b1b1a"/><circle cx="197" cy="184" r="2" fill="#fff"/><circle cx="203" cy="184" r="2" fill="#fff"/></svg>`};
+I.unstuck=(bg='#d8cbb3')=>{
+  const loop=(k)=>{const q=[];for(let t=0;t<=64;t++){const a=t/64*Math.PI*4+k*1.3,r=1-.28*Math.sin(a*1.5+k*2);q.push([176+Math.cos(a)*(66-k*3)*r+Math.sin(k*2.1)*12,198+Math.sin(a*1.02+k)*(34-k)*r-k*1.6+Math.cos(k)*4])}
+    return 'M'+q.map(([x,y])=>x.toFixed(1)+' '+Math.min(y,235).toFixed(1)).join('L')};
+  const strand=d=>`<path d="${d}" stroke="#a8430e" stroke-width="7.5"/><path d="${d}" stroke="#f26419" stroke-width="5"/><path d="${d}" stroke="#fbbf95" stroke-width="1.2"/>`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="252" width="400" height="48" fill="#000" opacity=".12"/>${sh(200,276,150)}${plate(239)}
+<g transform="translate(-16 0)" fill="none" stroke-linejoin="round" stroke-linecap="round">${strand('M176 104C170 124 190 132 180 148S168 164 182 178')}${[0,1,2,3,4,5,6].map(k=>strand(loop(k))).join('')}${strand('M112 226C92 236 78 222 66 235')}${strand('M236 222C250 236 258 226 264 235')}</g>
+${hot(160,104)}
+<g transform="translate(-18 0) rotate(24 300 222)">${[0,1,2,3,4,5].map(i=>`<rect x="276" y="${222-i*9}" width="54" height="9" rx="2.5" fill="#f26419"/><rect x="276" y="${222-i*9}" width="54" height="2.5" rx="1.2" fill="#fbbf95"/>`).join('')}</g>
+<g transform="translate(-20 0)" stroke="#1b1b1a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M340 168q12 6 16 18M330 154q22 4 34 26"/></g></svg>`};
+I.warped=(bg='#cfd7d9')=>{
+  const c=y=>`M84 ${y-34}Q126 ${y} 176 ${y}H224Q274 ${y} 316 ${y-34}`;
+  const L=[0,1,2,3,4].map(i=>`<path d="${c(169+i*11)}" stroke="#fbbf95" stroke-width="2.6" fill="none"/>`).join('');
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="252" width="400" height="48" fill="#000" opacity=".12"/>${sh(200,276,150)}${plate(222)}
+<path d="${c(168)}V188Q274 222 224 222H176Q126 222 84 188z" fill="#f26419"/>${L}
+${hot(200,164)}
+<g stroke="#1b1b1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M69 196V160M61 169l8-10 8 10M331 196V160M323 169l8-10 8 10"/></g></svg>`};
+
 document.querySelectorAll('[data-art]').forEach(el=>{const f=I[el.dataset.art];if(f)el.innerHTML=f(el.dataset.bg||undefined)});
 }
