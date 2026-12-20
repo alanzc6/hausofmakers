@@ -26,6 +26,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20261219a">
 <script src="js/site.js?v=20261219a" defer></script>
+<style>
+.ab p:not(.dek){font-size:17px;margin:0 0 12px}
+.ab p a{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}.ab p a:hover{color:var(--acc)}
+.ab h2{font-size:clamp(28px,3.4vw,40px);text-transform:uppercase}
+.ab .ahead{padding-bottom:24px}.ab .ahead>div{padding-bottom:0}.ab .ahead .art{padding:0;max-width:none;height:100%;min-height:100%}
+.ab .ahead h2{margin-top:8px;font-size:clamp(24px,2.4vw,32px)}
+.four{--g:clamp(28px,3vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);border-bottom:1px solid var(--rule)}
+.four>div{position:relative;padding:20px 0 18px}
+.four>div+div::before{content:"";position:absolute;inset:0 auto 0 calc(var(--g)/-2);border-left:1px solid var(--hair)}
+.four .art{aspect-ratio:4/3;margin-bottom:16px}
+.four h3{font-size:24px;line-height:1.1;text-transform:uppercase;margin:0 0 10px}
+.four .num{font:34px/1 var(--d);color:var(--acc);margin-bottom:12px}
+.ab-h{padding:32px 0 14px;border-bottom:1px solid var(--rule)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:32px 0 48px;border:1px solid var(--rule)}
+.duo>section{padding:clamp(20px,2.6vw,36px)}
+.duo h2{margin-bottom:14px}
+.duo .hi{background:var(--ink);color:var(--bg)}
+.ab .duo p.mail{font:400 clamp(20px,2.3vw,34px)/1.2 var(--d);margin:20px 0 0;overflow-wrap:anywhere}
+@media(max-width:1000px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.four>div:nth-child(3)::before{display:none}.four>div:nth-child(n+3){border-top:1px solid var(--hair)}}
+@media(max-width:760px){.ab .ahead .art{height:auto;min-height:0}.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.four{grid-template-columns:minmax(0,1fr)}.four>div::before{display:none}.four>div+div{border-top:1px solid var(--hair)}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -40,50 +62,54 @@
     <a href="about.html" aria-current="page">About</a>
   </nav>
 
-  <header class="phead">
-    <div class="meta"><span><b>Haus of Makers</b> | About</span><span>Est. 2026</span></div>
-    <h1>About Haus of Makers</h1>
-    <p class="dek">A free, friendly home base for makers: plain-language guides, handy browser tools and real help for running a makerspace.</p>
+  <main class="ab">
+  <header class="ahead">
+    <div class="art" data-art="space" data-bg="#e9dfcb"></div>
+    <div>
+      <div class="meta"><span><b>Haus of Makers</b> | About</span><span>Est. 2026</span></div>
+      <h1>About Haus of Makers</h1>
+      <p class="dek">A free, friendly home base for makers: plain-language guides, handy browser tools and real help for running a makerspace.</p>
+      <div>
+        <h2>Hey, welcome in</h2>
+        <p style="margin-top:12px">Haus of Makers is a free library of guides and tools for people who like making things: 3D printing, laser cutting, electronics, shop tools, and running a makerspace where other people can do all of that too.</p>
+        <p>The name says it all. A haus is a home, and we want this to feel like one for makers at every level. You shouldn’t need an engineering degree, a fancy machine or a friend who already knows everything just to get started. Making is for everyone. That’s the whole idea.</p>
+      </div>
+    </div>
   </header>
 
-  <article class="body">
-    <section>
-      <h2>Hey, welcome in</h2>
-      <p>Haus of Makers is a free library of guides and tools for people who like making things: 3D printing, laser cutting, electronics, shop tools, and running a makerspace where other people can do all of that too.</p>
-      <p>The name says it all. A haus is a home, and we want this to feel like one for makers at every level. You shouldn’t need an engineering degree, a fancy machine or a friend who already knows everything just to get started. Making is for everyone. That’s the whole idea.</p>
-    </section>
+  <section>
+    <h2 class="ab-h">What you’ll find here</h2>
+    <div class="four">
+      <div><div class="art" data-art="printer"></div><h3>Guides</h3><p>Each one picks one question and actually answers it, from <a href="guides/first-3d-print.html">your first 3D print</a> to <a href="guides/pla-petg-tpu.html">picking a filament</a>, figuring out <a href="guides/laser-kerf.html">laser kerf</a> and <a href="guides/start-a-makerspace.html">starting a makerspace</a> from scratch.</p></div>
+      <div><div class="art" data-art="spools"></div><h3>Free tools</h3><p>They run right in your browser, like a <a href="tools/print-cost.html">3D print cost calculator</a>, a <a href="tools/machine-quiz.html">quiz to help you pick a 3D printer</a>, and calculators tucked into the guides.</p></div>
+      <div><div class="art" data-art="solder" data-bg="#cfd7d9"></div><h3>Free software</h3><p>A <a href="software/">list of free programs</a> for designing, slicing, cutting and coding, because money shouldn’t be what stops you from starting.</p></div>
+      <div><div class="art" data-art="pegboard" data-bg="#d8cbb3"></div><h3>Help running a space</h3><p>Things like <a href="guides/membership-models.html">membership models</a> and a <a href="guides/safety-policy.html">safety and sign-off policy</a> you can steal and make your own.</p></div>
+    </div>
+  </section>
 
-    <section>
-      <h2>What you’ll find here</h2>
-      <ul>
-        <li><strong>Guides</strong> that pick one question and actually answer it, from your first 3D print to picking a filament, figuring out laser kerf and starting a makerspace from scratch.</li>
-        <li><strong>Free tools</strong> that run right in your browser, like a <a href="tools/print-cost.html">3D print cost calculator</a>, a <a href="tools/machine-quiz.html">quiz to help you pick a 3D printer</a>, and calculators tucked into the guides.</li>
-        <li><strong>A <a href="software/">list of free software</a></strong> for designing, slicing, cutting and coding, because money shouldn’t be what stops you from starting.</li>
-        <li><strong>Stuff for running a space</strong>, like <a href="guides/membership-models.html">membership models</a> and a <a href="guides/safety-policy.html">safety and sign-off policy</a> you can steal and make your own.</li>
-      </ul>
-    </section>
+  <section>
+    <h2 class="ab-h">How we write</h2>
+    <div class="four">
+      <div><div class="num" aria-hidden="true">1</div><h3>Like a person, not a manual</h3><p>Every guide starts with a short version, then goes deeper if you want the details.</p></div>
+      <div><div class="num" aria-hidden="true">2</div><h3>Real numbers</h3><p>Where it matters, you’ll get temperatures, sizes, costs and settings instead of “well, it depends.”</p></div>
+      <div><div class="num" aria-hidden="true">3</div><h3>Safety isn’t optional</h3><p>If something involves heat, lasers, blades or fumes, we’ll tell you straight.</p></div>
+      <div><div class="num" aria-hidden="true">4</div><h3>Kept fresh</h3><p>Machines and software change constantly. When something goes out of date, we fix it and update the date.</p></div>
+    </div>
+  </section>
 
-    <section>
-      <h2>How we write</h2>
-      <ul>
-        <li><strong>Like a person, not a manual.</strong> Every guide starts with a short version, then goes deeper if you want the details.</li>
-        <li><strong>Real numbers.</strong> Where it matters, you’ll get temperatures, sizes, costs and settings instead of “well, it depends.”</li>
-        <li><strong>Safety isn’t optional.</strong> If something involves heat, lasers, blades or fumes, we’ll tell you straight.</li>
-        <li><strong>Kept fresh.</strong> Machines and software change constantly. When something goes out of date, we fix it and update the date.</li>
-      </ul>
-    </section>
-
+  <div class="duo">
     <section>
       <h2>No one pays to be here</h2>
       <p>Haus of Makers is independent. No brand pays to show up in a guide, the quiz or the software list. If we recommend something, it’s because we think it’s the best pick for you.</p>
       <p>To keep everything free, the site may show ads from Google AdSense. Ads will always be clearly separate from our content. Our <a href="privacy.html">privacy policy</a> explains how that works.</p>
     </section>
-
-    <section>
+    <section class="hi">
       <h2>Say hi</h2>
-      <p>Found a mistake? Got an idea for a guide? Want to tell us about your makerspace? Email <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a>. We read every message.</p>
+      <p>Found a mistake? Got an idea for a guide? Want to tell us about your makerspace? Send us an email. We read every message.</p>
+      <p class="mail"><a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p>
     </section>
-  </article>
+  </div>
+  </main>
 </div>
 
 <footer class="wrap">
@@ -99,5 +125,6 @@
   </div>
   <div class="base"><a href="index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="about.html">About</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
+<script src="js/art.js?v=20261219a"></script>
 </body>
 </html>
