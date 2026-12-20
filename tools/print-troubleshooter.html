@@ -97,10 +97,11 @@
 .fix ol{margin:0 0 18px;padding-left:1.4em;max-width:80ch;columns:2 380px;column-gap:40px}
 .fix li{margin:0 0 10px;font-size:16px;break-inside:avoid}.fix li::marker{color:var(--acc);font-weight:600}
 .fix .tip{margin:-6px 0 18px;font-size:15px;color:var(--mute);font-style:italic}
+.fix .more{margin:-4px 0 18px;font-size:16px}.fix .more a{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}.fix .more a:hover{color:var(--acc)}
 .fix.hit{background:var(--paper);padding-inline:14px;margin-inline:-14px}
-.check{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--hair)}
-.check li{padding:14px 20px 14px 0;border-bottom:1px solid var(--hair);font-size:16px}
-.check b{display:block;font:20px/1.2 var(--d);font-weight:400;text-transform:uppercase;margin-bottom:4px}
+.precheck{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--hair)}
+.precheck li{padding:14px 20px 14px 0;border-bottom:1px solid var(--hair);font-size:16px}
+.precheck b{display:block;font:20px/1.2 var(--d);font-weight:400;text-transform:uppercase;margin-bottom:4px}
 @media(max-width:700px){.fix summary{grid-template-columns:minmax(0,1fr) 28px}.fix summary span{grid-column:1;grid-row:2}.fix summary::after{grid-row:1;grid-column:2}}
 </style>
 </head>
@@ -154,17 +155,19 @@
         <li><b>The bed is too cold.</b> Check that you’re using the bed temperature on your spool. PLA likes about 55–60 °C.</li>
         <li><b>Wrong plate for the plastic.</b> Some combos just don’t like each other. A glue stick is a cheap fix for most of them.</li>
       </ol>
+      <p class="more">Want the details? Read the full guide: <a href="../guides/bed-adhesion.html">why your print won’t stick to the bed</a>.</p>
     </details>
 
     <details class="fix" id="warping">
       <summary><b>Corners lifting</b><span>The edges or corners curl up off the bed, usually on bigger, flat parts.</span></summary>
       <ol>
-        <li><b>The room is drafty or cold.</b> Plastic shrinks as it cools, and uneven cooling pulls the corners up. Keep the printer away from fans, windows and AC vents. An enclosure, or even a big box over the printer, helps a lot.</li>
+        <li><b>The room is drafty or cold.</b> Plastic shrinks as it cools, and uneven cooling pulls the corners up. Keep the printer away from fans, windows and AC vents. An enclosure helps a lot.</li>
         <li><b>It needs more grip.</b> Add a brim (5–10 mm) in your slicer. It’s a thin skirt attached to the part that holds the edges down, and it peels off after.</li>
         <li><b>The bed isn’t clean or warm enough.</b> Clean it, and check the bed temperature for your filament.</li>
         <li><b>The fan is blowing too early.</b> Keep the part cooling fan off for the first few layers.</li>
         <li><b>It’s the plastic.</b> ABS and ASA warp a lot on open printers. If you don’t have an enclosure, try PETG or PLA instead.</li>
       </ol>
+      <p class="more">Want the details? Read the full guide: <a href="../guides/warping.html">how to stop warping</a>.</p>
     </details>
 
     <details class="fix" id="stringing">
@@ -175,6 +178,7 @@
         <li><b>Retraction needs tuning.</b> Retraction pulls the filament back before the nozzle travels. As a rough start, try about 0.5–2 mm on a direct drive printer and 4–7 mm on a Bowden printer, then adjust.</li>
         <li><b>Too much traveling over open air.</b> Turn on combing (Cura) or “avoid crossing perimeters” (PrusaSlicer, Bambu Studio, OrcaSlicer) so the nozzle travels over the part instead of across gaps.</li>
       </ol>
+      <p class="more">Want the details? Read the full guide: <a href="../guides/stringing.html">how to fix stringing</a>.</p>
       <p class="tip">A few wisps are normal, especially with PETG. A quick pass with a heat gun or lighter cleans them up.</p>
     </details>
 
@@ -274,7 +278,7 @@
   <section class="cheat">
     <h2>Before you change anything</h2>
     <p>A lot of “broken” prints come down to the same few things. Run through these first and you’ll save yourself a lot of fiddling.</p>
-    <ul class="check">
+    <ul class="precheck">
       <li><b>Is the bed clean?</b> Wash it with dish soap and water. This fixes more problems than anything else on this page.</li>
       <li><b>Is the filament dry?</b> If it’s been sitting out for weeks, dry it before you blame the printer.</li>
       <li><b>Are you using the right profile?</b> Make sure the slicer has your printer, nozzle size and filament type selected.</li>

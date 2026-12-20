@@ -255,7 +255,7 @@ function result(){
   const pct=k=>Math.max(0,Math.round((sc[k]-lo)/((hi-lo)||1)*100));
   // extra heads-ups based on the answers
   const extra=[];
-  if(['abs','asa','nylon'].includes(top)&&ans[4]===0)extra.push('You said your printer is open frame. You can try, but expect warping. A cheap cover or a cardboard box over the printer helps a lot.');
+  if(['abs','asa','nylon'].includes(top)&&ans[4]===0)extra.push('You said your printer is open frame. You can try, but expect warping. An enclosure made for your printer helps a lot.');
   if(top==='pla'&&(ans[1]===2||ans[2]===2))extra.push('PLA won’t love the heat or sun you described. Try it, but if it sags, move up to PETG or ASA.');
   $('res').innerHTML=`<div class="art">${window.HOM_ART[m.art](m.bg)}</div><div>
     <small class="k">Your best match</small>

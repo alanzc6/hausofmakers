@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to stop 3D prints from warping · Haus of Makers</title>
+<meta name="description" content="Corners lifting off the bed? Here’s why 3D prints warp and how to stop it: block drafts, clean the plate, add a brim, and set the right bed heat.">
+<link rel="canonical" href="https://hausofmakers.com/guides/warping.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="How to stop 3D prints from warping">
+<meta property="og:description" content="Corners lifting off the bed? Here’s why 3D prints warp and how to stop it: block drafts, clean the plate, add a brim, and set the right bed heat.">
+<meta property="og:url" content="https://hausofmakers.com/guides/warping.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/warping.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to stop 3D prints from warping">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to stop 3D prints from warping", "description": "Corners lifting off the bed? Here’s why 3D prints warp and how to stop it: block drafts, clean the plate, add a brim, and set the right bed heat.", "image": "https://hausofmakers.com/img/og/warping.jpg", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "mainEntityOfPage": "https://hausofmakers.com/guides/warping.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "How to stop 3D prints from warping", "item": "https://hausofmakers.com/guides/warping.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261218a">
+<script src="../js/site.js?v=20261218a" defer></script>
+<style>
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing" aria-current="page">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="printer" data-bg="#cfd7d9"></div>
+    <div>
+      <div class="meta"><span><b>3D printing</b> | Fix it</span><span>Dec 19, 2026 · 6 min read</span></div>
+      <h1>How to stop 3D prints from warping</h1>
+      <p class="dek">The print was going great, and then one corner started creeping up off the bed. Here’s what’s going on and how to keep things flat.</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Block drafts. Close the door, or move the printer away from vents and windows.</li>
+      <li>Wash the plate so the corners have something to grip.</li>
+      <li>Add a 5–10 mm brim.</li>
+      <li>Check bed temperature and keep the fan off early on.</li>
+      <li>Printing ABS or ASA? Use an enclosure.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#why">Why it happens</a><a href="#drafts">1. Block drafts</a><a href="#grip">2. Get more grip</a><a href="#heat">3. Heat and fan</a><a href="#design">4. Change the model</a><a href="#faq">Quick answers</a>
+  </div>
+
+  <article class="body">
+    <section id="why">
+      <h2>Why prints warp</h2>
+      <p>Plastic shrinks when it cools. The fresh layers on top are shrinking while the bottom is stuck to the bed, so the whole part gets pulled inward. When that pull beats the grip of the bed, the corners pop up.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 640 270" role="img" aria-label="Two printed blocks on a bed. The left block has corners curling up off the bed. The right block sits flat, held down by a thin brim around its base.">
+          <path d="M320 20V250" stroke="#dddcd7" stroke-width="2"/>
+          <path d="M52 96Q160 118 268 96V184Q160 216 52 184Z" fill="#f26419"/>
+          <g stroke="#f6f5f2" stroke-width="1.5" fill="none"><path d="M52 114Q160 138 268 114M52 132Q160 158 268 132M52 150Q160 178 268 150M52 168Q160 197 268 168"/></g>
+          <rect x="382" y="104" width="196" height="96" fill="#f26419"/><rect x="350" y="194" width="260" height="6" fill="#f7a36d"/>
+          <g stroke="#f6f5f2" stroke-width="1.5"><path d="M382 122H578M382 140H578M382 158H578M382 176H578"/></g>
+          <path d="M30 201H290M340 201H620" stroke="#1b1b1a" stroke-width="3"/>
+          <g stroke="#1b1b1a" stroke-width="2" fill="none"><path d="M36 190V150M30 158L36 148L42 158M284 190V150M278 158L284 148L290 158"/></g>
+          <text x="160" y="46" text-anchor="middle">Corners curl up</text><text x="480" y="46" text-anchor="middle">Brim holds it down</text>
+          <text x="160" y="236" text-anchor="middle" class="m">Warped</text><text x="480" y="236" text-anchor="middle" class="m">Flat</text>
+        </svg>
+        <figcaption>As the plastic cools it shrinks and pulls inward, and the corners give up first. A brim gives those corners more to hold on to.</figcaption>
+      </figure>
+      <p>That’s why big, flat parts with sharp corners are the worst for it, and small round ones hardly ever do it.</p>
+      <p class="tip">If the whole print comes loose, or it never stuck to begin with, that’s a different problem. Start with <a href="bed-adhesion.html">why your print won’t stick</a>.</p>
+    </section>
+
+    <section id="drafts">
+      <h2>Step 1: Block the drafts</h2>
+      <p>This one’s free. Cold air on one side of a print makes it shrink unevenly. Look around for AC vents, fans, open windows and doors people keep walking through, and move the printer if you can.</p>
+      <p>If your printer has an enclosure, keep it closed for ABS and ASA. For <b>PLA</b>, do the opposite and crack the door or lid, because too much trapped heat can soften it and cause a jam.</p>
+      <p>No enclosure? Your slicer may have a <b>draft shield</b> setting. It prints a thin wall around your part to keep the air still.</p>
+      <p class="warn"><b>Skip the cardboard box.</b> Hot printer plus cardboard is a fire risk. If you want to cover your printer, use an enclosure made for it, and keep an eye on it while it runs.</p>
+    </section>
+
+    <section id="grip">
+      <h2>Step 2: Get more grip</h2>
+      <p>Wash the plate with dish soap and warm water, dry it, and make sure your first layer is nicely squished. A clean plate fixes a surprising amount of warping.</p>
+      <p>Then add a <b>brim</b>. It’s a flat border, one layer thick, attached to the bottom of your part. Start at <b>5 mm</b> and go up to about 10 mm for big pieces. It peels off when you’re done.</p>
+      <p>Bambu Studio also has <b>brim ears</b>, which are little discs that go only on the corners. Less to clean up.</p>
+    </section>
+
+    <section id="heat">
+      <h2>Step 3: Check the bed heat and fan</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Filament</th><th>How much it warps</th><th>Bed</th><th>Enclosure?</th></tr></thead>
+        <tbody>
+          <tr><td>PLA</td><td>A little, mostly on big flat parts</td><td>About 55–60 °C</td><td>No</td></tr>
+          <tr><td>PETG</td><td>Some</td><td>About 70–85 °C</td><td>Not needed</td></tr>
+          <tr><td>TPU</td><td>Hardly ever</td><td>About 40–60 °C</td><td>No</td></tr>
+          <tr><td>ASA</td><td>A lot</td><td>About 90–110 °C</td><td>Yes</td></tr>
+          <tr><td>ABS</td><td>A lot</td><td>About 90–110 °C</td><td>Yes</td></tr>
+        </tbody>
+      </table></div>
+      <p>Go by the label on your spool first. If corners still lift, try the bed <b>5 °C warmer</b>. If that makes it worse with PLA, try 5 °C cooler instead. Printers and plates really do differ here.</p>
+      <p>Keep the <b>part cooling fan off</b> for the first few layers. With ABS and ASA, keep it low or off for the whole print.</p>
+      <p>For ABS and ASA, let the bed heat the closed enclosure for 10 to 15 minutes before you start.</p>
+    </section>
+
+    <section id="design">
+      <h2>Step 4: Change the model</h2>
+      <p>If you’re designing the part yourself, or don’t mind tweaking it:</p>
+      <ul>
+        <li><b>Round the corners.</b> Sharp corners are where the pull piles up.</li>
+        <li><b>Turn it.</b> Standing a long, flat part on its edge can help, though it may need supports.</li>
+        <li><b>Use less infill.</b> 15–20% is plenty for most things. More plastic means more pulling.</li>
+        <li><b>Split it up.</b> Two smaller pieces glued together can beat one giant slab.</li>
+      </ul>
+      <p>And if the part doesn’t need to handle heat, ask yourself if it has to be ABS. PETG is tough and way less fussy. Our <a href="../tools/filament-picker.html">filament picker</a> can help you decide.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Quick answers</h2>
+      <h3>Can I save a print that’s already warping?</h3>
+      <p>If it’s just starting, block the draft and let it finish. If a corner is high enough for the nozzle to hit, stop the print. It’ll only get worse.</p>
+      <h3>Can I flatten it afterward?</h3>
+      <p>Sometimes. For thin PLA parts, warm water (around 60 °C) can soften them enough to press flat while they cool. It’s hit or miss, and it can throw off the size.</p>
+      <h3>Does glue stick help?</h3>
+      <p>It can, especially on smooth plates. Use a thin, even layer. It won’t make up for a dirty plate or a cold draft though.</p>
+      <h3>Will a raft stop warping?</h3>
+      <p>It can help with ABS, but it uses more plastic and leaves a rough bottom. Try a brim first.</p>
+      <p>Something else going on? The <a href="../tools/print-troubleshooter.html">print troubleshooter</a> covers 12 common problems.</p>
+    </section>
+
+    <div class="next">
+      <a href="stringing.html"><small>Next guide</small><span>Fix stringing</span></a>
+      <a href="../tools/print-troubleshooter.html"><small>Tool</small><span>3D print troubleshooter</span></a>
+    </div>
+  </article>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../guides/stringing.html"><div class="art" data-art="printer" data-bg="#8fb4cc"></div><h3>How to fix stringing in 3D prints</h3><p>Cobwebs all over your print? Four fixes in the right order, starting with the one most people skip: dry your filament.</p><div class="meta"><span><b>3D printing</b> | Fix it</span><span>Dec 19, 2026</span></div></a>
+      <a class="card" href="../guides/bed-adhesion.html"><div class="art" data-art="printer" data-bg="#d8cbb3"></div><h3>Why your 3D print won’t stick to the bed</h3><p>Prints sliding around or balling up on the nozzle? Clean the plate, fix the nozzle height, and you’ve solved most of it.</p><div class="meta"><span><b>3D printing</b> | Fix it</span><span>Dec 19, 2026</span></div></a>
+      <a class="card" href="../tools/print-troubleshooter.html"><div class="art" data-art="printer" data-bg="#262624"></div><h3>3D print troubleshooter</h3><p>Stringing, warping, gaps, blobs or a print that won’t stick? Pick what it looks like and get the usual fixes, most likely first.</p><div class="meta"><span><b>3D printing</b> | Tool</span><span>12 common problems</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261218a"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>

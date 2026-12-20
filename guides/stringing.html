@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to fix stringing in 3D prints · Haus of Makers</title>
+<meta name="description" content="Thin hairs all over your 3D print? Here’s what causes stringing and how to fix it, in order: dry filament, nozzle temperature, retraction and travel.">
+<link rel="canonical" href="https://hausofmakers.com/guides/stringing.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="How to fix stringing in 3D prints">
+<meta property="og:description" content="Thin hairs all over your 3D print? Here’s what causes stringing and how to fix it, in order: dry filament, nozzle temperature, retraction and travel.">
+<meta property="og:url" content="https://hausofmakers.com/guides/stringing.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/stringing.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to fix stringing in 3D prints">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to fix stringing in 3D prints", "description": "Thin hairs all over your 3D print? Here’s what causes stringing and how to fix it, in order: dry filament, nozzle temperature, retraction and travel.", "image": "https://hausofmakers.com/img/og/stringing.jpg", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "mainEntityOfPage": "https://hausofmakers.com/guides/stringing.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "How to fix stringing in 3D prints", "item": "https://hausofmakers.com/guides/stringing.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261218a">
+<script src="../js/site.js?v=20261218a" defer></script>
+<style>
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing" aria-current="page">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="printer" data-bg="#8fb4cc"></div>
+    <div>
+      <div class="meta"><span><b>3D printing</b> | Fix it</span><span>Dec 19, 2026 · 6 min read</span></div>
+      <h1>How to fix stringing in 3D prints</h1>
+      <p class="dek">Your print came out looking like a spider moved in. Good news: it’s one of the easiest problems to fix, as long as you try things in the right order.</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Dry your filament. Wet plastic strings no matter what you change.</li>
+      <li>Drop the nozzle temperature 5 °C at a time.</li>
+      <li>Check retraction: about 0.5–2 mm for direct drive, 4–7 mm for Bowden.</li>
+      <li>Keep the nozzle from crossing open gaps.</li>
+      <li>Run a small stringing test after every change.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#why">Why it happens</a><a href="#dry">1. Dry it</a><a href="#temp">2. Cool it down</a><a href="#retract">3. Retraction</a><a href="#travel">4. Travel</a><a href="#where">Where to find it</a><a href="#clean">Clean up a print</a><a href="#faq">Quick answers</a>
+  </div>
+
+  <article class="body">
+    <section id="why">
+      <h2>Why prints get stringy</h2>
+      <p>When your printer finishes one spot and moves to the next, the nozzle is still hot and still full of melted plastic. If a little leaks out on the way, it gets pulled into a thin hair. Do that a few hundred times and you’ve got cobwebs.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 640 300" role="img" aria-label="Two pairs of printed towers. On the left, thin strings hang between the towers. On the right, the gap between them is clean.">
+          <path d="M320 20V280" stroke="#dddcd7" stroke-width="2"/>
+          <g fill="#f26419"><rect x="50" y="110" width="50" height="140"/><rect x="220" y="110" width="50" height="140"/><rect x="370" y="110" width="50" height="140"/><rect x="540" y="110" width="50" height="140"/></g>
+          <g stroke="#f6f5f2" stroke-width="1.5"><path d="M50 130H100M50 150H100M50 170H100M50 190H100M50 210H100M50 230H100M220 130H270M220 150H270M220 170H270M220 190H270M220 210H270M220 230H270M370 130H420M370 150H420M370 170H420M370 190H420M370 210H420M370 230H420M540 130H590M540 150H590M540 170H590M540 190H590M540 210H590M540 230H590"/></g>
+          <g stroke="#f26419" stroke-width="2" fill="none"><path d="M100 118Q160 134 220 118M100 138Q150 160 220 140M100 160Q170 172 220 158M100 182Q155 204 220 180M100 206Q165 218 220 204M100 228Q150 242 220 226"/></g>
+          <path d="M30 250H290M350 250H610" stroke="#1b1b1a" stroke-width="3"/>
+          <g fill="#1b1b1a"><path d="M140 66H180V84L166 100H154L140 84Z"/><path d="M460 66H500V84L486 100H474L460 84Z"/></g>
+          <path class="a" d="M157 101Q160 122 163 101Z"/>
+          <text x="160" y="42" text-anchor="middle">Plastic leaks out</text><text x="480" y="42" text-anchor="middle">Plastic pulled back</text>
+          <text x="160" y="282" text-anchor="middle" class="m">Stringy</text><text x="480" y="282" text-anchor="middle" class="m">Clean</text>
+        </svg>
+        <figcaption>Same two towers. On the left, the nozzle drips as it crosses the gap. On the right, the plastic gets pulled back up before it moves.</figcaption>
+      </figure>
+      <p>Before you start, print a small stringing test: two thin towers a few centimeters apart. Search “stringing test” on any <a href="../guides/free-3d-models.html">free model site</a>. It’s a quick print and shows you right away if a change helped.</p>
+      <p class="tip">Change one thing, print the test, look at it. If you change three things at once, you’ll never know which one worked.</p>
+    </section>
+
+    <section id="dry">
+      <h2>Step 1: Dry your filament</h2>
+      <p>Start here, even if the spool is new. Filament soaks up water from the air, and that water turns to steam inside the hot nozzle and pushes plastic out. No setting can fully make up for it.</p>
+      <p>Signs it’s wet: popping or hissing while it prints, little bubbles, a rough surface, or stringing that showed up on a spool that used to print fine.</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Filament</th><th>Dryer temperature</th><th>Time</th><th>How stringy is it?</th></tr></thead>
+        <tbody>
+          <tr><td>PLA</td><td>About 45 °C</td><td>4–6 hours</td><td>Not very, once it’s dry</td></tr>
+          <tr><td>PETG</td><td>About 55 °C</td><td>4–6 hours</td><td>A few wisps are normal</td></tr>
+          <tr><td>TPU</td><td>About 50 °C</td><td>6–8 hours</td><td>The stringiest of the three</td></tr>
+        </tbody>
+      </table></div>
+      <p>If your spool’s label says something different, go with the label. Afterward, keep the spool in a sealed bag or box with desiccant.</p>
+      <p class="tip">Skip the kitchen oven. A lot of them run hotter than the dial says, and PLA starts to soften at around 60 °C.</p>
+    </section>
+
+    <section id="temp">
+      <h2>Step 2: Turn the heat down a little</h2>
+      <p>Hotter plastic is runnier, and runny plastic drips. Lower the nozzle <b>5 °C at a time</b> and print the test again. Stay inside the range on the spool: PLA usually lands around 190–220 °C and PETG around 230–250 °C.</p>
+      <p>Stop when the strings fade, or when the print starts to look dull, feel weak or split between layers. That means you’ve gone too cold, so go back up 5 °C.</p>
+      <p>A <b>temperature tower</b> does this in a single print, with a different temperature at each level. Pick the cleanest level that’s still strong when you try to snap it.</p>
+    </section>
+
+    <section id="retract">
+      <h2>Step 3: Check your retraction</h2>
+      <p>Retraction is when the printer tugs the filament back a bit before it moves. The right amount depends on where your extruder (the motor that pushes the filament) sits.</p>
+      <div class="cols">
+        <div><h4>Direct drive</h4><p>The motor sits right on top of the nozzle. Start at <b>0.8 mm</b> and stay between about 0.5 and 2 mm.</p></div>
+        <div><h4>Bowden</h4><p>The motor is on the frame and feeds a long tube. Start at <b>5 mm</b> and stay between about 4 and 7 mm.</p></div>
+      </div>
+      <p>Go up in small steps: 0.2 mm for direct drive, 0.5 mm for Bowden. If your slicer has a profile for your exact printer, its number is probably close already.</p>
+      <p class="tip">More isn’t better. Pull back too far and you can jam the nozzle. If you’re at the top of the range and still see strings, go back to steps 1 and 2.</p>
+    </section>
+
+    <section id="travel">
+      <h2>Step 4: Cross fewer gaps</h2>
+      <p>The nozzle can’t leave a string across a gap it never crosses. Most slicers can route it over parts that are already printed, so any drips end up hidden inside.</p>
+      <p>Moving faster between spots helps too, since there’s less time to drip. Try raising travel speed a little, but back off if the printer starts shaking or layers shift.</p>
+    </section>
+
+    <section id="where">
+      <h2>Where to find these settings</h2>
+      <p>Menus move around between versions. If you don’t see one, type its name into your slicer’s settings search.</p>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Slicer</th><th>Retraction</th><th>Cross fewer gaps</th></tr></thead>
+        <tbody>
+          <tr><td>Cura</td><td>Retraction Distance</td><td>Combing Mode</td></tr>
+          <tr><td>Bambu Studio and OrcaSlicer</td><td>Retraction length</td><td>Avoid crossing walls</td></tr>
+          <tr><td>PrusaSlicer</td><td>Retraction length</td><td>Avoid crossing perimeters</td></tr>
+        </tbody>
+      </table></div>
+      <p>New to your slicer? We’ve got guides for <a href="../guides/cura-guide.html">Cura</a> and <a href="../guides/bambu-studio-guide.html">Bambu Studio</a>.</p>
+    </section>
+
+    <section id="clean">
+      <h2>Save the print you already have</h2>
+      <p>Don’t toss it. Most strings come off in a minute:</p>
+      <ul>
+        <li><b>Fingers or tweezers</b> for the long ones.</li>
+        <li><b>A stiff brush</b> for fuzzy patches.</li>
+        <li><b>A heat gun</b> on low, always moving. The hairs shrivel up in a second, but thin parts can warp just as fast.</li>
+        <li><b>A craft knife</b> for blobs. Cut away from yourself.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Quick answers</h2>
+      <h3>Why is only my PETG stringing?</h3>
+      <p>PETG is stickier and runnier than PLA. Dry it, then lower the temperature before you touch retraction. A few thin hairs are normal.</p>
+      <h3>Why did it start all of a sudden?</h3>
+      <p>If you didn’t change any settings, it’s probably damp filament. A worn nozzle can do it too, and a new one is cheap.</p>
+      <h3>Does stringing make a print weaker?</h3>
+      <p>Not by itself. It’s mostly a looks problem. But if wet filament is the cause, that can make the part weaker.</p>
+      <p>Is it something else? Our <a href="../tools/print-troubleshooter.html">print troubleshooter</a> covers 12 common problems.</p>
+    </section>
+
+    <div class="next">
+      <a href="../tools/print-troubleshooter.html"><small>Tool</small><span>3D print troubleshooter</span></a>
+      <a href="../guides/pla-petg-tpu.html"><small>Guide</small><span>PLA, PETG or TPU?</span></a>
+    </div>
+  </article>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../guides/bed-adhesion.html"><div class="art" data-art="printer" data-bg="#d8cbb3"></div><h3>Why your 3D print won’t stick to the bed</h3><p>Prints sliding around or balling up on the nozzle? Clean the plate, fix the nozzle height, and you’ve solved most of it.</p><div class="meta"><span><b>3D printing</b> | Fix it</span><span>Dec 19, 2026</span></div></a>
+      <a class="card" href="../guides/warping.html"><div class="art" data-art="printer" data-bg="#cfd7d9"></div><h3>How to stop 3D prints from warping</h3><p>Corners curling up off the bed? Here’s why it happens, what to try first, and which plastics are the worst for it.</p><div class="meta"><span><b>3D printing</b> | Fix it</span><span>Dec 19, 2026</span></div></a>
+      <a class="card" href="../tools/print-troubleshooter.html"><div class="art" data-art="printer" data-bg="#262624"></div><h3>3D print troubleshooter</h3><p>Stringing, warping, gaps, blobs or a print that won’t stick? Pick what it looks like and get the usual fixes, most likely first.</p><div class="meta"><span><b>3D printing</b> | Tool</span><span>12 common problems</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261218a"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>
