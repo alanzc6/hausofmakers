@@ -32,18 +32,15 @@
 .pol h2{font-size:clamp(26px,2.6vw,36px);text-transform:uppercase;margin:0 0 14px}
 .pol h3{font-size:22px;line-height:1.15;text-transform:uppercase;margin:0 0 8px}
 .pol ul{margin:0;padding-left:1.2em}.pol li{margin:0 0 10px}.pol li::marker{color:var(--acc)}
-.brief{background:var(--ink);color:var(--bg);padding:clamp(20px,2.6vw,36px)}
-.brief ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.4vw,36px)}
-.brief li{border-top:3px solid var(--acc);padding-top:12px;margin:0 0 18px}
-.brief>p{margin:0;padding-top:14px;border-top:1px solid #55554f}
+.phead{border-bottom:1px solid var(--rule)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:clamp(28px,3.4vw,56px);padding:32px 0 22px;border-bottom:1px solid var(--rule)}
 .cells{--g:clamp(28px,3vw,48px);display:grid;gap:22px var(--g)}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cells>*{border-left:1px solid var(--hair);padding-left:calc(var(--g)/2);min-width:0}
 .row .note{color:var(--ink);grid-column:2;margin-top:14px;padding:14px 18px;border:1px solid var(--rule);background:var(--paper)}
 .last{padding:32px 0 48px}.last>:first-child{border-left:0;padding-left:0}
-@media(max-width:1000px){.brief ul{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr);row-gap:8px}.row .note{grid-column:1}.row .cells>*{border-left:0;padding-left:0}}
-@media(max-width:700px){.brief ul,.two,.three{grid-template-columns:minmax(0,1fr)}.cells>*{border-left:0;padding-left:0}}
+@media(max-width:1000px){.row{grid-template-columns:minmax(0,1fr);row-gap:8px}.row .note{grid-column:1}.row .cells>*{border-left:0;padding-left:0}}
+@media(max-width:700px){.two,.three{grid-template-columns:minmax(0,1fr)}.cells>*{border-left:0;padding-left:0}}
 </style>
 </head>
 <body>
@@ -60,23 +57,12 @@
   </nav>
 
   <header class="phead">
-    <div class="meta"><span><b>Haus of Makers</b> | Privacy policy</span><span>Updated Dec 15, 2026</span></div>
+    <div class="meta"><span><b>Haus of Makers</b> | Privacy policy</span><span>Updated Dec 19, 2026</span></div>
     <h1>Privacy policy</h1>
-    <p class="dek">What we collect (very little), the services that help run this site, and how ads and cookies work.</p>
+    <p class="dek">What we collect (very little), and how ads and cookies work.</p>
   </header>
 
   <article class="pol">
-    <section class="brief">
-      <h2>The short version</h2>
-      <ul>
-        <li>You don’t need an account to use Haus of Makers, and we don’t ask for your name or email.</li>
-        <li>Our calculators and quiz run entirely in your browser. What you type into them is never sent to us.</li>
-        <li>The site may show ads from Google, which uses cookies to choose which ads to show. You can turn personalized ads off.</li>
-        <li>Questions? Email <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a>.</li>
-      </ul>
-      <p>This policy applies to hausofmakers.com. It was last updated on December 15, 2026.</p>
-    </section>
-
     <section class="row">
       <h2>Information we collect</h2>
       <div class="cells two">
@@ -84,15 +70,6 @@
         <div><h3>Tools and calculators</h3><p>The print cost estimator, the 3D printer quiz, the kerf and membership calculators and the software filters all run in your browser. The numbers and answers you enter stay on your device and are not sent to us or stored by us.</p></div>
         <div><h3>No newsletter or sign-up forms</h3><p>There is nowhere on this site to enter your email. If we ever start a newsletter, we will update this policy first and only email people who choose to sign up.</p></div>
         <div><h3>Emails you send us</h3><p>If you email us, we receive your email address and whatever you write. We use it only to reply, and we never sell or share it.</p></div>
-      </div>
-    </section>
-
-    <section class="row">
-      <div><h2>Services that may receive data</h2><p>Like almost every website, Haus of Makers relies on a few outside services. When your browser loads a page, these services receive basic technical information such as your IP address, browser type and the page you visited:</p></div>
-      <div class="cells three">
-        <div><p><strong>GitHub Pages</strong> hosts the site. GitHub may log visitor IP addresses for security and to keep the service running. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p></div>
-        <div><p><strong>Google Fonts</strong> provides the site’s typefaces. See <a href="https://developers.google.com/fonts/faq/privacy" rel="noopener">Google Fonts privacy</a>.</p></div>
-        <div><p><strong>Google AdSense</strong>, if ads are shown, is described in the next section.</p></div>
       </div>
     </section>
 
@@ -110,7 +87,7 @@
     </section>
 
     <div class="cells three last">
-      <section><h2>Your rights</h2><p>Depending on where you live, including the EU, the UK and California, you may have the right to know what personal information is held about you, to ask for it to be deleted, and to opt out of the sale or sharing of personal information for advertising. We don’t sell personal information. Because we don’t collect personal information directly, most requests are best handled through the services above, but you can always email us and we will help.</p></section>
+      <section><h2>Your rights</h2><p>Depending on where you live, including the EU, the UK and California, you may have the right to know what personal information is held about you, to ask for it to be deleted, and to opt out of the sale or sharing of personal information for advertising. We don’t sell personal information. Because we don’t collect personal information directly, most requests are best handled through the Google links above, but you can always email us and we will help.</p></section>
       <section><h2>Children</h2><p>Haus of Makers is meant for a general audience and is not directed at children under 13. We don’t knowingly collect personal information from children. Many of the tools covered here, like lasers, soldering irons and power tools, need adult supervision.</p></section>
       <section><h2>Changes and contact</h2><p>If this policy changes, we will update it on this page and change the date above. For any question about privacy, email <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a>.</p></section>
     </div>
