@@ -1,27 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hausofmakers.com/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/start-a-makerspace.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/first-3d-print.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/pla-petg-tpu.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/start-a-makerspace.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/first-3d-print.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/pla-petg-tpu.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://hausofmakers.com/guides/laser-kerf.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/membership-models.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/membership-models.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://hausofmakers.com/guides/safety-policy.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://hausofmakers.com/guides/glowforge.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://hausofmakers.com/guides/tinkercad-guide.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/cura-guide.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/bambu-studio-guide.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/free-3d-models.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/cura-guide.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/bambu-studio-guide.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/free-3d-models.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://hausofmakers.com/guides/glowforge-studio.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/stringing.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/bed-adhesion.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/stringing.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/bed-adhesion.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://hausofmakers.com/guides/laser-cutting-materials.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://hausofmakers.com/guides/warping.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://hausofmakers.com/tools/print-cost.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hausofmakers.com/tools/machine-quiz.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hausofmakers.com/tools/filament-picker.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://hausofmakers.com/tools/print-troubleshooter.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://hausofmakers.com/guides/warping.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/tools/print-cost.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/tools/machine-quiz.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/tools/filament-picker.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hausofmakers.com/tools/print-troubleshooter.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://hausofmakers.com/software/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://hausofmakers.com/about.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://hausofmakers.com/privacy.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://hausofmakers.com/disclaimer.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
