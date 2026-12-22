@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with Sphero BOLT and BOLT+ · Haus of Makers</title>
+<meta name="description" content="New to Sphero BOLT? How to charge it, connect it, aim it and code your first square, plus BOLT vs BOLT+, easy projects and fixes when it won’t connect.">
+<link rel="canonical" href="https://hausofmakers.com/guides/sphero-bolt.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="Getting started with Sphero BOLT and BOLT+">
+<meta property="og:description" content="New to Sphero BOLT? How to charge it, connect it, aim it and code your first square, plus BOLT vs BOLT+, easy projects and fixes when it won’t connect.">
+<meta property="og:url" content="https://hausofmakers.com/guides/sphero-bolt.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/sphero-bolt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Getting started with Sphero BOLT and BOLT+">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Getting started with Sphero BOLT and BOLT+", "description": "New to Sphero BOLT? How to charge it, connect it, aim it and code your first square, plus BOLT vs BOLT+, easy projects and fixes when it won’t connect.", "image": "https://hausofmakers.com/img/og/sphero-bolt.jpg", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "mainEntityOfPage": "https://hausofmakers.com/guides/sphero-bolt.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Getting started with Sphero BOLT and BOLT+", "item": "https://hausofmakers.com/guides/sphero-bolt.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261221e">
+<script src="../js/site.js?v=20261221e" defer></script>
+<style>
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+pre.code{margin:0 0 22px;padding:16px 18px;background:#1b1b1a;color:#fff;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;tab-size:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools" aria-current="page">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="bolt" data-bg="#8fb4cc"></div>
+    <div>
+      <div class="meta"><span><b>Electronics</b> | Robots</span><span>Dec 21, 2026 · 8 min read</span></div>
+      <h1>Getting started with Sphero BOLT and BOLT+</h1>
+      <p class="dek">It’s a robot ball you can code. Here’s how to go from sealed box to driving in a square, even if you’ve never written a line of code.</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Charge it, then wake it up.</li>
+      <li>Connect inside the Sphero Edu app.</li>
+      <li>Aim: blue light faces you.</li>
+      <li>Snap together four roll blocks for a square.</li>
+      <li>Move on to loops, sensors and real code.</li>
+      <li>Buying new? Go for BOLT+.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#what">What it is</a><a href="#which">BOLT or BOLT+?</a><a href="#setup">1. Charge and connect</a><a href="#aim">2. Aim it</a><a href="#code">3. Code a square</a><a href="#text">4. Real code</a><a href="#projects">Things to try</a><a href="#space">Classes and spaces</a><a href="#fix">Fixes</a><a href="#faq">Quick answers</a>
+  </div>
+
+  <article class="body">
+    <section id="what">
+      <h2>What is a Sphero BOLT?</h2>
+      <p>It’s a robot inside a clear plastic ball, about the size of a baseball. You drive it from a phone, tablet or computer, or you write a program and let it drive itself. It has lights, a little display, and sensors that know when it’s been bumped, spun or picked up.</p>
+      <p>You’ll see them all over schools, libraries and makerspaces. They’re tough, there’s nothing to build, and a beginner can have one moving in a few minutes. Sphero aims BOLT+ at grades 3 to 10, but adults get hooked too.</p>
+    </section>
+
+    <section id="which">
+      <h2>BOLT or BOLT+?</h2>
+      <p>There are two versions. An easy way to tell: the original <b>BOLT</b> shows chunky colored dots, and <b>BOLT+</b> has a real little screen.</p>
+      <div class="tbl"><table class="stack" aria-label="BOLT compared with BOLT+"><thead><tr><th scope="col"></th><th scope="col">BOLT</th><th scope="col">BOLT+</th></tr></thead><tbody>
+          <tr><td><b>Display</b></td><td>8 × 8 grid of lights</td><td>128 × 128 pixel screen</td></tr>
+          <tr><td><b>Battery</b></td><td>About 2 hours of steady driving, up to 5 on and off</td><td>Typically 6 to 8 hours</td></tr>
+          <tr><td><b>Charging</b></td><td>Its own cradle, up to 6 hours</td><td>Any Qi wireless pad</td></tr>
+          <tr><td><b>Waking it up</b></td><td>Set it on the cradle</td><td>Shake it</td></tr>
+          <tr><td><b>Roll a set distance</b></td><td>No, only by time</td><td>Yes</td></tr>
+          <tr><td><b>Drive while a program runs</b></td><td>No</td><td>Yes</td></tr>
+          <tr><td><b>Price for one*</b></td><td>$179</td><td>$199</td></tr>
+      </tbody></table></div>
+      <p>*Prices on Sphero’s US store in December 2026. The rest is from <a href="https://help.sphero.com/sphero-support/bolt-vs-bolt" target="_blank" rel="noopener">Sphero’s own comparison</a> and support pages.</p>
+      <p><b>Buying new?</b> Get the BOLT+. The battery and the screen are worth the extra $20. <b>Already have BOLTs, or found some used?</b> Keep them. They use the same app, and almost everything here works on both.</p>
+    </section>
+
+    <section id="setup">
+      <h2>Step 1: Charge it and connect</h2>
+      <p>You’ll need the free <b>Sphero Edu</b> app. It runs on iPhone, iPad, Android, Fire tablets, Windows and Mac. On a Chromebook or computer you can skip the install and use <a href="https://edu.sphero.com/" target="_blank" rel="noopener">the web version</a> in Chrome or Edge.</p>
+      <ol class="steps">
+        <li><div><h3>Charge it</h3><p>Put it on the charger with the display facing up. On the original BOLT, the cradle’s blue light blinks while it’s charging and goes solid when it’s full.</p></div></li>
+        <li><div><h3>Wake it up</h3><p>A brand new BOLT ships switched off, so it needs to sit on the powered cradle until its light show finishes. For BOLT+, take it off the charger and give it a gentle shake.</p></div></li>
+        <li><div><h3>Turn on Bluetooth</h3><p>Do this on your phone, tablet or computer. You connect from inside the Sphero app, not from your Bluetooth settings.</p></div></li>
+        <li><div><h3>Connect</h3><p>In the app, tap <b>Connect Robot</b> and pick BOLT or BOLT+. In the web version, hit <b>Connect</b> in the top right. Hold your device close to the robot.</p></div></li>
+        <li><div><h3>Match the name</h3><p>The robot shows its own name, like SB-1234 or BP-1234. Pick that one from the list. In a room full of them, this saves a lot of “wait, whose is moving?”</p></div></li>
+      </ol>
+      <p class="tip">On an iPad or iPhone? You need the app. The web version can’t connect to robots on those.</p>
+    </section>
+
+    <section id="aim">
+      <h2>Step 2: Aim it</h2>
+      <p>This is the step everybody skips, and then the robot takes off sideways. A ball doesn’t have an obvious front, so you have to tell it which way is forward.</p>
+      <p>Put it on the floor, stand behind it, and tap <b>Aim</b>. Drag the ring until the <b>blue tail light points right at you</b>. Now forward means away from you.</p>
+      <figure class="dia"><svg viewBox="0 0 640 400" role="img" aria-label="Looking down at the robot. The blue tail light points at you. 0 degrees is straight ahead, 90 is right, 180 is back toward you and 270 is left."><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f26419"/></marker></defs>
+<circle cx="320" cy="180" r="64" fill="#fff" stroke="#1b1b1a" stroke-width="2"/><rect x="292" y="152" width="56" height="56" rx="6" fill="#262624"/><circle cx="320" cy="234" r="8" fill="#1f6fe0"/>
+<g stroke="#f26419" stroke-width="4" fill="none" marker-end="url(#ah)"><path d="M320 106V58"/><path d="M394 180H446"/><path d="M246 180H194"/><path d="M320 254V296"/></g>
+<text x="320" y="38" text-anchor="middle">0° forward</text><text x="460" y="187">90° right</text><text x="180" y="187" text-anchor="end">270° left</text><text x="342" y="292">180° back</text>
+<path d="M330 234L440 246" class="ld"/><text x="448" y="248">Blue tail light</text><text x="448" y="271" class="m">should face you</text>
+<circle cx="320" cy="332" r="13" fill="#1b1b1a"/><path d="M290 372a30 24 0 0 1 60 0Z" fill="#1b1b1a"/><text x="366" y="362">You</text></svg><figcaption>Looking down from above. Directions are in degrees and go clockwise, like a compass.</figcaption></figure>
+      <p>Aim again before each run, and any time somebody picks it up. Then drive it around with the on-screen joystick for a minute so you get a feel for it.</p>
+    </section>
+
+    <section id="code">
+      <h2>Step 3: Code a square</h2>
+      <p>Sphero Edu gives you three ways to program:</p>
+      <ul>
+        <li><b>Draw.</b> Draw a path with your finger and the robot follows it. Great for younger kids.</li>
+        <li><b>Blocks.</b> Snap commands together like puzzle pieces. Start here.</li>
+        <li><b>Text.</b> Type real JavaScript or Python.</li>
+      </ul>
+      <p>Make a new <b>Blocks</b> program. Drag four <b>roll</b> blocks under “on start program,” then set them like this:</p>
+      <figure class="dia"><svg viewBox="0 0 640 350" role="img" aria-label="Four roll blocks at 0, 90, 180 and 270 degrees, next to the square path they make."><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f26419"/></marker></defs>
+<rect x="24" y="24" width="300" height="52" rx="8" fill="#262624"/><text x="40" y="57" style="fill:#fff">On start program</text><rect x="24" y="86" width="300" height="52" rx="8" fill="#ffe3d3" stroke="#f26419" stroke-width="2"/><text x="40" y="119">1. Roll 0°</text><text x="308" y="119" text-anchor="end" class="m">speed 60 · 2 s</text><rect x="24" y="148" width="300" height="52" rx="8" fill="#ffe3d3" stroke="#f26419" stroke-width="2"/><text x="40" y="181">2. Roll 90°</text><text x="308" y="181" text-anchor="end" class="m">speed 60 · 2 s</text><rect x="24" y="210" width="300" height="52" rx="8" fill="#ffe3d3" stroke="#f26419" stroke-width="2"/><text x="40" y="243">3. Roll 180°</text><text x="308" y="243" text-anchor="end" class="m">speed 60 · 2 s</text><rect x="24" y="272" width="300" height="52" rx="8" fill="#ffe3d3" stroke="#f26419" stroke-width="2"/><text x="40" y="305">4. Roll 270°</text><text x="308" y="305" text-anchor="end" class="m">speed 60 · 2 s</text>
+<g stroke="#f26419" stroke-width="4" fill="none" marker-end="url(#ah)"><path d="M412 262V100"/><path d="M424 88H576"/><path d="M588 100V252"/><path d="M576 264H430"/></g>
+<circle cx="412" cy="264" r="13" fill="#262624"/><text x="396" y="186" text-anchor="end">1</text><text x="500" y="74" text-anchor="middle">2</text><text x="602" y="186">3</text><text x="500" y="292" text-anchor="middle">4</text><text x="412" y="306" text-anchor="middle" class="m">Start and finish</text></svg><figcaption>Only the direction changes. Speed and time stay the same on all four sides.</figcaption></figure>
+      <p>Aim it, clear some floor, and hit <b>Start</b>. You’ll probably get something that’s <i>almost</i> a square, and that’s normal. Then try these:</p>
+      <ul>
+        <li><b>Rounded corners?</b> On the original BOLT, add a half-second <b>delay</b> between rolls so it can settle.</li>
+        <li><b>Too big for the room?</b> Use less time before you use less speed. Very slow speeds can get stuck on carpet.</li>
+        <li><b>Too many blocks?</b> Try one roll inside a <b>loop</b> that runs four times and adds 90° each time. That’s a big coding idea, and you just had a reason to need it.</li>
+      </ul>
+      <p>Speed goes from 0 to 255, not 0 to 100. We’d stay around 60 indoors.</p>
+    </section>
+
+    <section id="text">
+      <h2>Step 4: Try real code</h2>
+      <p>Ready to type? Here’s the same square in JavaScript. Make a new <b>Text</b> program, choose JavaScript, and paste it in:</p>
+      <pre class="code" tabindex="0" aria-label="JavaScript for a square"><code>async function startProgram() {
+  for (let i = 0; i &lt; 4; i++) {
+    await roll(i * 90, 60, 2);  // heading, speed, seconds
+    await delay(0.5);           // let it settle
+  }
+}</code></pre>
+      <p>This next one bounces. Point it at a wall a few feet away. When it hits something, it turns red, flips around and heads back:</p>
+      <pre class="code" tabindex="0" aria-label="JavaScript for a bouncing robot"><code>async function onCollision() {
+  stopRoll();
+  setMainLed({ r: 255, g: 0, b: 0 });    // red
+  setHeading(getHeading() + 180);        // turn around
+  await delay(0.5);
+  setMainLed({ r: 0, g: 255, b: 0 });    // green
+  setSpeed(60);
+}
+registerEvent(EventType.onCollision, onCollision);
+
+async function startProgram() {
+  setMainLed({ r: 0, g: 255, b: 0 });
+  setSpeed(60);
+}</code></pre>
+      <p>It keeps going until you press <b>Stop</b>, so keep your device handy. Every command is listed in <a href="https://sites.google.com/sphero.com/sphero-edu-javascript-wiki/getting-started" target="_blank" rel="noopener">Sphero’s programming wiki</a>, in both JavaScript and Python.</p>
+    </section>
+
+    <section id="projects">
+      <h2>6 things to try next</h2>
+      <ul>
+        <li><b>Tape maze.</b> Lay out a path with painter’s tape and code your way through without touching the lines.</li>
+        <li><b>Bowling.</b> Stack paper cups and figure out the best speed and angle for a strike.</li>
+        <li><b>Name tag.</b> Scroll your name across the display, then add your own little animation.</li>
+        <li><b>Shape challenge.</b> You’ve done a square. How about a triangle? (Hint: turn 120° each time, not 60.)</li>
+        <li><b>Build a chariot.</b> Make something it can push or tow. You can design one in <a href="tinkercad-guide.html">Tinkercad</a> and 3D print it, or use cardboard and straws.</li>
+        <li><b>Paint with it.</b> Roll it through washable paint on a big sheet of paper. Wipe the shell clean before it dries, and dry it well before it goes back on the charger.</li>
+      </ul>
+    </section>
+
+    <section id="space">
+      <h2>Using them in a class or makerspace</h2>
+      <ul>
+        <li><b>Share.</b> One robot for every two or three people works well. One drives, one codes, one watches, then swap.</li>
+        <li><b>Label them.</b> Put a sticker with the robot’s name on its charger spot.</li>
+        <li><b>Spread out.</b> If a robot won’t show up, move it away from the others. Lots of Bluetooth in one spot gets messy.</li>
+        <li><b>Mark a driving zone.</b> Tape off some floor, away from stairs and feet. A rolling ball is easy to step on.</li>
+        <li><b>Charge the day before.</b> The original BOLT can need 6 hours. Take it off the cradle once it’s full, since Sphero says leaving it there can wear down the battery.</li>
+        <li><b>Test one device first.</b> Try your school’s tablets or Chromebooks with one robot before you buy a whole set.</li>
+      </ul>
+      <p>Setting up a space from scratch? Our <a href="start-a-makerspace.html">makerspace guide</a> covers the bigger picture.</p>
+    </section>
+
+    <section id="fix">
+      <h2>When something’s not working</h2>
+      <div class="tbl"><table class="stack" aria-label="Common problems and fixes"><thead><tr><th scope="col">What’s happening</th><th scope="col">Try this</th></tr></thead><tbody>
+          <tr><td><b>It’s not in the list</b></td><td>BOLT: set it on the powered cradle until the light show ends. BOLT+: take it off the charger and shake it. Then turn Bluetooth off and on.</td></tr>
+          <tr><td><b>It says “paired” but nothing works</b></td><td>Being paired in your computer’s settings doesn’t count. Connect inside the Sphero app.</td></tr>
+          <tr><td><b>It drives the wrong way</b></td><td>Aim it again, with the blue light facing you.</td></tr>
+          <tr><td><b>It falls over when it stops</b></td><td>The display makes it top-heavy. Slow it down.</td></tr>
+          <tr><td><b>It never goes the same distance twice</b></td><td>Floor, battery and slopes all change it. On BOLT+, use roll to distance.</td></tr>
+          <tr><td><b>It won’t charge</b></td><td>Try another cable and a wall charger, then set it down again with the display up. On BOLT, press the small button on the cradle.</td></tr>
+          <tr><td><b>Flashing red lights</b></td><td>Usually a very low battery or an update that didn’t finish. Charge it fully and try again.</td></tr>
+          <tr><td><b>Water drops inside</b></td><td>Sphero says a little condensation is normal after charging or hard driving. It clears up by itself.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="faq">
+      <h2>Quick answers</h2>
+      <h3>Is it waterproof?</h3>
+      <p>Sphero sells both with a waterproof shell. The charger isn’t part of that, so always dry the robot off first. If the shell is cracked, keep it away from water.</p>
+      <h3>Can you play without coding?</h3>
+      <p>Yes. The free <b>Sphero Play</b> app for iPhone, iPad and Android is just for driving and games.</p>
+      <h3>Can you use Python?</h3>
+      <p>Yep. Pick Python instead of JavaScript when you make a Text program.</p>
+      <h3>Does it work outside?</h3>
+      <p>Sure, on smooth ground. Skip hot days and direct sun, because heat builds up inside the sealed shell. Sphero suggests keeping BOLT+ under 95°F (35°C).</p>
+      <h3>Do the old BOLT lessons work on BOLT+?</h3>
+      <p>Yes. BOLT+ can show the old 8 × 8 grid on its screen, so those lessons still make sense.</p>
+      <h3>Are you with Sphero?</h3>
+      <p>Nope. We’re independent, and nobody paid for this. We checked the details against <a href="https://help.sphero.com/sphero-support" target="_blank" rel="noopener">Sphero’s support site</a> in December 2026. Apps change, so a button may have moved.</p>
+    </section>
+
+    <aside class="heads" aria-label="Disclaimer"><b>Heads up</b><p>Follow Sphero’s safety and charging instructions, and keep an eye on young kids. Don’t use or charge a robot that’s cracked or damaged. You use this info at your own risk, and we’re not responsible for injuries or damage. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+    <div class="next">
+      <a href="tinkercad-guide.html"><small>Next guide</small><span>Design parts in Tinkercad</span></a>
+      <a href="start-a-makerspace.html"><small>Guide</small><span>Start a makerspace</span></a>
+    </div>
+  </article>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../guides/tinkercad-guide.html"><div class="art" data-art="shapes"></div><h3>Getting started with Tinkercad</h3><p>Free, in your browser, and if you can stack blocks you can use it. Learn the basic moves and design a name keychain in ten minutes.</p><div class="meta"><span><b>3D printing</b> | Software</span><span>Dec 16, 2026</span></div></a>
+      <a class="card" href="../software/"><div class="art" data-art="solder" data-bg="#cfd7d9"></div><h3>Free software for makers</h3><p>Our favorite free programs for 3D design, slicing, laser cutting, electronics and CNC. No license fees, no catch.</p><div class="meta"><span><b>Electronics &amp; tools</b> | Resource</span><span>27 programs</span></div></a>
+      <a class="card" href="../guides/free-3d-models.html"><div class="art" data-art="shelf"></div><h3>Where to find free 3D print models</h3><p>The sites worth bookmarking, how to spot a model that actually prints, and what all those license letters mean.</p><div class="meta"><span><b>3D printing</b> | Resource</span><span>Dec 16, 2026</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261221e"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>
