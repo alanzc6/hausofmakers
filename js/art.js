@@ -132,5 +132,13 @@ I.warped=(bg='#cfd7d9')=>{
 ${hot(200,164)}
 <g stroke="#1b1b1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M69 196V160M61 169l8-10 8 10M331 196V160M323 169l8-10 8 10"/></g></svg>`};
 
+// Wood and acrylic get a tick, a roll of vinyl gets a cross.
+I.sorted=(bg='#b9c6ae')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="228" width="400" height="72" fill="#000" opacity=".1"/>${sh(134,250,74)}${sh(270,250,62)}
+<path d="M84 96l74-14v158l-74 8z" fill="#c4965a"/><path d="M84 96l74-14v5l-74 14z" fill="#e0b981"/><g stroke="#a5783f" stroke-width="2" fill="none"><path d="M94 112q8 60 0 128M112 106q-8 40 2 70t0 62M132 100q10 60 0 134M148 96q-6 60 0 134"/></g>
+<path d="M116 124l74-14v134l-74 8z" fill="#f26419" opacity=".86"/><path d="M116 124l74-14v5l-74 14z" fill="#fbbf95"/><path d="M128 206l46-66v18l-46 66z" fill="#fff" opacity=".28"/><circle cx="153" cy="140" r="6" fill="#7d3a12"/>
+<path d="M226 120h84v122a42 12 0 0 1-84 0z" fill="#2b2b29"/><path d="M226 120h14v128q-14-3-14-7z" fill="#4a4a46"/><path d="M310 150l26 10v88l-26-6z" fill="#3a3a37"/><ellipse cx="268" cy="120" rx="42" ry="12" fill="#55554f"/><ellipse cx="268" cy="120" rx="29" ry="8" fill="#2b2b29"/><ellipse cx="268" cy="120" rx="16" ry="5" fill="#d8c3a0"/>
+<circle cx="138" cy="54" r="22" fill="#fff"/><path d="M127 55l8 8 15-17" fill="none" stroke="#1b1b1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="268" cy="54" r="22" fill="#1b1b1a"/><path d="M260 46l16 16M276 46l-16 16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
+
 document.querySelectorAll('[data-art]').forEach(el=>{const f=I[el.dataset.art];if(f)el.innerHTML=f(el.dataset.bg||undefined)});
 }
