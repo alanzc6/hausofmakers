@@ -140,5 +140,13 @@ I.sorted=(bg='#b9c6ae')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYM
 <circle cx="138" cy="54" r="22" fill="#fff"/><path d="M127 55l8 8 15-17" fill="none" stroke="#1b1b1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="268" cy="54" r="22" fill="#1b1b1a"/><path d="M260 46l16 16M276 46l-16 16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
 
+// A kerf test comb with a scrap standing in one slot.
+I.comb=(bg='#8fb4cc')=>{let x=78,d='M62 150';const g=[];[9,11,13,15,17,19].forEach(w=>{d+=`H${x}V196H${x+w}V150`;g.push(x+w/2);x+=w+28});d+='H338V246H62Z';
+return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><rect y="232" width="400" height="68" fill="#000" opacity=".1"/>${sh(200,254,150)}
+<path d="M${g[3]-7} 62h14v134h-14z" fill="#f26419"/><path d="M${g[3]-7} 62h4v134h-4z" fill="#fbbf95"/>
+<path d="${d}" fill="#d9b27c"/><path d="M62 240H338v6H62z" fill="#b58a52"/><g stroke="#c2965c" stroke-width="2" fill="none"><path d="M72 232q60-8 128 0t128-2"/></g>
+<g stroke="#5a3a18" stroke-width="2.5" stroke-linecap="round">${g.map((v,i)=>`<path d="M${v-5} 212h10M${v-5} 219h${4+i}"/>`).join('')}</g>
+<g stroke="#1b1b1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M${g[3]-52} 104h32M${g[3]-28} 96l8 8-8 8M${g[3]+52} 104h-32M${g[3]+28} 96l-8 8 8 8"/></g></svg>`};
+
 document.querySelectorAll('[data-art]').forEach(el=>{const f=I[el.dataset.art];if(f)el.innerHTML=f(el.dataset.bg||undefined)});
 }

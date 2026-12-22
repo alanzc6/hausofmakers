@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser kerf test maker: free test comb SVG · Haus of Makers</title>
+<meta name="description" content="Free kerf test file maker: enter your sheet thickness, download a ready-to-cut SVG, then pick the slot that fits to get your laser’s kerf.">
+<link rel="canonical" href="https://hausofmakers.com/tools/kerf-test.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="Laser kerf test maker">
+<meta property="og:description" content="Free kerf test file maker: enter your sheet thickness, download a ready-to-cut SVG, then pick the slot that fits to get your laser’s kerf.">
+<meta property="og:url" content="https://hausofmakers.com/tools/kerf-test.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/kerf-test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Laser kerf test maker">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Laser kerf test maker", "description": "Free kerf test file maker: enter your sheet thickness, download a ready-to-cut SVG, then pick the slot that fits to get your laser’s kerf.", "url": "https://hausofmakers.com/tools/kerf-test.html", "image": "https://hausofmakers.com/img/og/kerf-test.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hausofmakers.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Laser kerf test maker", "item": "https://hausofmakers.com/tools/kerf-test.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261221c">
+<script src="../js/site.js?v=20261221c" defer></script>
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
+.tool>form{padding-left:0}
+.tool>.out{border-left:1px solid var(--rule);padding-right:0}
+@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.tool>form,.tool>.out{padding-inline:0}.tool>.out{border-left:0;border-top:1px solid var(--rule);padding-top:20px}}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:16px 0 8px}
+legend{font:24px/1.1 var(--d);text-transform:uppercase;padding:0 0 10px;float:left;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;clear:both}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;text-transform:uppercase;color:var(--mute)}
+label.f input,label.f select{font:16px var(--s);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:10px 10px;min-height:44px;width:100%;text-transform:none}
+label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.unit{position:relative}.unit input{padding-right:3.2em}.unit span{position:absolute;right:10px;top:50%;translate:0 -50%;font-size:14px;color:var(--mute);text-transform:none;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;clear:both}
+.seg{display:flex;border:1px solid var(--rule);margin-bottom:12px;clear:both;width:max-content;max-width:100%}
+.seg button{font:500 13px var(--s);text-transform:uppercase;border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.est{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px;padding:12px;background:var(--paper);border:1px dashed var(--hair)}
+.est label.f{flex:1 1 180px}
+.out{position:relative}
+.stick{position:sticky;top:16px}
+.out h2{font-size:24px;text-transform:uppercase;padding:16px 0 10px;border-top:1px solid var(--rule)}
+.total{font:clamp(56px,7vw,88px)/1 var(--d);color:var(--acc);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.sub{font:italic 500 20px/1.3 var(--i);color:var(--mute);margin:0 0 18px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);margin-bottom:18px}
+.kv div{padding:10px 10px 10px 0}.kv div+div{border-left:1px solid var(--hair);padding-left:12px}
+.kv small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.kv b{font:24px/1.2 var(--d);font-weight:400;font-variant-numeric:tabular-nums}
+.bars{list-style:none;margin:0 0 18px;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.bars li span:last-of-type{font-variant-numeric:tabular-nums;font-weight:500}
+.bars i{grid-column:1/-1;height:8px;background:var(--hair);display:block}
+.bars i b{display:block;height:100%;background:var(--ink)}
+.bars li:first-child i b{background:var(--acc)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.msg{font-size:13px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:8px}
+.how>div{padding:18px 20px 18px 0}
+.how h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.how p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.pv{background:var(--paper);border:1px solid var(--rule);padding:14px;margin:4px 0 8px}
+.pv svg{display:block;width:100%;height:auto;max-height:300px}.pv path{vector-effect:non-scaling-stroke;stroke-width:1.5px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.res{border:1px solid var(--rule);background:var(--paper);padding:16px 18px;margin-top:14px;clear:both}
+.res p{margin:0 0 8px;font-size:17px}.res p:last-child{margin:0}.res .big{font:44px/1 var(--d);color:var(--acc);margin:0 0 8px}
+.how{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.tool>form{display:contents}.tool>.out{order:1;border-top:0;padding-top:0}.tool fieldset:last-of-type{order:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools" aria-current="page">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="phead">
+    <div class="meta"><span><b>Laser cutting</b> | Tool</span><span>Free SVG download</span></div>
+    <h1>Laser kerf test maker</h1>
+    <p class="dek">Type in how thick your sheet is and get a test piece ready to cut. Then tell us which slot fit, and we’ll do the math.</p>
+  </header>
+
+  <section class="tool">
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>1. Your sheet</legend>
+        <div class="seg" role="group" aria-label="Units">
+          <button type="button" id="uMm" aria-pressed="true">Millimeters</button><button type="button" id="uIn" aria-pressed="false">Inches</button>
+        </div>
+        <div class="row">
+          <label class="f">Measured thickness<span class="unit"><input id="th" type="number" inputmode="decimal" min="0" step="any" value="3"><span class="u">mm</span></span></label>
+        </div>
+        <p class="hint">Measure it with calipers. A sheet sold as 3 mm can easily be 2.8 or 3.1.</p>
+      </fieldset>
+      <fieldset>
+        <legend>2. Your test</legend>
+        <div class="seg" role="group" aria-label="Test type">
+          <button type="button" id="tC" aria-pressed="true">Fit comb</button><button type="button" id="tS" aria-pressed="false">Strip test</button>
+        </div>
+        <div class="row" id="oC">
+          <label class="f">Number of slots<select id="n"><option>5</option><option>7</option><option selected>9</option><option>11</option></select></label>
+          <label class="f">Step between slots<select id="st"></select></label>
+        </div>
+        <p class="hint" id="tH"></p>
+      </fieldset>
+      <fieldset>
+        <legend>3. What happened?</legend>
+        <p class="hint" style="margin:0 0 10px" id="rH"></p>
+        <div class="row">
+          <label class="f" id="wP">Slot that fit best<select id="pick"></select></label>
+          <label class="f" id="wM" hidden>Total length of all 10 strips<span class="unit"><input id="ms" type="number" inputmode="decimal" min="0" step="any" placeholder="Your measurement"><span class="u">mm</span></span></label>
+        </div>
+        <div class="res" id="res" aria-live="polite"></div>
+      </fieldset>
+    </form>
+    <div class="out">
+      <div class="stick">
+        <h2>Your test file</h2>
+        <div class="pv" id="pv"></div>
+        <div class="key"><span><i style="background:#f00"></i>Red: cut</span><span id="kB"><i style="background:#00f"></i>Blue: score or engrave</span></div>
+        <div class="kv">
+          <div><small>Size</small><b id="kS">—</b></div><div><small id="kNl">Slots</small><b id="kN">—</b></div><div><small id="kRl">Range</small><b id="kR">—</b></div>
+        </div>
+        <div class="acts"><button type="button" class="btn" id="dl">Download SVG</button></div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="hint">After you import it, check that the size matches the one above. If it doesn’t, your software changed the scale and the test won’t work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div><h3>How to use the comb</h3><p>Cut it from the same sheet, with the same settings you’ll use for the real thing. Then slide the edge of a scrap into each slot. The one that holds it snugly without forcing is your winner.</p></div>
+    <div><h3>Why it works</h3><p>The laser burns away a little on both sides of a slot, so it comes out wider than you drew it. If a 2.80 mm slot fits a 3.00 mm sheet, the laser took about 0.20 mm. That’s your kerf.</p></div>
+    <div><h3>Comb or strips?</h3><p>Use the comb for boxes and anything that slots together, since it tests the actual fit. Use the strips when you want the kerf number by itself and you’ve got calipers handy.</p></div>
+    <div><h3>Set up your colors</h3><p>Set blue to score or engrave and run it first, then set red to cut. Most laser programs let you pick a setting for each color. Don’t turn on kerf offset for this file, or it’ll cancel out the test.</p></div>
+    <div><h3>Wood or acrylic?</h3><p>Wood can take a tight fit because it squishes a bit. Acrylic can crack, so pick a slot that slides on without any push and use the right glue.</p></div>
+    <div><h3>When to test again</h3><p>Run a new test when you change the material, thickness, power, speed or lens. Even a new batch of the same plywood can be a little different.</p></div>
+  </section>
+
+  <aside class="heads" aria-label="Disclaimer"><b>Heads up</b><p>Lasers can start fires, hurt your eyes and skin, and make toxic smoke. Only cut materials you know are safe, follow your machine’s manual, and never leave it running alone. Results are estimates, so test on scrap first. You use this tool at your own risk, and we’re not responsible for injuries, damage or wasted material. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+  <div class="next" style="margin-top:28px">
+    <a href="../guides/laser-kerf.html"><small>Guide</small><span>Laser cutter kerf, explained</span></a>
+    <a href="../guides/laser-cutting-materials.html"><small>Guide</small><span>What’s safe to laser cut</span></a>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../guides/laser-kerf.html"><div class="art" data-art="laser" data-bg="#262624"></div><h3>Laser cutter kerf, explained</h3><p>Wobbly joints? Parts a hair too small? Blame kerf. Here’s how to measure it in five minutes and fix it for good.</p><div class="meta"><span><b>Laser cutting</b> | Technique</span><span>Dec 14, 2026</span></div></a>
+      <a class="card" href="../guides/laser-cutting-materials.html"><div class="art" data-art="sorted" data-bg="#b9c6ae"></div><h3>What’s safe to laser cut (and what’s not)</h3><p>Wood and acrylic, yes. PVC and vinyl, never. Here’s the full list, plus how to figure out what that mystery sheet is made of.</p><div class="meta"><span><b>Laser cutting</b> | Safety</span><span>Dec 21, 2026</span></div></a>
+      <a class="card" href="../guides/glowforge-studio.html"><div class="art" data-art="laser" data-bg="#e9dfcb"></div><h3>Getting started with Glowforge Studio</h3><p>Glowforge’s new free design app works with almost any laser. Here’s what’s free, how to make your first sign, and how to get it onto your machine.</p><div class="meta"><span><b>Laser cutting</b> | Software</span><span>Dec 16, 2026</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+
+<script src="../js/art.js?v=20261221c"></script>
+<script>
+{
+const $=id=>document.getElementById(id),MM=25.4;
+let unit='mm',mode='comb',file=null;
+const STEPS={mm:[[.02,'0.02 mm (fine)'],[.05,'0.05 mm'],[.1,'0.10 mm (coarse)']],in:[[.001,'0.001 in (fine)'],[.002,'0.002 in'],[.004,'0.004 in (coarse)']]};
+const dp=()=>unit==='mm'?2:3,toMm=v=>unit==='mm'?v:v*MM,fmt=v=>v.toFixed(dp()),f3=x=>+x.toFixed(3);
+// Labels are drawn as single lines, so no font is needed in any laser program.
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+function label(t,cx,y){
+  const w=1.5,h=3,g=.8,W=[...t].reduce((a,c)=>a+(c==='.'?.3:w)+g,-g);let x=cx-W/2,d='';
+  for(const c of t){
+    if(c==='.'){d+=`M${f3(x)} ${f3(y+h-.3)}V${f3(y+h)}`;x+=.3+g;continue}
+    const P={a:[0,0,w,0],b:[w,0,w,h/2],c:[w,h/2,w,h],d:[0,h,w,h],e:[0,h/2,0,h],f:[0,0,0,h/2],g:[0,h/2,w,h/2]};
+    for(const s of SEG[c]){const p=P[s];d+=`M${f3(x+p[0])} ${f3(y+p[1])}L${f3(x+p[2])} ${f3(y+p[3])}`}
+    x+=w+g;
+  }
+  return d;
+}
+const slots=()=>{const t=+$('th').value,n=+$('n').value,s=+$('st').value;return Array.from({length:n},(_,i)=>+(t-(n-1-i)*s).toFixed(4))};
+function build(){
+  const pad=2;let W,H,cut,mark='';
+  if(mode==='comb'){
+    const S=slots(),gap=10,edge=8,depth=12;H=30;let x=edge;cut='M0 0';
+    for(const w of S){const m=toMm(w);cut+=`H${f3(x)}V${depth}H${f3(x+m)}V0`;mark+=label(fmt(w).replace(/^0/,''),x+m/2,depth+5);x+=m+gap}
+    W=x-gap+edge;cut+=`H${f3(W)}V${H}H0Z`;
+  }else{W=100;H=20;cut='M0 0H100V20H0Z'+Array.from({length:9},(_,i)=>`M${(i+1)*10} 0V20`).join('')}
+  const tw=f3(W+2*pad),t2=H+2*pad,ln=(id,c,d)=>d?`<path id="${id}" d="${d}" fill="none" stroke="${c}" stroke-width="0.1"/>`:'';
+  return {W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${tw}mm" height="${t2}mm" viewBox="${-pad} ${-pad} ${tw} ${t2}">${ln('score','#0000ff',mark)}${ln('cut','#ff0000',cut)}</svg>`};
+}
+function problem(){
+  const t=+$('th').value,m=toMm(t);
+  if(!(t>0))return 'Type in how thick your sheet is.';
+  if(m<1||m>12.7)return `Pick a thickness between ${unit==='mm'?'1 and 12.7 mm':'0.04 and 0.5 in'}.`;
+  if(mode==='comb'&&toMm(slots()[0])<.5)return 'The smallest slot is too thin to cut. Use fewer slots or a smaller step.';
+  return '';
+}
+const half=k=>unit==='mm'?(k/2).toFixed(3):(k*MM/2).toFixed(3);
+function result(){
+  const r=$('res'),u=unit;let k;
+  if(problem()){r.innerHTML='<p>Your result will show up here.</p>';return}
+  if(mode==='comb'){
+    const v=$('pick').value;
+    if(v===''){r.innerHTML='<p>Cut the comb, then pick the slot that fit.</p>';return}
+    if(v==='tight'){r.innerHTML='<p><b>Even the biggest slot was too tight?</b> Your sheet is probably thicker than the number above, or the laser didn’t cut all the way through. Measure the sheet again and make a new comb.</p>';return}
+    if(v==='loose'){r.innerHTML='<p><b>Even the smallest slot was loose?</b> Your kerf is bigger than this comb covers. Add more slots or a bigger step and cut it again. If the cut looks wide or burnt, check your focus too.</p>';return}
+    const w=slots()[+v];k=+$('th').value-w;
+    if(k<1e-6){r.innerHTML='<p><b>That slot is the same size as your sheet,</b> so it says your kerf is about zero. That’s not likely. Measure the sheet again, and check that kerf offset is turned off in your laser program.</p>';return}
+    r.innerHTML=`<p class="big">${fmt(k)} ${u}</p><p>That’s about how much your laser burns away on this sheet.</p><p><b>Drawing slots?</b> Make them ${fmt(w)} ${u} wide.</p><p><b>Drawing tabs or parts that need an exact size?</b> Make them ${fmt(k)} ${u} bigger.</p><p><b>Using Boxes.py?</b> Start with a burn of ${half(k)} mm. Burn is half the kerf.</p>`;
+  }else{
+    const m=+$('ms').value,L=unit==='mm'?100:100/MM;
+    if(!m){r.innerHTML='<p>Cut the strips, push them together and type in the total length.</p>';return}
+    k=(L-m)/10;
+    if(k<=0||toMm(k)>1){r.innerHTML=`<p><b>That doesn’t look right.</b> The strips should add up to a little under ${unit==='mm'?'100 mm':'3.937 in'}. Check that the file imported at full size and that all 10 strips are in the row.</p>`;return}
+    r.innerHTML=`<p class="big">${fmt(k)} ${u}</p><p>That’s your average kerf on this sheet.</p><p><b>For a slot that fits this sheet,</b> start at ${fmt(+$('th').value-k)} ${u} wide.</p><p><b>For parts that need an exact size,</b> draw them ${fmt(k)} ${u} bigger.</p><p><b>Using Boxes.py?</b> Start with a burn of ${half(k)} mm. Burn is half the kerf.</p>`;
+  }
+}
+function draw(keep){
+  const p=problem(),c=mode==='comb';
+  $('msg').textContent=p;$('dl').disabled=!!p;$('kB').hidden=!c;$('oC').hidden=!c;$('wP').hidden=!c;$('wM').hidden=c;
+  $('tC').setAttribute('aria-pressed',c);$('tS').setAttribute('aria-pressed',!c);
+  $('uMm').setAttribute('aria-pressed',unit==='mm');$('uIn').setAttribute('aria-pressed',unit==='in');
+  document.querySelectorAll('.u').forEach(e=>e.textContent=unit);
+  $('tH').textContent=c?'Each slot is a little wider than the last. The biggest one is drawn at your exact thickness.':'Ten strips cut from a 100 × 20 mm piece. The laser eats a bit of each one, so together they come out short.';
+  $('rH').textContent=c?'Slide the edge of a scrap from the same sheet into each slot.':'Push all 10 strips together, tight, and measure the whole row with calipers.';
+  if(p){file=null;$('pv').innerHTML='';['kS','kN','kR'].forEach(i=>$(i).textContent='—');result();return}
+  file=build();$('pv').innerHTML=file.svg.replace('<svg ','<svg role="img" aria-label="Preview of the test piece" ').replace(/ width="[^"]*mm" height="[^"]*mm"/,'');
+  const z=v=>unit==='mm'?Math.round(v*10)/10:(v/MM).toFixed(2);
+  $('kS').textContent=`${z(file.W)} × ${z(file.H)} ${unit}`;
+  $('kNl').textContent=c?'Slots':'Strips';$('kRl').textContent=c?'Slot sizes':'Each strip';
+  if(c){const S=slots();$('kN').textContent=S.length;$('kR').textContent=`${fmt(S[0])}–${fmt(S.at(-1))}`;
+    const old=keep?$('pick').value:'';
+    $('pick').innerHTML='<option value="">Pick one</option>'+S.map((w,i)=>`<option value="${i}">${fmt(w)} ${unit}</option>`).join('')+'<option value="loose">They were all loose</option><option value="tight">They were all too tight</option>';$('pick').value=old}
+  else{$('kN').textContent=10;$('kR').textContent=unit==='mm'?'10 mm':'0.394 in'}
+  result();
+}
+function steps(){$('st').innerHTML=STEPS[unit].map(([v,t],i)=>`<option value="${v}"${i===1?' selected':''}>${t}</option>`).join('')}
+function setU(u){if(u===unit)return;const k=u==='in'?1/MM:MM,d=u==='in'?3:2;['th','ms'].forEach(i=>{const v=+$(i).value;if(v)$(i).value=+(v*k).toFixed(d)});unit=u;steps();draw()}
+$('uMm').onclick=()=>setU('mm');$('uIn').onclick=()=>setU('in');
+$('tC').onclick=()=>{mode='comb';draw()};$('tS').onclick=()=>{mode='strip';draw()};
+['th','n','st'].forEach(i=>$(i).addEventListener('input',()=>draw()));
+$('pick').addEventListener('input',result);$('ms').addEventListener('input',result);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('dl').onclick=()=>{
+  if(!file)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file.svg],{type:'image/svg+xml'}));
+  a.download=`kerf-${mode==='comb'?'comb':'strips'}-${fmt(+$('th').value)}${unit}.svg`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  $('msg').textContent='Downloaded. Check the size after you import it.';
+};
+steps();draw();
+}
+</script>
+</body>
+</html>
