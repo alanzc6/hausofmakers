@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make a laser-cut box that fits together · Haus of Makers</title>
+<meta name="description" content="Make a laser-cut box with snug finger joints and a lid: free box maker, exact settings, how to set kerf, a quick corner test, and gluing it square.">
+<link rel="canonical" href="https://hausofmakers.com/guides/laser-cut-box.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="How to make a laser-cut box that fits together">
+<meta property="og:description" content="Make a laser-cut box with snug finger joints and a lid: free box maker, exact settings, how to set kerf, a quick corner test, and gluing it square.">
+<meta property="og:url" content="https://hausofmakers.com/guides/laser-cut-box.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/laser-cut-box.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to make a laser-cut box that fits together">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a laser-cut box that fits together", "description": "Make a laser-cut box with snug finger joints and a lid: free box maker, exact settings, how to set kerf, a quick corner test, and gluing it square.", "image": "https://hausofmakers.com/img/og/laser-cut-box.jpg", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "mainEntityOfPage": "https://hausofmakers.com/guides/laser-cut-box.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "How to make a laser-cut box that fits together", "item": "https://hausofmakers.com/guides/laser-cut-box.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261221d">
+<script src="../js/site.js?v=20261221d" defer></script>
+<style>
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting" aria-current="page">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="box" data-bg="#cfd7d9"></div>
+    <div>
+      <div class="meta"><span><b>Laser cutting</b> | Project</span><span>Dec 21, 2026 · 6 min read</span></div>
+      <h1>How to make a laser-cut box that fits together</h1>
+      <p class="dek">Finger joints look fancy, but a free website draws them for you. The trick is getting two numbers right before you cut.</p>
+    </div>
+  </header>
+
+  <aside class="heads heads-top" aria-label="Disclaimer"><b>Heads up</b><p>Lasers can start fires, hurt your eyes and skin, and make toxic smoke. Follow your machine’s manual and safety rules first. You use this info at your own risk, and we’re not responsible for injuries or damage. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Measure your sheet’s real thickness and your kerf.</li>
+      <li>Pick ABox in Boxes.py, with a flat lid.</li>
+      <li>Set burn to half your kerf.</li>
+      <li>Cut a mini corner first and adjust the fit.</li>
+      <li>Cut the slots, then the outlines.</li>
+      <li>Dry fit, glue, tape, and check it’s square.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#need">What you’ll need</a><a href="#numbers">1. Two numbers</a><a href="#design">2. Set up the box</a><a href="#test">3. Mini box test</a><a href="#cut">4. Cut it</a><a href="#glue">5. Put it together</a><a href="#next">Make it your own</a><a href="#faq">Quick answers</a>
+  </div>
+
+  <article class="body">
+    <section id="need">
+      <h2>What you’ll need</h2>
+      <p>We’re making a small box with a lift-off lid, <b>100 × 80 mm and 60 mm tall</b> (about 4 × 3 × 2⅜ inches) before you add the lid. It’s big enough to be useful and small enough that messing one up won’t hurt.</p>
+      <ul>
+        <li><b>3 mm laser plywood.</b> One 12 × 20 inch sheet is plenty for a test and the box.</li>
+        <li><b>A laser cutter</b> you’ve been trained on, with the fan or filter running.</li>
+        <li><b>Digital calipers.</b> The cheap ones are fine.</li>
+        <li><b>Wood glue</b>, a small brush or toothpick, and some masking tape.</li>
+        <li><b>Fine sandpaper</b>, around 220 grit.</li>
+      </ul>
+      <p>For the design we’ll use <a href="https://boxes.hackerspace-bamberg.de/" target="_blank" rel="noopener">Boxes.py</a>. It’s free, it runs in your browser, and it draws all the joints for you. <a href="https://en.makercase.com" target="_blank" rel="noopener">MakerCase</a> is another good free one if you’d like something simpler to look at.</p>
+      <p class="tip">New to all this? Read <a href="laser-cutting-materials.html">what’s safe to laser cut</a> before you put anything in the machine.</p>
+    </section>
+
+    <section id="numbers">
+      <h2>Step 1: Get your two numbers</h2>
+      <p>Almost every wobbly laser-cut box comes down to one of these being a guess.</p>
+      <h3>Your real thickness</h3>
+      <p>Measure the sheet with calipers in a few spots and use the average. “3 mm” plywood is often a bit more or less, and the slots have to match the wood you’ve actually got.</p>
+      <h3>Your kerf</h3>
+      <p>Kerf is the bit of wood the laser burns away. Our <a href="../tools/kerf-test.html">kerf test maker</a> gives you a small file to cut, then works out the number. New to kerf? <a href="laser-kerf.html">Here’s the full explanation</a>.</p>
+      <p class="warn"><b>Watch out:</b> Boxes.py doesn’t ask for kerf. It asks for “burn,” which is <b>half</b> your kerf. If your kerf is 0.2 mm, your burn is 0.1.</p>
+    </section>
+
+    <section id="design">
+      <h2>Step 2: Set up the box</h2>
+      <p>In Boxes.py, pick <b>ABox</b>. Or <a href="https://boxes.hackerspace-bamberg.de/ABox?x=100&amp;y=80&amp;h=60&amp;outside=1&amp;thickness=3.0&amp;burn=0.1&amp;Lid_style=flat&amp;labels=1&amp;reference=100" target="_blank" rel="noopener">open it with our settings already filled in</a>, then change the thickness and burn to your own numbers.</p>
+      <div class="tbl"><table class="stack" aria-label="Boxes.py settings"><thead><tr><th scope="col">Setting</th><th scope="col">Use</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>x, y, h</b></td><td>100, 80, 60</td><td>Width, depth and height in millimeters.</td></tr>
+          <tr><td><b>outside</b></td><td>Checked</td><td>Your sizes are the outside of the box. Uncheck it if something specific has to fit inside.</td></tr>
+          <tr><td><b>Lid style</b></td><td>flat</td><td>Adds a two-piece lid. If you leave it on “none,” you get a box with no top.</td></tr>
+          <tr><td><b>thickness</b></td><td>Your measurement</td><td>Sets how deep the fingers and slots are.</td></tr>
+          <tr><td><b>burn</b></td><td>Half your kerf</td><td>Bigger makes the joints tighter. Smaller makes them looser.</td></tr>
+          <tr><td><b>format</b></td><td>svg</td><td>Works with most laser programs. DXF and LightBurn files are in there too.</td></tr>
+          <tr><td><b>reference</b></td><td>100</td><td>Adds a bar that should measure exactly 100 mm.</td></tr>
+      </tbody></table></div>
+      <p>Hit <b>Generate</b> to look it over, then <b>Download</b>. You should get seven parts and the reference bar:</p>
+      <figure class="dia"><svg viewBox="0 0 640 372" role="img" aria-label="The seven box parts laid flat: two long walls, two short walls, a floor with tabs on all sides, a lid top, and a slightly smaller lid bottom. Below them is a 100 millimeter reference bar."><path d="M24.0 24.0L169.0 24.0L169.0 33.7L164.7 33.7L164.7 43.3L169.0 43.3L169.0 53.0L164.7 53.0L164.7 62.7L169.0 62.7L169.0 72.3L164.7 72.3L164.7 82.0L169.0 82.0L169.0 91.7L164.7 91.7L164.7 101.3L169.0 101.3L169.0 111.0L24.0 111.0L24.0 101.3L28.4 101.3L28.4 91.7L24.0 91.7L24.0 82.0L28.4 82.0L28.4 72.3L24.0 72.3L24.0 62.7L28.4 62.7L28.4 53.0L24.0 53.0L24.0 43.3L28.4 43.3L28.4 33.7L24.0 33.7Z" fill="#ecd9b6" stroke="#1b1b1a" stroke-width="2"/><rect x="33.7" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="53.0" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="72.3" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="91.7" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="111.0" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="130.3" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="149.7" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><text x="96" y="72" text-anchor="middle">Long wall</text><path d="M194.0 24.0L339.0 24.0L339.0 33.7L334.6 33.7L334.6 43.3L339.0 43.3L339.0 53.0L334.6 53.0L334.6 62.7L339.0 62.7L339.0 72.3L334.6 72.3L334.6 82.0L339.0 82.0L339.0 91.7L334.6 91.7L334.6 101.3L339.0 101.3L339.0 111.0L194.0 111.0L194.0 101.3L198.3 101.3L198.3 91.7L194.0 91.7L194.0 82.0L198.3 82.0L198.3 72.3L194.0 72.3L194.0 62.7L198.3 62.7L198.3 53.0L194.0 53.0L194.0 43.3L198.3 43.3L198.3 33.7L194.0 33.7Z" fill="#ecd9b6" stroke="#1b1b1a" stroke-width="2"/><rect x="203.7" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="223.0" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="242.3" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="261.7" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="281.0" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="300.3" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="319.7" y="102.3" width="9.7" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><text x="266" y="72" text-anchor="middle">Long wall</text><path d="M372.0 24.0L479.3 24.0L479.3 33.7L483.6 33.7L483.6 43.3L479.3 43.3L479.3 53.0L483.6 53.0L483.6 62.7L479.3 62.7L479.3 72.3L483.6 72.3L483.6 82.0L479.3 82.0L479.3 91.7L483.6 91.7L483.6 101.3L479.3 101.3L479.3 111.0L372.0 111.0L372.0 101.3L367.6 101.3L367.6 91.7L372.0 91.7L372.0 82.0L367.6 82.0L367.6 72.3L372.0 72.3L372.0 62.7L367.6 62.7L367.6 53.0L372.0 53.0L372.0 43.3L367.6 43.3L367.6 33.7L372.0 33.7Z" fill="#ecd9b6" stroke="#1b1b1a" stroke-width="2"/><rect x="381.8" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="401.3" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="420.8" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="440.3" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="459.8" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><text x="426" y="72" text-anchor="middle">Short wall</text><path d="M502.0 24.0L609.3 24.0L609.3 33.7L613.6 33.7L613.6 43.3L609.3 43.3L609.3 53.0L613.6 53.0L613.6 62.7L609.3 62.7L609.3 72.3L613.6 72.3L613.6 82.0L609.3 82.0L609.3 91.7L613.6 91.7L613.6 101.3L609.3 101.3L609.3 111.0L502.0 111.0L502.0 101.3L497.6 101.3L497.6 91.7L502.0 91.7L502.0 82.0L497.6 82.0L497.6 72.3L502.0 72.3L502.0 62.7L497.6 62.7L497.6 53.0L502.0 53.0L502.0 43.3L497.6 43.3L497.6 33.7L502.0 33.7Z" fill="#ecd9b6" stroke="#1b1b1a" stroke-width="2"/><rect x="511.8" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="531.3" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="550.8" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="570.3" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><rect x="589.8" y="102.3" width="9.8" height="4.3" fill="#f6f5f2" stroke="#1f4fd8" stroke-width="2"/><text x="556" y="72" text-anchor="middle">Short wall</text><path d="M30.0 142.0L39.1 142.0L39.1 137.7L48.2 137.7L48.2 142.0L57.3 142.0L57.3 137.7L66.3 137.7L66.3 142.0L75.4 142.0L75.4 137.7L84.5 137.7L84.5 142.0L93.6 142.0L93.6 137.7L102.7 137.7L102.7 142.0L111.8 142.0L111.8 137.7L120.9 137.7L120.9 142.0L130.0 142.0L130.0 137.7L139.0 137.7L139.0 142.0L148.1 142.0L148.1 137.7L157.2 137.7L157.2 142.0L166.3 142.0L166.3 151.8L170.7 151.8L170.7 161.5L166.3 161.5L166.3 171.3L170.7 171.3L170.7 181.0L166.3 181.0L166.3 190.8L170.7 190.8L170.7 200.5L166.3 200.5L166.3 210.3L170.7 210.3L170.7 220.0L166.3 220.0L166.3 229.8L170.7 229.8L170.7 239.5L166.3 239.5L166.3 249.3L157.2 249.3L157.2 253.6L148.1 253.6L148.1 249.3L139.0 249.3L139.0 253.6L130.0 253.6L130.0 249.3L120.9 249.3L120.9 253.6L111.8 253.6L111.8 249.3L102.7 249.3L102.7 253.6L93.6 253.6L93.6 249.3L84.5 249.3L84.5 253.6L75.4 253.6L75.4 249.3L66.3 249.3L66.3 253.6L57.3 253.6L57.3 249.3L48.2 249.3L48.2 253.6L39.1 253.6L39.1 249.3L30.0 249.3L30.0 239.5L25.6 239.5L25.6 229.8L30.0 229.8L30.0 220.0L25.6 220.0L25.6 210.3L30.0 210.3L30.0 200.5L25.6 200.5L25.6 190.8L30.0 190.8L30.0 181.0L25.6 181.0L25.6 171.3L30.0 171.3L30.0 161.5L25.6 161.5L25.6 151.8L30.0 151.8Z" fill="#ecd9b6" stroke="#1b1b1a" stroke-width="2"/><text x="98" y="200" text-anchor="middle">Floor</text><path d="M204.0 138.0L349.0 138.0L349.0 254.0L204.0 254.0Z" fill="#ecd9b6" stroke="#1b1b1a" stroke-width="2"/><text x="276" y="200" text-anchor="middle">Lid top</text><path d="M380.0 142.0L516.3 142.0L516.3 249.3L380.0 249.3Z" fill="#ecd9b6" stroke="#1b1b1a" stroke-width="2"/><text x="448" y="200" text-anchor="middle">Lid bottom</text><rect x="24" y="292" width="145" height="22" fill="none" stroke="#1b1b1a" stroke-width="2"/><text x="96" y="309" text-anchor="middle" class="m">100 mm</text><text x="184" y="309" class="m">Reference bar. Measure it, then delete it.</text><path d="M24 346h30" stroke="#1f4fd8" stroke-width="3"/><text x="64" y="352" class="m">Blue: cut first (slots)</text><path d="M290 346h30" stroke="#1b1b1a" stroke-width="3"/><text x="330" y="352" class="m">Black: cut last (outlines)</text></svg><figcaption>What you should see, more or less. Your parts may be arranged in a tall stack. Move them around to fit your sheet, just don’t resize them.</figcaption></figure>
+      <p class="tip">Skip “ClosedBox” in the list. It’s sealed on all six sides, so there’s no way to open it.</p>
+    </section>
+
+    <section id="test">
+      <h2>Step 3: Cut a mini box first</h2>
+      <p>Before you use up a bunch of plywood, make a tiny version. <a href="https://boxes.hackerspace-bamberg.de/ABox?x=40&amp;y=40&amp;h=30&amp;outside=1&amp;thickness=3.0&amp;burn=0.1&amp;Lid_style=flat&amp;labels=1&amp;reference=100" target="_blank" rel="noopener">Here’s a 40 × 40 × 30 mm one</a>. Put in the same thickness and burn, but cut only <b>the floor and two walls that lock together</b>. That’s enough to try a real corner.</p>
+      <p>Push them together with your fingers. You’re after a fit that holds by itself but doesn’t need a hammer.</p>
+      <div class="tbl"><table class="stack" aria-label="How to fix the fit"><thead><tr><th scope="col">What happened</th><th scope="col">What to do</th></tr></thead><tbody>
+          <tr><td><b>Falls apart or wiggles</b></td><td>Raise burn by 0.01 to 0.02 and cut it again.</td></tr>
+          <tr><td><b>Won’t go together</b></td><td>Lower burn by 0.01 to 0.02. Don’t force it, the fingers will snap.</td></tr>
+          <tr><td><b>Fingers stick out or sit too low</b></td><td>That’s thickness, not burn. Measure your sheet again.</td></tr>
+          <tr><td><b>Slots fit but the size is off</b></td><td>Check the reference bar. Your software probably resized the file.</td></tr>
+      </tbody></table></div>
+      <p>Go in small steps. The people who make Boxes.py say even 0.01 mm can change how tight it feels.</p>
+    </section>
+
+    <section id="cut">
+      <h2>Step 4: Cut the real one</h2>
+      <ol class="steps">
+        <li><div><h3>Import and check the size</h3><p>Measure the reference bar in your laser program. If it says 100 mm, you’re good, so delete it. If it doesn’t, fix the scale before you do anything else.</p></div></li>
+        <li><div><h3>Turn off kerf offset</h3><p>Burn already took care of it. If your laser program adjusts for kerf too, you’ll get it twice and nothing will fit.</p></div></li>
+        <li><div><h3>Skip the red text</h3><p>Red is just notes, like “lid top.” Turn it off or delete it. Add anything you want engraved now, while everything’s flat.</p></div></li>
+        <li><div><h3>Set the order</h3><p>Engrave first, then cut blue, then black. The blue slots go before the outlines because a part can shift once it’s cut loose.</p></div></li>
+        <li><div><h3>Cut, and stay put</h3><p>Hold the sheet flat, run the fan, and watch it the whole time. Let the smoke clear before you open the lid.</p></div></li>
+        <li><div><h3>Check one part before you move anything</h3><p>Leave the sheet where it is and see if a small piece drops out. If it doesn’t, you can run the cut again in the exact same spot.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="glue">
+      <h2>Step 5: Put it together</h2>
+      <figure class="dia"><svg viewBox="0 0 640 490" role="img" aria-label="Exploded view of the box. A floor with tabs sits in the middle, four walls with slots go around it, and a two-piece lid sits on top."><g><path d="M293.6 181.9L193.2 239.9L193.2 152.9L293.6 94.9Z" fill="#c2965c"/><path d="M293.6 94.9L193.2 152.9L186.9 149.2L287.3 91.2Z" fill="#ecd0a0"/><path d="M293.6 181.9L287.3 185.5L287.3 173.1L293.6 169.4Z" fill="#7d5630"/><path d="M199.4 236.2L193.2 239.9L193.2 227.4L199.4 223.8Z" fill="#7d5630"/><path d="M293.6 157.0L287.3 160.6L287.3 148.2L293.6 144.6Z" fill="#7d5630"/><path d="M199.4 211.4L193.2 215.0L193.2 202.6L199.4 199.0Z" fill="#7d5630"/><path d="M293.6 132.2L287.3 135.8L287.3 123.4L293.6 119.7Z" fill="#7d5630"/><path d="M199.4 186.5L193.2 190.2L193.2 177.7L199.4 174.1Z" fill="#7d5630"/><path d="M293.6 107.3L287.3 110.9L287.3 98.5L293.6 94.9Z" fill="#7d5630"/><path d="M199.4 161.7L193.2 165.3L193.2 152.9L199.4 149.2Z" fill="#7d5630"/><path d="M274.8 185.5L262.2 192.8L262.2 185.5L274.8 178.2Z" fill="#7d5630"/><path d="M249.7 200.0L237.1 207.2L237.1 200.0L249.7 192.8Z" fill="#7d5630"/><path d="M224.5 214.5L212.0 221.8L212.0 214.5L224.5 207.2Z" fill="#7d5630"/><path d="M356.4 181.9L482.0 254.4L482.0 167.4L356.4 94.9Z" fill="#d9b27c"/><path d="M356.4 94.9L482.0 167.4L488.2 163.8L362.7 91.2Z" fill="#ecd0a0"/><path d="M356.4 169.4L362.7 173.1L362.7 160.6L356.4 157.0Z" fill="#7d5630"/><path d="M475.7 238.3L482.0 241.9L482.0 229.5L475.7 225.9Z" fill="#7d5630"/><path d="M356.4 144.6L362.7 148.2L362.7 135.8L356.4 132.2Z" fill="#7d5630"/><path d="M475.7 213.5L482.0 217.1L482.0 204.7L475.7 201.0Z" fill="#7d5630"/><path d="M356.4 119.7L362.7 123.4L362.7 110.9L356.4 107.3Z" fill="#7d5630"/><path d="M475.7 188.6L482.0 192.2L482.0 179.8L475.7 176.2Z" fill="#7d5630"/><path d="M372.7 184.1L385.3 191.3L385.3 184.1L372.7 176.8Z" fill="#7d5630"/><path d="M397.8 198.6L410.4 205.8L410.4 198.6L397.8 191.3Z" fill="#7d5630"/><path d="M422.9 213.1L435.5 220.3L435.5 213.1L422.9 205.8Z" fill="#7d5630"/><path d="M448.1 227.6L460.6 234.8L460.6 227.6L448.1 220.3Z" fill="#7d5630"/><path d="M237.1 266.7L350.1 331.9L350.1 324.7L237.1 259.4Z" fill="#d9b27c"/><path d="M438.0 281.2L350.1 331.9L350.1 324.7L438.0 273.9Z" fill="#c2965c"/><path d="M325.0 208.7L438.0 273.9L350.1 324.7L237.1 259.4Z" fill="#ecd0a0"/><path d="M240.9 276.1L253.4 283.4L253.4 276.1L240.9 268.9Z" fill="#d9b27c"/><path d="M259.7 279.8L253.4 283.4L253.4 276.1L259.7 272.5Z" fill="#c2965c"/><path d="M247.1 265.2L259.7 272.5L253.4 276.1L240.9 268.9Z" fill="#ecd0a0"/><path d="M266.0 290.6L278.5 297.9L278.5 290.6L266.0 283.4Z" fill="#d9b27c"/><path d="M284.8 294.2L278.5 297.9L278.5 290.6L284.8 287.0Z" fill="#c2965c"/><path d="M272.3 279.8L284.8 287.0L278.5 290.6L266.0 283.4Z" fill="#ecd0a0"/><path d="M291.1 305.1L303.7 312.4L303.7 305.1L291.1 297.9Z" fill="#d9b27c"/><path d="M309.9 308.8L303.7 312.4L303.7 305.1L309.9 301.5Z" fill="#c2965c"/><path d="M297.4 294.2L309.9 301.5L303.7 305.1L291.1 297.9Z" fill="#ecd0a0"/><path d="M316.2 319.6L328.8 326.9L328.8 319.6L316.2 312.4Z" fill="#d9b27c"/><path d="M335.0 323.2L328.8 326.9L328.8 319.6L335.0 316.0Z" fill="#c2965c"/><path d="M322.5 308.8L335.0 316.0L328.8 319.6L316.2 312.4Z" fill="#ecd0a0"/><path d="M412.9 295.7L419.2 299.3L419.2 292.1L412.9 288.4Z" fill="#d9b27c"/><path d="M431.7 292.1L419.2 299.3L419.2 292.1L431.7 284.8Z" fill="#c2965c"/><path d="M425.5 281.2L431.7 284.8L419.2 292.1L412.9 288.4Z" fill="#ecd0a0"/><path d="M387.8 310.2L394.1 313.8L394.1 306.6L387.8 302.9Z" fill="#d9b27c"/><path d="M406.6 306.6L394.1 313.8L394.1 306.6L406.6 299.3Z" fill="#c2965c"/><path d="M400.3 295.7L406.6 299.3L394.1 306.6L387.8 302.9Z" fill="#ecd0a0"/><path d="M362.7 324.7L368.9 328.3L368.9 321.1L362.7 317.4Z" fill="#d9b27c"/><path d="M381.5 321.1L368.9 328.3L368.9 321.1L381.5 313.8Z" fill="#c2965c"/><path d="M375.2 310.2L381.5 313.8L368.9 321.1L362.7 317.4Z" fill="#ecd0a0"/><path d="M166.8 311.7L292.4 384.2L292.4 297.2L166.8 224.7Z" fill="#d9b27c"/><path d="M166.8 224.7L292.4 297.2L298.6 293.5L173.1 221.0Z" fill="#ecd0a0"/><path d="M166.8 299.2L173.1 302.8L173.1 290.4L166.8 286.8Z" fill="#7d5630"/><path d="M286.1 368.1L292.4 371.7L292.4 359.3L286.1 355.7Z" fill="#7d5630"/><path d="M166.8 274.4L173.1 278.0L173.1 265.6L166.8 261.9Z" fill="#7d5630"/><path d="M286.1 343.2L292.4 346.9L292.4 334.4L286.1 330.8Z" fill="#7d5630"/><path d="M166.8 249.5L173.1 253.1L173.1 240.7L166.8 237.1Z" fill="#7d5630"/><path d="M286.1 318.4L292.4 322.0L292.4 309.6L286.1 306.0Z" fill="#7d5630"/><path d="M183.1 313.8L195.7 321.1L195.7 313.8L183.1 306.6Z" fill="#7d5630"/><path d="M208.2 328.3L220.8 335.6L220.8 328.3L208.2 321.1Z" fill="#7d5630"/><path d="M233.3 342.8L245.9 350.1L245.9 342.8L233.3 335.6Z" fill="#7d5630"/><path d="M258.4 357.3L271.0 364.6L271.0 357.3L258.4 350.1Z" fill="#7d5630"/><path d="M508.3 326.2L407.9 384.2L407.9 297.2L508.3 239.2Z" fill="#c2965c"/><path d="M508.3 239.2L407.9 297.2L401.6 293.5L502.1 235.5Z" fill="#ecd0a0"/><path d="M508.3 326.2L502.1 329.8L502.1 317.3L508.3 313.7Z" fill="#7d5630"/><path d="M414.2 380.5L407.9 384.2L407.9 371.7L414.2 368.1Z" fill="#7d5630"/><path d="M508.3 301.3L502.1 304.9L502.1 292.5L508.3 288.9Z" fill="#7d5630"/><path d="M414.2 355.7L407.9 359.3L407.9 346.9L414.2 343.2Z" fill="#7d5630"/><path d="M508.3 276.4L502.1 280.1L502.1 267.6L508.3 264.0Z" fill="#7d5630"/><path d="M414.2 330.8L407.9 334.4L407.9 322.0L414.2 318.4Z" fill="#7d5630"/><path d="M508.3 251.6L502.1 255.2L502.1 242.8L508.3 239.2Z" fill="#7d5630"/><path d="M414.2 306.0L407.9 309.6L407.9 297.2L414.2 293.5Z" fill="#7d5630"/><path d="M489.5 329.8L476.9 337.0L476.9 329.8L489.5 322.5Z" fill="#7d5630"/><path d="M464.4 344.3L451.8 351.5L451.8 344.3L464.4 337.0Z" fill="#7d5630"/><path d="M439.3 358.8L426.7 366.0L426.7 358.8L439.3 351.5Z" fill="#7d5630"/><path d="M237.1 121.7L350.1 187.0L350.1 179.7L237.1 114.5Z" fill="#d9b27c"/><path d="M438.0 136.2L350.1 187.0L350.1 179.7L438.0 129.0Z" fill="#c2965c"/><path d="M325.0 63.7L438.0 129.0L350.1 179.7L237.1 114.5Z" fill="#ecd0a0"/><path d="M224.5 89.8L350.1 162.3L350.1 155.1L224.5 82.6Z" fill="#f26419"/><path d="M450.6 104.3L350.1 162.3L350.1 155.1L450.6 97.1Z" fill="#cf4f0e"/><path d="M325.0 24.6L450.6 97.1L350.1 155.1L224.5 82.6Z" fill="#f7864a"/></g><text x="470" y="66">Lid top</text><text x="470" y="90" class="m">same size as the box</text><path d="M464 62L396 70" class="ld"/><text x="22" y="92">Lid bottom</text><text x="22" y="116" class="m">fits inside</text><path d="M122 88L246 116" class="ld"/><text x="22" y="440">Walls</text><text x="22" y="464" class="m">slots near the bottom</text><path d="M70 420L196 268" class="ld"/><text x="324" y="450" text-anchor="middle">Floor</text><text x="324" y="474" text-anchor="middle" class="m">tabs go into the slots</text><path d="M326 428L326 300" class="ld"/></svg><figcaption>The floor goes in the middle, and its tabs poke through the slots in the walls. The lid is two pieces glued together.</figcaption></figure>
+      <ol class="steps">
+        <li><div><h3>Do a dry run</h3><p>Build the whole thing with no glue. Figure out which faces look best and turn those outward.</p></div></li>
+        <li><div><h3>Sand the faces</h3><p>A light pass takes off smoke marks. Leave the fingers alone, or you’ll loosen the fit you just worked for.</p></div></li>
+        <li><div><h3>Glue the floor to one wall</h3><p>Use a tiny bit of wood glue on the fingers. A little goes a long way, and extra just squeezes out and shows.</p></div></li>
+        <li><div><h3>Add the other walls</h3><p>Work your way around before the glue grabs. Wrap masking tape around the box to hold it tight.</p></div></li>
+        <li><div><h3>Check that it’s square</h3><p>Measure corner to corner across the top, both ways. If the two numbers match, it’s square. If not, give the longer way a gentle squeeze.</p></div></li>
+        <li><div><h3>Make the lid</h3><p>Center the smaller piece on the bigger one, glue it, and set something heavy on top. Try it on the box before the glue dries so you can nudge it.</p></div></li>
+      </ol>
+      <p>Wipe up extra glue with a damp cloth right away, then let it dry for as long as the bottle says.</p>
+    </section>
+
+    <section id="next">
+      <h2>Make it your own</h2>
+      <ul>
+        <li><b>Engrave the lid.</b> A name, a logo or a pattern makes it a gift.</li>
+        <li><b>Change the size.</b> New numbers, same thickness and burn. If you’re using the same sheet, you don’t need to test again.</li>
+        <li><b>Try acrylic.</b> It cracks if you force it, so use a smaller burn for a looser fit, and glue made for acrylic in a room with good airflow. Clear acrylic needs a CO₂ laser.</li>
+        <li><b>Add dividers or a hinge.</b> Boxes.py has loads of other designs, like trays, drawers and hinged boxes.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Quick answers</h2>
+      <h3>Do I have to glue it?</h3>
+      <p>Not if the fit is snug and it’s just holding light stuff. Glue it if it’s going to be carried around or opened a lot.</p>
+      <h3>Can I do this on a small diode laser?</h3>
+      <p>Usually, yes. Thin plywood is something most of them can handle, though it may take a few slow passes. Check what thickness your machine is rated for, and that the parts fit on the bed.</p>
+      <h3>How do I get rid of burn marks?</h3>
+      <p>Put paper masking tape over the wood before you cut and peel it off after. Use paper tape only, never vinyl. Air assist helps too.</p>
+      <h3>Why do my fingers stick out a little?</h3>
+      <p>The thickness you typed in was more than your sheet really is. You can sand them flush this time, then fix the number for the next one.</p>
+      <h3>Can I sell boxes I make this way?</h3>
+      <p>Boxes.py is open source, but check the notes on its site and on any artwork you engrave before you sell anything.</p>
+    </section>
+
+    <div class="next">
+      <a href="../tools/kerf-test.html"><small>Tool</small><span>Make a kerf test file</span></a>
+      <a href="laser-cutting-materials.html"><small>Guide</small><span>What’s safe to laser cut</span></a>
+    </div>
+  </article>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../tools/kerf-test.html"><div class="art" data-art="comb" data-bg="#8fb4cc"></div><h3>Laser kerf test maker</h3><p>Type in your sheet thickness, download a test piece that’s ready to cut, and find out how much your laser burns away.</p><div class="meta"><span><b>Laser cutting</b> | Tool</span><span>Free SVG download</span></div></a>
+      <a class="card" href="../guides/laser-kerf.html"><div class="art" data-art="laser" data-bg="#262624"></div><h3>Laser cutter kerf, explained</h3><p>Wobbly joints? Parts a hair too small? Blame kerf. Here’s how to measure it in five minutes and fix it for good.</p><div class="meta"><span><b>Laser cutting</b> | Technique</span><span>Dec 14, 2026</span></div></a>
+      <a class="card" href="../guides/laser-cutting-materials.html"><div class="art" data-art="sorted" data-bg="#b9c6ae"></div><h3>What’s safe to laser cut (and what’s not)</h3><p>Wood and acrylic, yes. PVC and vinyl, never. Here’s the full list, plus how to figure out what that mystery sheet is made of.</p><div class="meta"><span><b>Laser cutting</b> | Safety</span><span>Dec 21, 2026</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261221d"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>
