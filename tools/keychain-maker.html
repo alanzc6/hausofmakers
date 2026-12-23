@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser cut keychain maker: free SVG for any name · Haus of Makers</title>
+<meta name="description" content="Free laser cut keychain maker. Type a name, pick a font, set the border and hole, then download an SVG that’s ready to cut. No sign-up, and you can sell them.">
+<link rel="canonical" href="https://hausofmakers.com/tools/keychain-maker.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="Laser cut keychain maker">
+<meta property="og:description" content="Free laser cut keychain maker. Type a name, pick a font, set the border and hole, then download an SVG that’s ready to cut. No sign-up, and you can sell them.">
+<meta property="og:url" content="https://hausofmakers.com/tools/keychain-maker.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/keychain-maker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Laser cut keychain maker">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Laser cut keychain maker", "description": "Free laser cut keychain maker. Type a name, pick a font, set the border and hole, then download an SVG that’s ready to cut. No sign-up, and you can sell them.", "url": "https://hausofmakers.com/tools/keychain-maker.html", "image": "https://hausofmakers.com/img/og/keychain-maker.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hausofmakers.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Laser cut keychain maker", "item": "https://hausofmakers.com/tools/keychain-maker.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lobster&family=Courgette&family=Chewy&family=Fredoka:wght@600&family=Baloo+2:wght@700&family=Titan+One&family=Lilita+One&family=Bangers&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261223a">
+<script src="../js/site.js?v=20261223a" defer></script>
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
+.tool>form{padding-left:0}
+.tool>.out{border-left:1px solid var(--rule);padding-right:0}
+@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.tool>form,.tool>.out{padding-inline:0}.tool>.out{border-left:0;border-top:1px solid var(--rule);padding-top:20px}}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:16px 0 8px}
+legend{font:24px/1.1 var(--d);text-transform:uppercase;padding:0 0 10px;float:left;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;clear:both}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;text-transform:uppercase;color:var(--mute)}
+label.f input,label.f select{font:16px var(--s);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:10px 10px;min-height:44px;width:100%;text-transform:none}
+label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.unit{position:relative}.unit input{padding-right:3.2em}.unit span{position:absolute;right:10px;top:50%;translate:0 -50%;font-size:14px;color:var(--mute);text-transform:none;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;clear:both}
+.seg{display:flex;border:1px solid var(--rule);margin-bottom:12px;clear:both;width:max-content;max-width:100%}
+.seg button{font:500 13px var(--s);text-transform:uppercase;border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.est{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px;padding:12px;background:var(--paper);border:1px dashed var(--hair)}
+.est label.f{flex:1 1 180px}
+.out{position:relative}
+.stick{position:sticky;top:16px}
+.out h2{font-size:24px;text-transform:uppercase;padding:16px 0 10px;border-top:1px solid var(--rule)}
+.total{font:clamp(56px,7vw,88px)/1 var(--d);color:var(--acc);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.sub{font:italic 500 20px/1.3 var(--i);color:var(--mute);margin:0 0 18px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);margin-bottom:18px}
+.kv div{padding:10px 10px 10px 0}.kv div+div{border-left:1px solid var(--hair);padding-left:12px}
+.kv small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.kv b{font:24px/1.2 var(--d);font-weight:400;font-variant-numeric:tabular-nums}
+.bars{list-style:none;margin:0 0 18px;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.bars li span:last-of-type{font-variant-numeric:tabular-nums;font-weight:500}
+.bars i{grid-column:1/-1;height:8px;background:var(--hair);display:block}
+.bars i b{display:block;height:100%;background:var(--ink)}
+.bars li:first-child i b{background:var(--acc)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.msg{font-size:13px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:8px}
+.how>div{padding:18px 20px 18px 0}
+.how h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.how p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.pv{background:var(--paper);border:1px solid var(--rule);padding:14px;margin:4px 0 8px}
+.pv svg{display:block;width:100%;height:auto;max-height:300px}.pv path{vector-effect:non-scaling-stroke;stroke-width:1.5px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.res{border:1px solid var(--rule);background:var(--paper);padding:16px 18px;margin-top:14px;clear:both}
+.res p{margin:0 0 8px;font-size:17px}.res p:last-child{margin:0}.res .big{font:44px/1 var(--d);color:var(--acc);margin:0 0 8px}
+.how{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.tool>form{display:contents}.tool>.out{order:1;border-top:0;padding-top:0}.tool fieldset:last-of-type{order:2}}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));clear:both;border-top:1px solid var(--hair);border-left:1px solid var(--hair);margin-bottom:4px}
+.fonts button{border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:none;color:var(--ink);min-height:54px;padding:6px 4px;font-size:19px;line-height:1.2;cursor:pointer;overflow:hidden;white-space:nowrap}
+.fonts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fonts button:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+label.r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;text-transform:uppercase;color:var(--mute);clear:both}
+label.r output{color:var(--ink);font-size:15px;text-transform:none;font-variant-numeric:tabular-nums}
+label.r input{grid-column:1/-1;width:100%;min-height:32px;margin:0;accent-color:var(--acc)}
+.row:has(.r){grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.row+.row,.seg+.row{margin-top:12px}
+.warnmsg{border-left:3px solid var(--acc);background:var(--paper);padding:10px 14px;margin:0 0 14px;font-size:16px}
+[hidden]{display:none!important}
+.pv svg{max-height:340px}
+@media(max-width:820px){.tool fieldset:last-of-type,.tool fieldset{order:2}.tool fieldset:first-of-type{order:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../index.html#tools" aria-current="page">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="phead">
+    <div class="meta"><span><b>Laser cutting</b> | Tool</span><span>Free SVG download</span></div>
+    <h1>Laser cut keychain maker</h1>
+    <p class="dek">Type a name, pick a font, and download a keychain that’s ready to cut. It’s free, and you can sell what you make.</p>
+  </header>
+
+  <section class="tool">
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>1. Your words</legend>
+        <div class="row">
+          <label class="f">Name or word<input id="t1" type="text" maxlength="20" value="Haus" autocomplete="off" spellcheck="false"></label>
+          <label class="f">Second line (optional)<input id="t2" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Pick a font</legend>
+        <div class="fonts" role="group" aria-label="Font"><button type="button" data-f="Pacifico" aria-pressed="true" style="font-family:'Pacifico';font-weight:400">Pacifico</button><button type="button" data-f="Lobster" aria-pressed="false" style="font-family:'Lobster';font-weight:400">Lobster</button><button type="button" data-f="Courgette" aria-pressed="false" style="font-family:'Courgette';font-weight:400">Courgette</button><button type="button" data-f="Chewy" aria-pressed="false" style="font-family:'Chewy';font-weight:400">Chewy</button><button type="button" data-f="Fredoka" aria-pressed="false" style="font-family:'Fredoka';font-weight:600">Fredoka</button><button type="button" data-f="Baloo 2" aria-pressed="false" style="font-family:'Baloo 2';font-weight:700">Baloo 2</button><button type="button" data-f="Titan One" aria-pressed="false" style="font-family:'Titan One';font-weight:400">Titan One</button><button type="button" data-f="Lilita One" aria-pressed="false" style="font-family:'Lilita One';font-weight:400">Lilita One</button><button type="button" data-f="Bangers" aria-pressed="false" style="font-family:'Bangers';font-weight:400">Bangers</button><button type="button" data-f="Permanent Marker" aria-pressed="false" style="font-family:'Permanent Marker';font-weight:400">Marker</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Size and shape</legend>
+        <div class="seg" role="group" aria-label="Units"><button type="button" id="uMm" aria-pressed="true">Millimeters</button><button type="button" id="uIn" aria-pressed="false">Inches</button></div>
+        <div class="row">
+          <label class="r">Capital letter height<output id="szO"></output><input id="sz" type="range" min="6" max="30" step="0.5" value="13"></label>
+          <label class="r">Border around the letters<output id="bdO"></output><input id="bd" type="range" min="1.5" max="8" step="0.25" value="3"></label>
+          <label class="r">Space between letters<output id="lsO"></output><input id="ls" type="range" min="-1.5" max="4" step="0.1" value="0"></label>
+          <label class="r">Smoother edge<output id="smO"></output><input id="sm" type="range" min="0" max="6" step="0.25" value="2"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>4. The hole</legend>
+        <div class="seg" role="group" aria-label="Hole position"><button type="button" id="hL" aria-pressed="true">Left</button><button type="button" id="hT" aria-pressed="false">Top</button><button type="button" id="hR" aria-pressed="false">Right</button><button type="button" id="hN" aria-pressed="false">No hole</button></div>
+        <div class="row" id="hO">
+          <label class="r">Hole size<output id="hdO"></output><input id="hd" type="range" min="2" max="8" step="0.25" value="4"></label>
+          <label class="r">Slide it along the edge<output id="hpO"></output><input id="hp" type="range" min="0" max="100" step="1" value="50"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>5. The letters</legend>
+        <div class="seg" role="group" aria-label="Letter style"><button type="button" id="mE" aria-pressed="true">Engrave them</button><button type="button" id="mC" aria-pressed="false">Cut and glue on</button></div>
+        <p class="hint" id="mH"></p>
+      </fieldset>
+    </form>
+    <div class="out">
+      <div class="stick">
+        <h2>Your keychain</h2>
+        <div class="pv" id="pv"></div>
+        <p class="warnmsg" id="warn" role="status" hidden></p>
+        <div class="key"><span><i style="background:#f00"></i>Red: cut</span><span id="kB"><i style="background:#000"></i>Black: engrave</span></div>
+        <div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><small>Finished size</small><b id="kS">—</b></div><div><small>Hole</small><b id="kH">—</b></div>
+        </div>
+        <div class="acts"><button type="button" class="btn" id="dl">Download SVG</button><button type="button" class="btn" id="dl2" hidden>Download letters</button></div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="hint">What you type stays on your device. After you import the file, check that the size matches the one above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div><h3>Cutting it</h3><p>Set black to engrave and red to cut. Run the engraving first, then the hole, then the outline, so nothing moves before it’s done.</p></div>
+    <div><h3>What to use</h3><p>3 mm (1/8 inch) plywood or acrylic works great. Thinner sheets can snap at the hole. Never cut vinyl or PVC. If you’re not sure what a sheet is, leave it out.</p></div>
+    <div><h3>Picking a hole size</h3><p>4 mm fits most small rings and chains. If you already have the hardware, measure it and add about 1 mm so it moves freely.</p></div>
+    <div><h3>Two-color version</h3><p>Choose “Cut and glue on” to get two files. Cut the base from one color and the letters from another, then glue the letters on top.</p></div>
+    <div><h3>Did it come out in pieces?</h3><p>If letters are too far apart, the base splits. We’ll warn you when that happens. A thicker border or tighter letters will fix it.</p></div>
+    <div><h3>Can you sell them?</h3><p>Yes. The files you make here are yours, and the fonts have open licenses that allow it. Just don’t use names or logos that belong to somebody else.</p></div>
+  </section>
+
+  <aside class="heads" aria-label="Disclaimer"><b>Heads up</b><p>Lasers can start fires, hurt your eyes and skin, and make toxic smoke. Only cut materials you know are safe, follow your machine’s manual, and never leave it running alone. Test on scrap first. Keychains have small parts, so keep them away from little kids. You use this tool at your own risk, and we’re not responsible for injuries, damage or wasted material. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+  <div class="next" style="margin-top:28px">
+    <a href="../guides/laser-cutting-materials.html"><small>Guide</small><span>What’s safe to laser cut</span></a>
+    <a href="../guides/laser-cut-box.html"><small>Guide</small><span>Make a laser-cut box</span></a>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../tools/kerf-test.html"><div class="art" data-art="comb" data-bg="#8fb4cc"></div><h3>Laser kerf test maker</h3><p>Type in your sheet thickness, download a test piece that’s ready to cut, and find out how much your laser burns away.</p><div class="meta"><span><b>Laser cutting</b> | Tool</span><span>Free SVG download</span></div></a>
+      <a class="card" href="../guides/laser-cutting-materials.html"><div class="art" data-art="sorted" data-bg="#b9c6ae"></div><h3>What’s safe to laser cut (and what’s not)</h3><p>Wood and acrylic, yes. PVC and vinyl, never. Here’s the full list, plus how to figure out what that mystery sheet is made of.</p><div class="meta"><span><b>Laser cutting</b> | Safety</span><span>Dec 21, 2026</span></div></a>
+      <a class="card" href="../guides/laser-cut-box.html"><div class="art" data-art="box" data-bg="#cfd7d9"></div><h3>How to make a laser-cut box that fits together</h3><p>Seven pieces of plywood, a free box maker and one small test. Here’s how to get finger joints that fit on the first real try.</p><div class="meta"><span><b>Laser cutting</b> | Project</span><span>Dec 21, 2026</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+
+<script src="../js/art.js?v=20261223a"></script>
+<script>
+{
+const $=id=>document.getElementById(id),MM=25.4,WT={'Fredoka':600,'Baloo 2':700};
+let unit='mm',font='Pacifico',side='L',mode='E',file=null,run=0,timer;
+// Distance from every pixel to the shape, using its soft edges for sub-pixel accuracy.
+function edt1(f,n,d,v,z){
+  let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;
+  for(let q=1;q<n;q++){let s;do{const r=v[k];s=(f[q]-f[r]+q*q-r*r)/(q-r)/2}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=1e20}
+  for(let q=0,j=0;q<n;q++){while(z[j+1]<q)j++;const r=v[j];d[q]=f[r]+(q-r)*(q-r)}
+}
+function dist(a,W,H){
+  const g=new Float64Array(W*H),n=Math.max(W,H),f=new Float64Array(n),d=new Float64Array(n),v=new Uint32Array(n),z=new Float64Array(n+1);
+  for(let i=0;i<g.length;i++){const x=a[i];g[i]=x>=1?0:x<=0?1e12:Math.max(0,.5-x)**2}
+  for(let x=0;x<W;x++){for(let y=0;y<H;y++)f[y]=g[y*W+x];edt1(f,H,d,v,z);for(let y=0;y<H;y++)g[y*W+x]=d[y]}
+  for(let y=0;y<H;y++){for(let x=0;x<W;x++)f[x]=g[y*W+x];edt1(f,W,d,v,z);for(let x=0;x<W;x++)g[y*W+x]=Math.sqrt(d[x])}
+  return g;
+}
+// Trace the line where the grid crosses zero (marching squares). Returns closed loops in pixels.
+function trace(g,W,H){
+  const next=new Map(),N=W*H;
+  const T=[[],[[3,2]],[[2,1]],[[3,1]],[[1,0]],[[1,0],[3,2]],[[2,0]],[[3,0]],[[0,3]],[[0,2]],[[0,3],[2,1]],[[0,1]],[[1,3]],[[1,2]],[[2,3]],[]];
+  for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){
+    const i=y*W+x,c=(g[i]>0?8:0)|(g[i+1]>0?4:0)|(g[i+W+1]>0?2:0)|(g[i+W]>0?1:0);
+    if(!c||c===15)continue;
+    const e=[i,N+i+1,i+W,N+i];
+    for(const [a,b] of T[c])next.set(e[a],e[b]);
+  }
+  const pt=e=>{const v=e>=N,i=v?e-N:e,j=v?i+W:i+1,t=g[i]/(g[i]-g[j]),x=i%W,y=(i/W)|0;return v?[x,y+t]:[x+t,y]};
+  const out=[];
+  while(next.size){const s=next.keys().next().value;let e=s;const L=[];do{L.push(pt(e));const m=next.get(e);next.delete(e);e=m}while(e!==s&&e!==undefined);if(L.length>3)out.push(L)}
+  return out;
+}
+const area=L=>{let a=0;for(let i=0,j=L.length-1;i<L.length;j=i++)a+=L[j][0]*L[i][1]-L[i][0]*L[j][1];return a/2};
+// Drop points that don't change the shape.
+function slim(L,tol){
+  const keep=new Uint8Array(L.length+1),P=[...L,L[0]],st=[[0,L.length>>1],[L.length>>1,L.length]];keep[0]=keep[L.length>>1]=keep[L.length]=1;
+  while(st.length){const [a,b]=st.pop(),[x,y]=P[a],dx=P[b][0]-x,dy=P[b][1]-y,l=Math.hypot(dx,dy);let m=0,k=0;
+    for(let i=a+1;i<b;i++){const d=l?Math.abs(dy*(P[i][0]-x)-dx*(P[i][1]-y))/l:Math.hypot(P[i][0]-x,P[i][1]-y);if(d>m){m=d;k=i}}
+    if(m>tol){keep[k]=1;st.push([a,k],[k,b])}}
+  return L.filter((_,i)=>keep[i]);
+}
+const val=()=>({t:[$('t1').value.trim(),$('t2').value.trim()].filter(Boolean),sz:+$('sz').value,bd:+$('bd').value,ls:+$('ls').value,sm:+$('sm').value,hd:+$('hd').value,hp:+$('hp').value/100});
+function build(o){
+  const F=px=>`${WT[font]||400} ${px}px "${font}", sans-serif`,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  x.font=F(200);const capH=x.measureText('H').actualBoundingBoxAscent/200,em=o.sz/capH;
+  // Lay out each line in mm.
+  const lines=o.t.map(t=>{const ch=Array.from(t),m=x.measureText(t),k=em/200;
+    const pos=o.ls?ch.map((_,i)=>x.measureText(ch.slice(0,i).join('')).width*k+i*o.ls):null,extra=o.ls*(ch.length-1);
+    return {t,ch,pos,l:-m.actualBoundingBoxLeft*k,r:m.actualBoundingBoxRight*k+extra,a:m.actualBoundingBoxAscent*k,d:m.actualBoundingBoxDescent*k}});
+  let base=0;lines.forEach((L,i)=>{if(i)base+=Math.max(lines[i-1].d+L.a+o.sz*.12,o.sz*1.1);L.y=base});
+  const wd=Math.max(...lines.map(L=>L.r-L.l)),top=lines[0].a,ht=top+base+lines.at(-1).d,R=o.hd/2+2.5;
+  const m=Math.max(o.bd,side==='N'?0:o.hd+4)+o.sm+2,Wm=wd+2*m,Hm=ht+2*m;
+  if(!(wd>0&&ht>0))return {err:'That font can’t draw those characters. Try different text.'};
+  if(wd>300)return {err:'That’s over 300 mm (12 inches) long. Use smaller letters or fewer of them.'};
+  const s=Math.min(20,Math.sqrt(2.2e6/(Wm*Hm))),W=Math.ceil(Wm*s),H=Math.ceil(Hm*s);
+  c.width=W;c.height=H;x.font=F(em*s);x.fillStyle='#000';
+  for(const L of lines){const x0=m+(wd-(L.r-L.l))/2-L.l,y=(m+top+L.y)*s;if(L.pos)L.ch.forEach((h,i)=>x.fillText(h,(x0+L.pos[i])*s,y));else x.fillText(L.t,x0*s,y)}
+  const px=x.getImageData(0,0,W,H).data,a=new Float32Array(W*H);let ink=0;for(let i=0;i<a.length;i++){a[i]=px[i*4+3]/255;ink+=a[i]}
+  if(!ink)return {err:'Type a name or word to get started.'};
+  const D=dist(a,W,H),b=o.bd*s;let hole=null;
+  if(side!=='N'){
+    // Slide the hole in from the side until it is just clear of the letters.
+    const clear=(o.hd/2+1.2)*s,v=side==='T',n=v?H:W,span=v?wd:ht,hit=q=>{for(let i=0;i<n;i++){const p=side==='R'?W-1-i:i;if((v?D[p*W+q]:D[q*W+p])<=clear)return p}return -1};
+    const q0=Math.round((m+span*o.hp)*s);let q=q0,p=-1;
+    for(let k=0;k<(v?W:H)&&p<0;k++)for(const t of [q0-k,q0+k])if(t>=0&&t<(v?W:H)&&(p=hit(t))>=0){q=t;break}
+    hole=v?[q,p]:[p,q];
+  }
+  const g=new Float64Array(W*H),rr=R*s;
+  for(let y=0,i=0;y<H;y++)for(let X=0;X<W;X++,i++){let e=b-D[i];if(hole)e=Math.max(e,rr-Math.hypot(X-hole[0],y-hole[1]));g[i]=e}
+  let edge=g;
+  if(o.sm){const k=o.sm*s,inv=new Float32Array(W*H);for(let i=0;i<g.length;i++)inv[i]=Math.min(1,Math.max(0,.5-(g[i]+k)));const E=dist(inv,W,H);edge=new Float64Array(W*H);for(let i=0;i<g.length;i++)edge[i]=Math.max(E[i]-k,g[i])}
+  const big=1.5*s*s,all=trace(edge,W,H),sg=Math.sign(area(all.reduce((p,q)=>Math.abs(area(q))>Math.abs(area(p))?q:p)));
+  const outer=all.filter(L=>Math.sign(area(L))===sg&&Math.abs(area(L))>big).map(L=>slim(L,.012*s));
+  const tg=new Float64Array(W*H);for(let i=0;i<tg.length;i++)tg[i]=a[i]-.5;
+  const let_=trace(tg,W,H).filter(L=>Math.abs(area(L))>.03*s*s).map(L=>slim(L,.008*s));
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const L of outer)for(const [X,Y] of L){x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
+  const f=v=>+v.toFixed(3),P=(Ls,ox,oy)=>Ls.map(L=>'M'+L.map(([X,Y])=>`${f((X-ox)/s)} ${f((Y-oy)/s)}`).join('L')+'Z').join('');
+  let lx=1e9,ly=1e9,lX=-1e9,lY=-1e9;for(const L of let_)for(const [X,Y] of L){lx=Math.min(lx,X);lX=Math.max(lX,X);ly=Math.min(ly,Y);lY=Math.max(lY,Y)}
+  return {w:(x1-x0)/s,h:(y1-y0)/s,lw:(lX-lx)/s,lh:(lY-ly)/s,n:outer.length,cut:P(outer,x0,y0),ink:P(let_,x0,y0),loose:P(let_,lx,ly),hole:hole&&[f((hole[0]-x0)/s),f((hole[1]-y0)/s),f(o.hd/2)]};
+}
+const wrap=(w,h,b)=>{const p=1,W=+(w+2*p).toFixed(3),H=+(h+2*p).toFixed(3);return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="${-p} ${-p} ${W} ${H}">${b}</svg>`};
+const RED='fill="none" stroke="#ff0000" stroke-width="0.1"';
+const ring=k=>k.hole?`<circle id="hole" cx="${k.hole[0]}" cy="${k.hole[1]}" r="${k.hole[2]}" ${RED}/>`:'';
+const baseSvg=k=>wrap(k.w,k.h,(mode==='E'?`<path id="engrave" d="${k.ink}" fill="#000000" fill-rule="evenodd"/>`:'')+ring(k)+`<path id="outline" d="${k.cut}" ${RED}/>`);
+const lettersSvg=k=>wrap(k.lw,k.lh,`<path id="letters" d="${k.loose}" ${RED}/>`);
+const len=v=>unit==='mm'?`${Math.round(v*100)/100} mm`:`${(v/MM).toFixed(2)} in`;
+const press=(ids,on)=>ids.forEach(i=>$(i).setAttribute('aria-pressed',i===on));
+async function draw(){
+  const id=++run,o=val();
+  for(const i of ['sz','bd','ls','hd'])$(i+'O').textContent=len(o[i]);
+  $('smO').textContent=o.sm?len(o.sm):'Off';$('hpO').textContent=Math.round(o.hp*100)+'%';
+  press(['uMm','uIn'],unit==='mm'?'uMm':'uIn');press(['hL','hT','hR','hN'],'h'+side);press(['mE','mC'],'m'+mode);
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===font));
+  $('hO').hidden=side==='N';$('kB').hidden=mode==='C';$('dl2').hidden=mode!=='C';
+  $('dl').textContent=mode==='C'?'Download base':'Download SVG';
+  $('mH').textContent=mode==='C'?'You’ll get two files: a plain base, and the letters to cut from another color.':'One file. The laser burns the letters into the surface, then cuts the shape out.';
+  let ok=true;try{ok=(await document.fonts.load(`${WT[font]||400} 40px "${font}"`,o.t.join('')||'a')).length>0}catch(e){ok=false}
+  if(id!==run)return;
+  const k=o.t.length?build(o):{err:'Type a name or word to get started.'},w=$('warn');
+  file=k.err?null:k;$('dl').disabled=$('dl2').disabled=!file;$('msg').textContent='';
+  if(k.err){w.textContent=k.err;w.hidden=false;$('pv').innerHTML='';$('kS').textContent=$('kH').textContent='—';return}
+  const z=v=>unit==='mm'?Math.round(v*10)/10:(v/MM).toFixed(2);
+  $('kS').textContent=`${z(k.w)} × ${z(k.h)} ${unit}`;$('kH').textContent=k.hole?len(o.hd):'None';
+  const top=mode==='C';
+  $('pv').innerHTML=`<svg role="img" aria-label="Preview of your keychain" viewBox="-2 -2 ${k.w+4} ${k.h+4}"><path d="${k.cut}${k.hole?`M${k.hole[0]-k.hole[2]} ${k.hole[1]}a${k.hole[2]} ${k.hole[2]} 0 1 0 ${2*k.hole[2]} 0a${k.hole[2]} ${k.hole[2]} 0 1 0 ${-2*k.hole[2]} 0Z`:''}" fill="#e6c795" fill-rule="evenodd" stroke="#f00"/><path d="${k.ink}" fill="${top?'#f26419':'#4a2c12'}" fill-rule="evenodd"${top?' stroke="#f00"':''}/></svg>`;
+  const tips=[];
+  if(k.n>1)tips.push(`This would come out in ${k.n} pieces. Make the border thicker or bring the letters closer together.`);
+  if(!ok)tips.push('That font didn’t load, so this is a backup font. Check your internet and refresh the page.');
+  if(o.bd<2)tips.push('A border this thin can snap. Try 2 mm (0.08 in) or more.');
+  w.textContent=tips.join(' ');w.hidden=!tips.length;
+}
+const soon=()=>{clearTimeout(timer);timer=setTimeout(draw,60)};
+['t1','t2','sz','bd','ls','sm','hd','hp'].forEach(i=>$(i).addEventListener('input',soon));
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{font=b.dataset.f;draw()});
+for(const p of 'LTRN')$('h'+p).onclick=()=>{side=p;draw()};
+for(const p of 'EC')$('m'+p).onclick=()=>{mode=p;draw()};
+$('uMm').onclick=()=>{unit='mm';draw()};$('uIn').onclick=()=>{unit='in';draw()};
+$('f').addEventListener('submit',e=>e.preventDefault());
+async function save(kind){
+  clearTimeout(timer);await draw();if(!file)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([kind==='letters'?lettersSvg(file):baseSvg(file)],{type:'image/svg+xml'}));
+  a.download=`keychain-${val().t.join('-').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'design'}${mode==='C'?'-'+kind:''}.svg`;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  $('msg').textContent='Downloaded. Check the size after you import it.';
+}
+$('dl').onclick=()=>save('base');$('dl2').onclick=()=>save('letters');
+draw();
+}
+</script>
+</body>
+</html>
