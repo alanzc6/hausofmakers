@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lobster&family=Courgette&family=Chewy&family=Fredoka:wght@600&family=Baloo+2:wght@700&family=Titan+One&family=Lilita+One&family=Bangers&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261223a">
-<script src="../js/site.js?v=20261223a" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261223b">
+<script src="../js/site.js?v=20261223b" defer></script>
 <style>
 .tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
 .tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
@@ -176,12 +176,12 @@ label.r input{grid-column:1/-1;width:100%;min-height:32px;margin:0;accent-color:
 
   <div class="next" style="margin-top:28px">
     <a href="../guides/laser-cutting-materials.html"><small>Guide</small><span>What’s safe to laser cut</span></a>
-    <a href="../guides/laser-cut-box.html"><small>Guide</small><span>Make a laser-cut box</span></a>
+    <a href="../tools/name-puzzle.html"><small>Tool</small><span>Make a name puzzle</span></a>
   </div>
   <section class="related" aria-labelledby="relH">
     <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
     <div class="grid">
-      <a class="card" href="../tools/kerf-test.html"><div class="art" data-art="comb" data-bg="#8fb4cc"></div><h3>Laser kerf test maker</h3><p>Type in your sheet thickness, download a test piece that’s ready to cut, and find out how much your laser burns away.</p><div class="meta"><span><b>Laser cutting</b> | Tool</span><span>Free SVG download</span></div></a>
+      <a class="card" href="../tools/name-puzzle.html"><div class="art" data-art="puzzle" data-bg="#b9c6ae"></div><h3>Name puzzle maker</h3><p>Turn any name into a wooden puzzle with chunky letters that lift out of a tray. Type it in, pick a font, and download the files.</p><div class="meta"><span><b>Laser cutting</b> | Tool</span><span>Free SVG download</span></div></a>
       <a class="card" href="../guides/laser-cutting-materials.html"><div class="art" data-art="sorted" data-bg="#b9c6ae"></div><h3>What’s safe to laser cut (and what’s not)</h3><p>Wood and acrylic, yes. PVC and vinyl, never. Here’s the full list, plus how to figure out what that mystery sheet is made of.</p><div class="meta"><span><b>Laser cutting</b> | Safety</span><span>Dec 21, 2026</span></div></a>
       <a class="card" href="../guides/laser-cut-box.html"><div class="art" data-art="box" data-bg="#cfd7d9"></div><h3>How to make a laser-cut box that fits together</h3><p>Seven pieces of plywood, a free box maker and one small test. Here’s how to get finger joints that fit on the first real try.</p><div class="meta"><span><b>Laser cutting</b> | Project</span><span>Dec 21, 2026</span></div></a>
     </div>
@@ -202,48 +202,12 @@ label.r input{grid-column:1/-1;width:100%;min-height:32px;margin:0;accent-color:
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
 
-<script src="../js/art.js?v=20261223a"></script>
+<script src="../js/art.js?v=20261223b"></script>
+<script src="../js/shapes.js?v=20261223b"></script>
 <script>
 {
-const $=id=>document.getElementById(id),MM=25.4,WT={'Fredoka':600,'Baloo 2':700};
+const {dist,trace,area,slim}=HOM_SHAPES,$=id=>document.getElementById(id),MM=25.4,WT={'Fredoka':600,'Baloo 2':700};
 let unit='mm',font='Pacifico',side='L',mode='E',file=null,run=0,timer;
-// Distance from every pixel to the shape, using its soft edges for sub-pixel accuracy.
-function edt1(f,n,d,v,z){
-  let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;
-  for(let q=1;q<n;q++){let s;do{const r=v[k];s=(f[q]-f[r]+q*q-r*r)/(q-r)/2}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=1e20}
-  for(let q=0,j=0;q<n;q++){while(z[j+1]<q)j++;const r=v[j];d[q]=f[r]+(q-r)*(q-r)}
-}
-function dist(a,W,H){
-  const g=new Float64Array(W*H),n=Math.max(W,H),f=new Float64Array(n),d=new Float64Array(n),v=new Uint32Array(n),z=new Float64Array(n+1);
-  for(let i=0;i<g.length;i++){const x=a[i];g[i]=x>=1?0:x<=0?1e12:Math.max(0,.5-x)**2}
-  for(let x=0;x<W;x++){for(let y=0;y<H;y++)f[y]=g[y*W+x];edt1(f,H,d,v,z);for(let y=0;y<H;y++)g[y*W+x]=d[y]}
-  for(let y=0;y<H;y++){for(let x=0;x<W;x++)f[x]=g[y*W+x];edt1(f,W,d,v,z);for(let x=0;x<W;x++)g[y*W+x]=Math.sqrt(d[x])}
-  return g;
-}
-// Trace the line where the grid crosses zero (marching squares). Returns closed loops in pixels.
-function trace(g,W,H){
-  const next=new Map(),N=W*H;
-  const T=[[],[[3,2]],[[2,1]],[[3,1]],[[1,0]],[[1,0],[3,2]],[[2,0]],[[3,0]],[[0,3]],[[0,2]],[[0,3],[2,1]],[[0,1]],[[1,3]],[[1,2]],[[2,3]],[]];
-  for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){
-    const i=y*W+x,c=(g[i]>0?8:0)|(g[i+1]>0?4:0)|(g[i+W+1]>0?2:0)|(g[i+W]>0?1:0);
-    if(!c||c===15)continue;
-    const e=[i,N+i+1,i+W,N+i];
-    for(const [a,b] of T[c])next.set(e[a],e[b]);
-  }
-  const pt=e=>{const v=e>=N,i=v?e-N:e,j=v?i+W:i+1,t=g[i]/(g[i]-g[j]),x=i%W,y=(i/W)|0;return v?[x,y+t]:[x+t,y]};
-  const out=[];
-  while(next.size){const s=next.keys().next().value;let e=s;const L=[];do{L.push(pt(e));const m=next.get(e);next.delete(e);e=m}while(e!==s&&e!==undefined);if(L.length>3)out.push(L)}
-  return out;
-}
-const area=L=>{let a=0;for(let i=0,j=L.length-1;i<L.length;j=i++)a+=L[j][0]*L[i][1]-L[i][0]*L[j][1];return a/2};
-// Drop points that don't change the shape.
-function slim(L,tol){
-  const keep=new Uint8Array(L.length+1),P=[...L,L[0]],st=[[0,L.length>>1],[L.length>>1,L.length]];keep[0]=keep[L.length>>1]=keep[L.length]=1;
-  while(st.length){const [a,b]=st.pop(),[x,y]=P[a],dx=P[b][0]-x,dy=P[b][1]-y,l=Math.hypot(dx,dy);let m=0,k=0;
-    for(let i=a+1;i<b;i++){const d=l?Math.abs(dy*(P[i][0]-x)-dx*(P[i][1]-y))/l:Math.hypot(P[i][0]-x,P[i][1]-y);if(d>m){m=d;k=i}}
-    if(m>tol){keep[k]=1;st.push([a,k],[k,b])}}
-  return L.filter((_,i)=>keep[i]);
-}
 const val=()=>({t:[$('t1').value.trim(),$('t2').value.trim()].filter(Boolean),sz:+$('sz').value,bd:+$('bd').value,ls:+$('ls').value,sm:+$('sm').value,hd:+$('hd').value,hp:+$('hp').value/100});
 function build(o){
   const F=px=>`${WT[font]||400} ${px}px "${font}", sans-serif`,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
