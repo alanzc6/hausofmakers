@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earring maker: free SVG and STL files · Haus of Makers</title>
+<meta name="description" content="Free earring maker for laser cutters and 3D printers. Make dangles or studs in 16 shapes with patterns or initials, then download an SVG or STL.">
+<link rel="canonical" href="https://hausofmakers.com/tools/earring-maker.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="Earring maker">
+<meta property="og:description" content="Free earring maker for laser cutters and 3D printers. Make dangles or studs in 16 shapes with patterns or initials, then download an SVG or STL.">
+<meta property="og:url" content="https://hausofmakers.com/tools/earring-maker.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/earring-maker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Earring maker">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Earring maker", "description": "Free earring maker for laser cutters and 3D printers. Make dangles or studs in 16 shapes with patterns or initials, then download an SVG or STL.", "url": "https://hausofmakers.com/tools/earring-maker.html", "image": "https://hausofmakers.com/img/og/earring-maker.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hausofmakers.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Earring maker", "item": "https://hausofmakers.com/tools/earring-maker.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lobster&family=Courgette&family=Chewy&family=Fredoka:wght@600&family=Baloo+2:wght@700&family=Titan+One&family=Lilita+One&family=Bangers&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261225d">
+<script src="../js/site.js?v=20261225d" defer></script>
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
+.tool>form{padding-left:0}
+.tool>.out{border-left:1px solid var(--rule);padding-right:0}
+@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.tool>form,.tool>.out{padding-inline:0}.tool>.out{border-left:0;border-top:1px solid var(--rule);padding-top:20px}}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:16px 0 8px}
+legend{font:24px/1.1 var(--d);text-transform:uppercase;padding:0 0 10px;float:left;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;clear:both}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;text-transform:uppercase;color:var(--mute)}
+label.f input,label.f select{font:16px var(--s);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:10px 10px;min-height:44px;width:100%;text-transform:none}
+label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.unit{position:relative}.unit input{padding-right:3.2em}.unit span{position:absolute;right:10px;top:50%;translate:0 -50%;font-size:14px;color:var(--mute);text-transform:none;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;clear:both}
+.seg{display:flex;border:1px solid var(--rule);margin-bottom:12px;clear:both;width:max-content;max-width:100%}
+.seg button{font:500 13px var(--s);text-transform:uppercase;border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.est{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px;padding:12px;background:var(--paper);border:1px dashed var(--hair)}
+.est label.f{flex:1 1 180px}
+.out{position:relative}
+.stick{position:sticky;top:16px}
+.out h2{font-size:24px;text-transform:uppercase;padding:16px 0 10px;border-top:1px solid var(--rule)}
+.total{font:clamp(56px,7vw,88px)/1 var(--d);color:var(--acc);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.sub{font:italic 500 20px/1.3 var(--i);color:var(--mute);margin:0 0 18px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);margin-bottom:18px}
+.kv div{padding:10px 10px 10px 0}.kv div+div{border-left:1px solid var(--hair);padding-left:12px}
+.kv small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.kv b{font:24px/1.2 var(--d);font-weight:400;font-variant-numeric:tabular-nums}
+.bars{list-style:none;margin:0 0 18px;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.bars li span:last-of-type{font-variant-numeric:tabular-nums;font-weight:500}
+.bars i{grid-column:1/-1;height:8px;background:var(--hair);display:block}
+.bars i b{display:block;height:100%;background:var(--ink)}
+.bars li:first-child i b{background:var(--acc)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.msg{font-size:13px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:8px}
+.how>div{padding:18px 20px 18px 0}
+.how h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.how p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.pv{background:var(--paper);border:1px solid var(--rule);padding:14px;margin:4px 0 8px}
+.pv svg{display:block;width:100%;height:auto;max-height:300px}.pv path{vector-effect:non-scaling-stroke;stroke-width:1.5px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.res{border:1px solid var(--rule);background:var(--paper);padding:16px 18px;margin-top:14px;clear:both}
+.res p{margin:0 0 8px;font-size:17px}.res p:last-child{margin:0}.res .big{font:44px/1 var(--d);color:var(--acc);margin:0 0 8px}
+.how{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.tool>form{display:contents}.tool>.out{order:1;border-top:0;padding-top:0}.tool fieldset:last-of-type{order:2}}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));clear:both;border-top:1px solid var(--hair);border-left:1px solid var(--hair);margin-bottom:4px}
+.fonts button{border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:none;color:var(--ink);min-height:54px;padding:6px 4px;font-size:19px;line-height:1.2;cursor:pointer;overflow:hidden;white-space:nowrap}
+.fonts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fonts button:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+label.r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;text-transform:uppercase;color:var(--mute);clear:both}
+label.r output{color:var(--ink);font-size:15px;text-transform:none;font-variant-numeric:tabular-nums}
+label.r input{grid-column:1/-1;width:100%;min-height:32px;margin:0;accent-color:var(--acc)}
+.row:has(.r){grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.row+.row,.seg+.row{margin-top:12px}
+.warnmsg{border-left:3px solid var(--acc);background:var(--paper);padding:10px 14px;margin:0 0 14px;font-size:16px}
+[hidden]{display:none!important}
+.pv svg{max-height:340px}
+@media(max-width:820px){.tool fieldset:last-of-type,.tool fieldset{order:2}.tool fieldset:first-of-type{order:0}}
+.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;clear:both}.sw small{flex:0 0 100%;font-size:13px;text-transform:uppercase;color:var(--mute)}
+.sw button{width:36px;height:36px;border:1px solid var(--rule);cursor:pointer;padding:0}.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}.sw button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.swap{margin:0 0 16px;font-size:16px}.btn.alt{background:none;color:var(--ink);border:1px solid var(--ink)}
+.pages{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:15px}.pages button{font:18px var(--s);border:1px solid var(--rule);background:none;color:var(--ink);width:44px;min-height:40px;cursor:pointer}.pages button:disabled{opacity:.3;cursor:default}
+.shp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));clear:both;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.shp button{border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:500 13px var(--s);text-transform:uppercase;padding:12px 4px 10px;cursor:pointer}
+.shp svg{display:block;height:46px;margin:0 auto 8px;fill:currentColor}.shp button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.shp button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.seg.tri{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.seg.tri button{min-height:44px}.seg.tri button:nth-child(3n+1){border-left:0}.seg.tri button:nth-child(n+4){border-top:1px solid var(--rule)}.seg.mid{width:100%}.seg.mid button{flex:1;padding:0 6px;min-height:44px}.pv svg.wear{max-height:290px;margin-bottom:14px}.pv .wear path,.pv .wear circle{vector-effect:none;stroke-width:.8px}.pv .wear .ear{stroke-width:.2px}.pv .wear~svg path{stroke-width:.8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../make/" aria-current="page">Make</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="phead">
+    <div class="meta"><span><b>Laser cutting and 3D printing</b> | Maker</span><span>Free SVG and STL</span></div>
+    <h1>Earring maker</h1>
+    <p class="dek">Pick from 16 shapes and nine middles, and download a matching pair for your laser cutter or 3D printer. It’s free, and you can sell what you make.</p>
+  </header>
+
+  <section class="tool">
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>1. Pick a style and shape</legend>
+        <div class="seg mid" role="group" aria-label="Style"><button type="button" id="kD" aria-pressed="true">Dangle</button><button type="button" id="kT" aria-pressed="false">Two-piece</button><button type="button" id="kS" aria-pressed="false">Stud</button></div>
+        <div class="shp" role="group" aria-label="Shape"><button type="button" id="s-drop" aria-pressed="true"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="drop"/></svg>Teardrop</button><button type="button" id="s-circle" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="circle"/></svg>Circle</button><button type="button" id="s-arch" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="arch"/></svg>Arch</button><button type="button" id="s-leaf" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="leaf"/></svg>Leaf</button><button type="button" id="s-heart" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="heart"/></svg>Heart</button><button type="button" id="s-moon" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="moon"/></svg>Moon</button><button type="button" id="s-star" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="star"/></svg>Star</button><button type="button" id="s-flower" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="flower"/></svg>Flower</button><button type="button" id="s-hexagon" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="hexagon"/></svg>Hexagon</button><button type="button" id="s-diamond" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="diamond"/></svg>Diamond</button><button type="button" id="s-bar" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="bar"/></svg>Bar</button><button type="button" id="s-butterfly" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="butterfly"/></svg>Butterfly</button><button type="button" id="s-cat" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="cat"/></svg>Cat</button><button type="button" id="s-bolt" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="bolt"/></svg>Lightning</button><button type="button" id="s-cloud" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="cloud"/></svg>Cloud</button><button type="button" id="s-mushroom" aria-pressed="false"><svg viewBox="-70 -4 140 108" aria-hidden="true"><path data-s="mushroom"/></svg>Mushroom</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. What’s in the middle?</legend>
+        <div class="seg tri" role="group" aria-label="Middle"><button type="button" id="mO" aria-pressed="true">Open</button><button type="button" id="mS" aria-pressed="false">Solid</button><button type="button" id="mR" aria-pressed="false">Rays</button><button type="button" id="mT" aria-pressed="false">Stripes</button><button type="button" id="mE" aria-pressed="false">Rings</button><button type="button" id="mD" aria-pressed="false">Dots</button><button type="button" id="mH" aria-pressed="false">Hearts</button><button type="button" id="mX" aria-pressed="false">Honeycomb</button><button type="button" id="mL" aria-pressed="false">Initials</button></div>
+        <div class="row" id="fwL"><label class="r">Frame width<output id="fwO"></output><input id="fw" type="range" min="1.5" max="8" step="0.25" value="3.5"></label><label class="r" id="psL">Pattern size<output id="psO"></output><input id="ps" type="range" min="0.6" max="4" step="0.1" value="1.5"></label></div>
+        <div id="letters" hidden>
+          <div class="row"><label class="f">Left earring<input id="l1" type="text" maxlength="4" value="A" autocomplete="off" spellcheck="false"></label><label class="f">Right earring<input id="l2" type="text" maxlength="4" value="A" autocomplete="off" spellcheck="false"></label></div>
+          <div style="height:12px"></div>
+        <div class="fonts" role="group" aria-label="Font"><button type="button" data-f="Pacifico" aria-pressed="false" style="font-family:'Pacifico';font-weight:400">Pacifico</button><button type="button" data-f="Lobster" aria-pressed="true" style="font-family:'Lobster';font-weight:400">Lobster</button><button type="button" data-f="Courgette" aria-pressed="false" style="font-family:'Courgette';font-weight:400">Courgette</button><button type="button" data-f="Chewy" aria-pressed="false" style="font-family:'Chewy';font-weight:400">Chewy</button><button type="button" data-f="Fredoka" aria-pressed="false" style="font-family:'Fredoka';font-weight:600">Fredoka</button><button type="button" data-f="Baloo 2" aria-pressed="false" style="font-family:'Baloo 2';font-weight:700">Baloo 2</button><button type="button" data-f="Titan One" aria-pressed="false" style="font-family:'Titan One';font-weight:400">Titan One</button><button type="button" data-f="Lilita One" aria-pressed="false" style="font-family:'Lilita One';font-weight:400">Lilita One</button><button type="button" data-f="Bangers" aria-pressed="false" style="font-family:'Bangers';font-weight:400">Bangers</button><button type="button" data-f="Permanent Marker" aria-pressed="false" style="font-family:'Permanent Marker';font-weight:400">Marker</button></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Size and hole</legend>
+        <div class="seg" role="group" aria-label="Units"><button type="button" id="uMm" aria-pressed="true">Millimeters</button><button type="button" id="uIn" aria-pressed="false">Inches</button></div>
+        <div class="row">
+          <label class="r">Height<output id="hhO"></output><input id="hh" type="range" min="8" max="70" step="1" value="42"></label>
+          <label class="r" id="hdL">Hole for the hook or ring<output id="hdO"></output><input id="hd" type="range" min="1" max="3" step="0.1" value="2"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>4. How many?</legend>
+        <div class="row">
+          <label class="r">Pairs to laser cut<output id="npO"></output><input id="np" type="range" min="1" max="40" step="1" value="6"></label>
+          <label class="r">Thickness if you 3D print<output id="thO"></output><input id="th" type="range" min="1" max="4" step="0.2" value="2"></label>
+        </div>
+        <div class="sw" role="group" aria-label="Preview color"><small>Preview color</small><button type="button" data-a="#e6c795" aria-pressed="true" aria-label="Wood" title="Wood" style="background:#e6c795"></button><button type="button" data-a="#f4f1ea" aria-pressed="false" aria-label="White" title="White" style="background:#f4f1ea"></button><button type="button" data-a="#2b2b2b" aria-pressed="false" aria-label="Black" title="Black" style="background:#2b2b2b"></button><button type="button" data-a="#f26419" aria-pressed="false" aria-label="Orange" title="Orange" style="background:#f26419"></button><button type="button" data-a="#f2c230" aria-pressed="false" aria-label="Yellow" title="Yellow" style="background:#f2c230"></button><button type="button" data-a="#5f9c63" aria-pressed="false" aria-label="Green" title="Green" style="background:#5f9c63"></button><button type="button" data-a="#3f78b5" aria-pressed="false" aria-label="Blue" title="Blue" style="background:#3f78b5"></button><button type="button" data-a="#ee9db4" aria-pressed="false" aria-label="Pink" title="Pink" style="background:#ee9db4"></button><button type="button" data-a="#c8353c" aria-pressed="false" aria-label="Red" title="Red" style="background:#c8353c"></button></div>
+      </fieldset>
+    </form>
+    <div class="out">
+      <div class="stick">
+        <h2>Your earrings</h2>
+        <div class="pv" id="pv"></div>
+        <div class="pages" id="pg" hidden><button type="button" id="pgP" aria-label="Previous sheet">←</button><span id="pgT" role="status"></span><button type="button" id="pgN" aria-label="Next sheet">→</button></div>
+        <p class="warnmsg" id="warn" role="status" hidden></p>
+        <div class="key"><span><i style="background:#f00"></i>Red: cut</span><span id="kB"><i style="background:#000"></i>Black: engrave</span></div>
+        <div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><small>Each earring</small><b id="kSz">—</b></div><div><small>On this sheet</small><b id="kN">—</b></div>
+        </div>
+        <p class="swap" id="tip"></p>
+        <div class="acts"><button type="button" class="btn" id="dl">Download SVG</button><button type="button" class="btn alt" id="dl2">Download STL</button></div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="hint">The SVG is a sheet that fits any Glowforge. The STL is one pair for your 3D printer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div><h3>Cutting them</h3><p>Red is cut and black is engrave. Run any engraving first, then the holes and middles, then the outlines, so nothing moves too soon.</p></div>
+    <div><h3>What to use</h3><p>1/8 inch (3 mm) wood or acrylic works well, and thinner sheets are more comfortable. Sand wood and seal it so it feels smooth. Never cut vinyl or PVC.</p></div>
+    <div><h3>3D printing them</h3><p>Print them flat with 0.2 mm layers and no supports. PLA is light and works great. Initials come out as raised letters on the 3D version.</p></div>
+    <div><h3>Putting them together</h3><p>Dangles need two ear hooks, small jump rings and pliers. Twist each ring open sideways, then twist it closed. Studs just need flat posts and strong glue.</p></div>
+    <div><h3>If you have sensitive ears</h3><p>Cheap hooks often have nickel in them, and that bothers a lot of people. Look for titanium or niobium hooks, and tell buyers what you used.</p></div>
+    <div><h3>Can you sell them?</h3><p>Yes. The files you make here are yours, and the fonts have open licenses that allow it. Just don’t use names or logos that belong to somebody else.</p></div>
+  </section>
+
+  <aside class="heads" aria-label="Disclaimer"><b>Heads up</b><p>Lasers can start fires and make toxic smoke, and 3D printers have hot parts. Only use materials you know are safe, follow your machine’s manual, and never leave a laser running alone. Smooth any sharp edges before you wear these, and keep small parts away from little kids. You use this tool at your own risk, and we’re not responsible for injuries, damage or wasted material. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+  <div class="next" style="margin-top:28px">
+    <a href="../guides/laser-cutting-materials.html"><small>Guide</small><span>What’s safe to laser cut</span></a>
+    <a href="../tools/keychain-3d.html"><small>Tool</small><span>Make a 3D printed keychain</span></a>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../tools/keychain-3d.html"><div class="art" data-art="keychain3d" data-bg="#2f6165"></div><h3>3D printed name keychain maker</h3><p>Type a name, pick your colors, spin it around in 3D, and download an STL that’s ready to slice. No supports needed.</p><div class="meta"><span><b>3D printing</b> | Maker</span><span>Free STL download</span></div></a>
+      <a class="card" href="../tools/valentine-maker.html"><div class="art" data-art="valentine" data-bg="#a8414f"></div><h3>Valentine’s maker</h3><p>Make a family puzzle heart, class valentines with dinosaurs and robots, candy hearts, or a wooden rose.</p><div class="meta"><span><b>Laser cutting</b> | Maker</span><span>Free SVG download</span></div></a>
+      <a class="card" href="../guides/laser-cutting-materials.html"><div class="art" data-art="sorted" data-bg="#b9c6ae"></div><h3>What’s safe to laser cut (and what’s not)</h3><p>Wood and acrylic, yes. PVC and vinyl, never. Here’s the full list, plus how to figure out what that mystery sheet is made of.</p><div class="meta"><span><b>Laser cutting</b> | Safety</span><span>Dec 21, 2026</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../make/">Make something</a></li><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+
+<script src="../js/art.js?v=20261225d"></script>
+<script src="../js/shapes.js?v=20261225d"></script>
+<script src="../js/solid.js?v=20261225d"></script>
+<script>
+{
+const {dist,trace,area,slim}=HOM_SHAPES,{solid,stl,tidy}=HOM_SOLID,$=id=>document.getElementById(id),MM=25.4,WT={'Fredoka':600,'Baloo 2':700},f=v=>+v.toFixed(3);
+// Every sheet is small enough for any Glowforge.
+const BED=[270,205];
+// Shapes, 100 units tall and centered on x = 0.
+const disc=(x,y,r)=>`M${f(x-r)} ${f(y)}a${r} ${r} 0 1 1 ${2*r} 0a${r} ${r} 0 1 1 ${-2*r} 0Z`;
+const SH={
+  drop:'M0 0C9 20 34 38 34 66A34 34 0 0 1 -34 66C-34 38 -9 20 0 0Z',circle:disc(0,50,50),
+  arch:'M-36 94V36A36 36 0 0 1 36 36V94Q36 100 30 100H-30Q-36 100 -36 94Z',leaf:'M0 0C40 28 36 72 0 100C-36 72 -40 28 0 0Z',
+  heart:'M0 20C8 -7 56 -9 56 32C56 62 20 80 0 100C-20 80 -56 62 -56 32C-56 -9 -8 -7 0 20Z',moon:'M6.35 .4A50 50 0 1 0 46.75 67.74A40 40 0 1 1 6.35 .4Z',
+  star:'M'+Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?27:52;return f(r*Math.cos(a))+' '+f(52+r*Math.sin(a))}).join('L')+'Z',
+  flower:Array.from({length:5},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return disc(27*Math.cos(a),50+27*Math.sin(a),23)}).join('')+disc(0,50,18),
+  hexagon:'M0 0L43.3 25V75L0 100L-43.3 75V25Z',diamond:'M0 0L35 50L0 100L-35 50Z',bar:'M-8 0H8Q14 0 14 6V94Q14 100 8 100H-8Q-14 100 -14 94V6Q-14 0 -8 0Z',
+  butterfly:'M0 22C10 2 50 -12 58 10C64 32 44 50 24 52C46 56 50 78 38 90C24 102 6 84 0 66C-6 84 -24 102 -38 90C-50 78 -46 56 -24 52C-44 50 -64 32 -58 10C-50 -12 -10 2 0 22ZM-9 5A9 9 0 0 1 9 5V70Q0 86 -9 70Z',
+  cat:'M-44 6L-20 24Q0 18 20 24L44 6Q52 32 50 58C50 86 26 100 0 100C-26 100 -50 86 -50 58Q-52 32 -44 6Z',bolt:'M-8 0L-32 56H-7L-16 100L34 40H8L26 0Z',
+  cloud:disc(-38,62,30)+disc(38,64,28)+disc(-8,38,38)+disc(26,44,28)+'M-38 60H38V92H-38Z',
+  mushroom:'M-52 46C-52 14 -28 0 0 0C28 0 52 14 52 46Q52 54 44 54H17C16 70 18 82 24 92Q26 100 16 100H-16Q-26 100 -24 92C-18 82 -16 70 -17 54H-44Q-52 54 -52 46Z'
+},WIDE={cloud:1.6,butterfly:1.4};
+document.querySelectorAll('[data-s]').forEach(p=>p.setAttribute('d',SH[p.dataset.s]));
+let unit='mm',font='Lobster',look='drop',mid='O',kind='D',col='#e6c795',page=0,out=null,run=0,timer;
+const cv=(W,H)=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c.getContext('2d',{willReadFrequently:true})};
+const alpha=(x,W,H)=>{const p=x.getImageData(0,0,W,H).data,a=new Float32Array(W*H);for(let i=0;i<a.length;i++)a[i]=p[i*4+3]/255;return a};
+const box=Ls=>{let b=[1e9,1e9,-1e9,-1e9];for(const L of Ls)for(const [x,y] of L){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}return b};
+const clamp=v=>Math.min(1,Math.max(0,v)),RIM=1.6;
+const round=(x,y,r,n=48)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n)]);
+// Draw a shape k mm per 100 units, and soften its points so nothing pokes. Positive means inside.
+function body(name,k,s){
+  const W=Math.ceil((k*(WIDE[name]||1.2)+6)*s),H=Math.ceil((k*1.1+6)*s),x=cv(W,H);x.setTransform(k/100*s,0,0,k/100*s,W/2,3*s);x.fill(new Path2D(SH[name]));
+  const a=alpha(x,W,H),inv=a.map(v=>1-v),D=dist(inv,W,H),r=.8*s,core=D.map?Float32Array.from(D,v=>clamp(v-r+.5)):0,E=dist(core,W,H),g=Float64Array.from(E,v=>r-v);
+  const L=trace(g,W,H).reduce((p,q)=>Math.abs(area(q))>Math.abs(area(p))?q:p);return {W,H,g,L,b:box([L])};
+}
+const sizes=new Map();
+function build(o){
+  // Softening trims the tips, so measure first and scale to the height you asked for.
+  const key=look+o.h;if(!sizes.has(key)){const s=Math.min(8,260/o.h),q=body(look,o.h,s);sizes.set(key,o.h*o.h*s/(q.b[3]-q.b[1]))}
+  const k=sizes.get(key),s=Math.min(16,Math.sqrt(8e5/((k*(WIDE[look]||1.2)+6)*(k*1.1+6)))),{W,H,g,L,b}=body(look,k,s),D=dist(Float32Array.from(g,v=>clamp(.5-v)),W,H);
+  let sum=0,sy=0,n=0;for(let i=0;i<g.length;i++)if(g[i]>0){sum+=i%W;sy+=(i/W)|0;n++}
+  // The hole goes above the balance point so the earring hangs straight, as high as it can with a solid rim. Studs have no hole.
+  const cx=sum/n,stud=kind==='S',need=(stud?1.2:o.hd/2+RIM)*s;let hole=stud?[cx,sy/n]:null,best=1e9;
+  if(!stud)for(let d=-Math.round(.12*W);d<=.12*W;d++){const X=Math.round(cx)+d;if(X<0||X>=W)continue;for(let y=0;y<b[1]+(b[3]-b[1])*.6;y++)if(D[y*W+X]>=need){const c=y+Math.abs(d)*3;if(c<best){best=c;hole=[X,y]}break}}
+  if(!hole)return {err:'That hole is too big for this size. Make the earring taller or the hole smaller.'};
+  const [ox,oy]=hole,far=i=>Math.hypot(i%W-ox,((i/W)|0)-oy),fw=o.fw*s,ps=o.ps*s,wall=1.5*s,clear=stud&&mid!=='R'?0:need;let cuts=[],grew=false;
+  if('ORTE'.includes(mid)){
+    const c=new Float64Array(W*H),w=Math.PI/(stud?10:26),gapw=2*ps,per=gapw+wall,band=t=>{const q=t-gapw/2;return gapw/2-Math.abs(q-Math.round(q/per)*per)};
+    for(let i=0;i<c.length;i++){const X=i%W-ox,Y=((i/W)|0)-oy,d=far(i);let v=Math.min(D[i]-fw,d-clear);
+      if(v>0){
+        if(mid==='R'){const t=Math.atan2(X,Y),q=Math.abs(t-Math.round(t/(2*w))*2*w);v=Math.min(v,Math.sin(w-q)*d-wall/2)}
+        if(mid==='T')v=Math.min(v,band((X+Y)*Math.SQRT1_2+gapw/2));
+        if(mid==='E')v=Math.min(v,band(D[i]-fw),Math.abs(X)-wall/2);
+      }
+      c[i]=v===0?-1e-6:v}
+    // Anything left floating would fall out, so cut it away too.
+    const seen=new Uint8Array(W*H),st=[];for(let i=0;i<c.length;i++)if(g[i]>0&&D[i]<fw*.5&&!seen[i]){seen[i]=1;st.push(i)}
+    while(st.length){const i=st.pop();for(const q of [i-1,i+1,i-W,i+W])if(q>=0&&q<c.length&&!seen[q]&&g[q]>0&&c[q]<=0){seen[q]=1;st.push(q)}}
+    for(let i=0;i<c.length;i++)if(g[i]>0&&c[i]<=0&&!seen[i])c[i]=1;
+    const T=trace(c,W,H),sg=T.length&&Math.sign(area(T.reduce((p,q)=>Math.abs(area(q))>Math.abs(area(p))?q:p)));
+    cuts=T.filter(q=>Math.sign(area(q))===sg&&Math.abs(area(q))>(stud?1.2:3)*s*s).map(q=>tidy(q,.015*s));
+  }else if('DHX'.includes(mid))for(let up=1;;up*=1.08){
+    // Hundreds of tiny holes take forever to cut and print, so grow the pattern until there are 150 or fewer.
+    cuts=[];grew=up>1;const r=(mid==='D'?ps:ps*1.2)*up,st=(mid==='X'?r*1.732:2*r)+wall,row=st*(mid==='H'?.95:.866),fit=mid==='H'?r*1.05:r;
+    const one=(x,y)=>mid==='D'?round(x,y,r,24):mid==='X'?round(x,y,r,6).map(([u,v])=>[x+(v-y),y+(u-x)]):Array.from({length:28},(_,i)=>{const t=i*Math.PI/14;return [x+r*Math.sin(t)**3,y-r*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16]});
+    for(let j=-90;j<90;j++)for(let i=-90;i<90;i++){const x=ox+(i+(j&1)/2)*st,y=oy+j*row,X=Math.round(x),Y=Math.round(y);if(X<0||Y<0||X>=W||Y>=H)continue;if(D[Y*W+X]>=fit+fw&&(stud||Math.hypot(x-ox,y-oy)>=fit+need))cuts.push([x,y])}
+    if(cuts.length<=150){cuts=cuts.map(q=>one(...q));break}
+  }
+  const z=o.h/(b[3]-b[1]),at=([x,y])=>[(x-b[0])*z,(y-b[1])*z],w=(b[2]-b[0])*z,h=o.h,flip=q=>q.map(([x,y])=>[w-x,y]);
+  const outer=tidy(L,.015*s).map(at),ch=at(hole),holes=cuts.map(q=>q.map(at));
+  // The biggest open spot for a letter.
+  let spot=null;if(mid==='L'){let m=0;const V=[];for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=y*W+x,v=Math.min(D[i],stud?1e9:far(i)-o.hd/2*s);if(v>m)m=v;V.push([x,y,v])}const T=V.filter(q=>q[2]>m-.12*s),ax=T.reduce((q,t)=>q+t[0],0)/T.length,ay=T.reduce((q,t)=>q+t[1],0)/T.length,t=T.reduce((p,q)=>Math.hypot(q[0]-ax,q[1]-ay)<Math.hypot(p[0]-ax,p[1]-ay)?q:p);spot=[...at(t),t[2]/s-1.2]}
+  const mk=(t,m)=>{let ink=[];if(spot&&t){const q=word(t);if(q){const z=2*spot[2]/Math.hypot(q.w,q.h),X=m?w-spot[0]:spot[0];ink=q.L.map(l=>l.map(([u,v])=>[X+u*z,spot[1]+v*z]))}}
+    return {outer:m?flip(outer):outer,holes:m?holes.map(flip):holes,rings:stud?[]:[[m?w-ch[0]:ch[0],ch[1],o.hd/2]],ink}};
+  const net=Math.abs(area(outer))-holes.reduce((q,l)=>q+Math.abs(area(l)),0)-(stud?0:Math.PI*o.hd*o.hd/4);
+  // The little circle above a two-piece dangle.
+  let top=null;if(kind==='T'){const d=Math.max(2*o.hd+3*RIM+1.5,Math.min(18,o.h*.32)),q=d/2,e=o.hd/2+RIM;top={d,outer:round(q,q,q,90),holes:[],rings:[[q,e,o.hd/2],[q,d-e,o.hd/2]],ink:[]}}
+  return {w,h,net,grew,cuts:cuts.length,spot,top,pair:[mk(o.l1,false),mk(o.l2,true)]};
+}
+const words=new Map();
+function word(t){
+  const key=font+'|'+t;if(words.has(key))return words.get(key);
+  const F=`${WT[font]||400} 200px "${font}", sans-serif`,q=cv(9,9);q.font=F;const m=q.measureText(t),l=m.actualBoundingBoxLeft,W=Math.ceil(l+m.actualBoundingBoxRight+12),H=Math.ceil(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent+12);
+  if(!(W>12&&H>12))return null;const x=cv(W,H);x.font=F;x.fillText(t,l+6,m.actualBoundingBoxAscent+6);const a=alpha(x,W,H),T=trace(Float64Array.from(a,v=>v-.5),W,H).filter(L=>Math.abs(area(L))>30).map(L=>tidy(L,.35));
+  if(!T.length)return null;const b=box(T),X=(b[0]+b[2])/2,Y=(b[1]+b[3])/2,r={L:T.map(L=>L.map(([u,v])=>[u-X,v-Y])),w:b[2]-b[0],h:b[3]-b[1]};words.set(key,r);return r;
+}
+const val=()=>({h:+$('hh').value,hd:+$('hd').value,fw:+$('fw').value,ps:+$('ps').value,l1:$('l1').value.trim(),l2:$('l2').value.trim(),n:+$('np').value,th:+$('th').value});
+const P=(L,x=0,y=0)=>'M'+L.map(([a,b])=>f(a+x)+' '+f(b+y)).join('L')+'Z',dot=(h,x=0,y=0)=>`M${f(h[0]-h[2]+x)} ${f(h[1]+y)}a${h[2]} ${h[2]} 0 1 1 ${2*h[2]} 0a${h[2]} ${h[2]} 0 1 1 ${-2*h[2]} 0Z`;
+function sheet(k,n){
+  const [BW,BH]=BED,g=3,t=k.top,cw=Math.max(2*k.w,t?2*t.d:0)+g,ch=k.h+(t?t.d+g:0),nc=Math.floor((BW+g)/(cw+g)),nr=Math.floor((BH+g)/(ch+g)),per=nc*nr;
+  const pages=Math.ceil(n/per);page=Math.min(page,pages-1);const c=Math.min(per,n-page*per),Q=[],hw=(cw+g)/2;
+  for(let i=0;i<c;i++){const X=(i%nc)*(cw+g),Y=((i/nc)|0)*(ch+g);k.pair.forEach((p,j)=>{Q.push({p,x:X+j*hw+(hw-g-k.w)/2,y:Y});if(t)Q.push({p:t,x:X+j*hw+(hw-g-t.d)/2,y:Y+k.h+g})})}
+  return {Q,c,pages,w:Math.min(c,nc)*(cw+g)-g,h:Math.ceil(c/nc)*(ch+g)-g};
+}
+const RED='fill="none" stroke="#ff0000" stroke-width="0.1"';
+function svg(t){
+  const W=f(t.w+2),H=f(t.h+2),ink=t.Q.map(({p,x,y})=>p.ink.map(L=>P(L,x,y)).join('')).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="-1 -1 ${W} ${H}">${ink?`<path d="${ink}" fill="#000000" fill-rule="evenodd"/>`:''}`+
+    t.Q.map(({p,x,y})=>p.rings.map(h=>`<circle cx="${f(h[0]+x)}" cy="${f(h[1]+y)}" r="${f(h[2])}" ${RED}/>`).join('')+(p.holes.length?`<path d="${p.holes.map(L=>P(L,x,y)).join('')}" ${RED}/>`:'')).join('')+t.Q.map(({p,x,y})=>`<path d="${P(p.outer,x,y)}" ${RED}/>`).join('')+'</svg>';
+}
+function model(k,th){
+  const T=[],one=sheet(k,1);for(const {p,x,y} of one.Q){const at=([a,b])=>[Math.fround(a+x),Math.fround(one.h-b-y)],ink=p.ink.map(L=>L.map(at)),big=ink.length&&ink.reduce((a,b)=>Math.abs(area(b))>Math.abs(area(a))?b:a);
+    T.push(...solid({outer:[p.outer.map(at)],holes:[...p.rings.map(h=>round(...h).map(at)),...p.holes.map(L=>L.map(at))],ink,sign:big?Math.sign(area(big)):1},th,th+.6).T)}return T;
+}
+const len=v=>unit==='mm'?`${Math.round(v*10)/10} mm`:`${(v/MM).toFixed(2)} in`;
+const press=(p,ids,on)=>ids.forEach(i=>$(p+i).setAttribute('aria-pressed',i===on)),KS=Object.keys(SH),MS=[...'OSRTEDHXL'];
+async function draw(){
+  const id=++run,o=val(),bed=BED;
+  for(const i of ['hh','hd','fw','th','ps'])$(i+'O').textContent=len(+$(i).value);$('npO').textContent=o.n;
+  press('s-',KS,look);press('m',MS,mid);press('k',['D','T','S'],kind);press('u',['Mm','In'],unit==='mm'?'Mm':'In');
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===font));document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===col));
+  $('letters').hidden=$('kB').hidden=mid!=='L';$('fwL').hidden=mid==='S'||mid==='L';$('psL').hidden=!'TEDHX'.includes(mid);$('hdL').hidden=kind==='S';
+  let ok=true;if(mid==='L'){try{ok=(await document.fonts.load(`${WT[font]||400} 40px "${font}"`,o.l1+o.l2||'a')).length>0}catch(e){ok=false}if(id!==run)return;if(!ok)words.clear()}
+  const w=$('warn');let k,t;try{k=build(o);t=k.err?k:sheet(k,o.n)}catch(e){k=t={err:'We couldn’t draw that one. Try a slightly different size.'}}
+  out=t.err?null:{k,t,o};$('dl').disabled=$('dl2').disabled=!out;$('msg').textContent='';$('pg').hidden=!(t.pages>1);
+  if(!out){w.textContent=t.err;w.hidden=false;$('pv').innerHTML='';$('kSz').textContent=$('kN').textContent='—';return}
+  const z=v=>unit==='mm'?Math.round(v):(v/MM).toFixed(1),g=(k.net+(k.top?Math.PI*(k.top.d**2/4-o.hd**2/2):0))*3*1.18/1000,tips=[];
+  $('kSz').textContent=`${z(k.w)} × ${z(k.h)} ${unit}`;$('kN').textContent=`${t.c} pair${t.c>1?'s':''}`;
+  $('tip').textContent=`Each one weighs about ${g<1?g.toFixed(1):Math.round(g*2)/2} g in 3 mm acrylic. Wood is lighter.${k.grew?' We made the pattern a bit bigger so it doesn’t take forever to make.':''}${kind==='S'?' Glue a flat stud post to the back.':''}`;
+  $('pgT').textContent=`Sheet ${page+1} of ${t.pages}`;$('pgP').disabled=!page;$('pgN').disabled=page>=t.pages-1;$('dl').textContent=t.pages>1?`Download SVG sheet ${page+1}`:'Download SVG';
+  const G=Math.max(8,k.w*.3),dark=/2b2b2b|3f78b5|c8353c/.test(col)?'#f4f1ea':'#4a2c12',r=2.6,W2=2*k.w+G;
+  const flat=(p,x,y)=>`<path class="ear" d="${P(p.outer,x,y)}${p.rings.map(h=>dot(h,x,y)).join('')}${p.holes.map(L=>P(L,x,y)).join('')}" fill="${col}" fill-rule="evenodd" stroke="#00000055" stroke-width=".25"/><path d="${p.ink.map(L=>P(L,x,y)).join('')}" fill="${dark}" fill-rule="evenodd"/>`;
+  const loop=(a,b)=>`<circle cx="${f(a)}" cy="${f(b)}" r="${r}"/>`,near=(a,b)=>`<path d="M${f(a-r)} ${f(b)}a${r} ${r} 0 0 0 ${r} ${r}" fill="none" stroke="#8d9496"/>`,wire=q=>`<g fill="none" stroke="#8d9496">${q}</g>`;
+  let up=2;const one=(p,x)=>{
+    if(!p.rings.length)return flat(p,x,0);const [a,b]=p.rings[0],A=a+x,c=b-r+.4;let q='',y0=c,back=loop(A,c),t=k.top;
+    if(t){const ty=c-r+.4-t.rings[1][1],tx=A-t.d/2;y0=ty+t.rings[0][1]-r+.4;q=flat(t,tx,ty)+near(A,y0)+`<path d="M${f(A)} ${f(ty+t.rings[1][1]-.2)}a${r} ${r} 0 0 1 ${r} ${r}" fill="none" stroke="#8d9496"/>`;back+=loop(A,y0)}
+    up=Math.max(up,16.5-y0);return wire(back+`<path d="M${f(A)} ${f(y0-r)}V${f(y0-12)}a4 4 0 0 1 8 0v7"/>`)+q+flat(p,x,0)+near(A,c)};
+  const both=one(k.pair[0],0)+one(k.pair[1],k.w+G);
+  $('pv').innerHTML=`<svg class="wear" role="img" aria-label="Preview of your earrings" viewBox="-6 ${f(-up)} ${f(W2+12)} ${f(k.h+up+2)}">${both}</svg>`+
+    `<svg role="img" aria-label="Preview of your sheet" viewBox="-6 -6 ${bed[0]+12} ${bed[1]+12}"><rect x="-5" y="-5" width="${bed[0]+10}" height="${bed[1]+10}" fill="#fff" stroke="#b9b8b3"/><path d="${t.Q.map(({p,x,y})=>P(p.outer,x,y)+p.rings.map(h=>dot(h,x,y)).join('')+p.holes.map(L=>P(L,x,y)).join('')).join('')}" fill="${col}" fill-rule="evenodd" stroke="#f00" stroke-width=".5"/><path d="${t.Q.map(({p,x,y})=>p.ink.map(L=>P(L,x,y)).join('')).join('')}" fill="${dark}" fill-rule="evenodd"/></svg>`;
+  if(!'SL'.includes(mid)&&!k.cuts)tips.push('There’s no room for that middle at this size. Make the earring bigger, or the frame or pattern smaller.');
+  if(mid==='L'&&!o.l1&&!o.l2)tips.push('Type a letter for each earring.');else if(mid==='L'&&k.spot[2]<3)tips.push('The letters will be tiny. Try a bigger size or a rounder shape.');
+  if(g>7)tips.push('These could feel heavy. Go smaller, open up the middle, or use thinner material.');
+  if(!ok)tips.push('That font didn’t load, so this is a backup font. Check your internet and refresh the page.');
+  w.textContent=tips.join(' ');w.hidden=!tips.length;
+}
+const soon=()=>{clearTimeout(timer);timer=setTimeout(draw,90)};
+$('f').addEventListener('input',soon);$('f').addEventListener('submit',e=>e.preventDefault());
+KS.forEach(i=>$('s-'+i).onclick=()=>{look=i;draw()});[...'DTS'].forEach(i=>$('k'+i).onclick=()=>{if((i==='S')!==(kind==='S')){$('hh').value=i==='S'?14:42;$('fw').value=i==='S'?2:3.5;$('ps').value=i==='S'?.8:1.5;if(i==='S')mid='S'}kind=i;page=0;draw()});MS.forEach(i=>$('m'+i).onclick=()=>{mid=i;draw()});
+$('uMm').onclick=()=>{unit='mm';draw()};$('uIn').onclick=()=>{unit='in';draw()};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{font=b.dataset.f;draw()});document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{col=b.dataset.a;draw()});
+$('pgP').onclick=()=>{page--;draw()};$('pgN').onclick=()=>{page++;draw()};
+async function save(kind){
+  clearTimeout(timer);await draw();if(!out)return;let data;
+  try{data=kind==='svg'?svg(out.t):stl(model(out.k,out.o.th))}catch(e){$('msg').textContent='We couldn’t build that 3D file. Try a slightly different size.';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:kind==='svg'?'image/svg+xml':'model/stl'}));
+  a.download=`earrings-${look}${kind==='svg'&&out.t.pages>1?`-sheet-${page+1}`:''}.${kind}`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  $('msg').textContent=kind==='svg'?'Downloaded. Check the size after you import it.':'Downloaded one pair. Open it in your slicer.';
+}
+$('dl').onclick=()=>save('svg');$('dl2').onclick=()=>save('stl');
+window.EAR={build,val,sheet,svg,model,stl,BED,SH,set:(a,b,c,d)=>{look=a;mid=b;if(c)font=c;if(d)kind=d;page=0}};
+draw();
+}
+</script>
+</body>
+</html>
