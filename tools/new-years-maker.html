@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year’s party maker: free Glowforge SVG files · Haus of Makers</title>
+<meta name="description" content="Make New Year’s cake toppers, drink tags with your guests’ names, and confetti. Free SVG files sized for a Glowforge or any laser. No sign-up.">
+<link rel="canonical" href="https://hausofmakers.com/tools/new-years-maker.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="New Year’s party maker">
+<meta property="og:description" content="Make New Year’s cake toppers, drink tags with your guests’ names, and confetti. Free SVG files sized for a Glowforge or any laser. No sign-up.">
+<meta property="og:url" content="https://hausofmakers.com/tools/new-years-maker.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/new-years-maker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="New Year’s party maker">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "New Year’s party maker", "description": "Make New Year’s cake toppers, drink tags with your guests’ names, and confetti. Free SVG files sized for a Glowforge or any laser. No sign-up.", "url": "https://hausofmakers.com/tools/new-years-maker.html", "image": "https://hausofmakers.com/img/og/new-years-maker.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hausofmakers.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "New Year’s party maker", "item": "https://hausofmakers.com/tools/new-years-maker.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lobster&family=Limelight&family=Courgette&family=Fredoka:wght@600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261225a">
+<script src="../js/site.js?v=20261225a" defer></script>
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
+.tool>form{padding-left:0}
+.tool>.out{border-left:1px solid var(--rule);padding-right:0}
+@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.tool>form,.tool>.out{padding-inline:0}.tool>.out{border-left:0;border-top:1px solid var(--rule);padding-top:20px}}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:16px 0 8px}
+legend{font:24px/1.1 var(--d);text-transform:uppercase;padding:0 0 10px;float:left;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;clear:both}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;text-transform:uppercase;color:var(--mute)}
+label.f input,label.f select{font:16px var(--s);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:10px 10px;min-height:44px;width:100%;text-transform:none}
+label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.unit{position:relative}.unit input{padding-right:3.2em}.unit span{position:absolute;right:10px;top:50%;translate:0 -50%;font-size:14px;color:var(--mute);text-transform:none;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;clear:both}
+.seg{display:flex;border:1px solid var(--rule);margin-bottom:12px;clear:both;width:max-content;max-width:100%}
+.seg button{font:500 13px var(--s);text-transform:uppercase;border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.est{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px;padding:12px;background:var(--paper);border:1px dashed var(--hair)}
+.est label.f{flex:1 1 180px}
+.out{position:relative}
+.stick{position:sticky;top:16px}
+.out h2{font-size:24px;text-transform:uppercase;padding:16px 0 10px;border-top:1px solid var(--rule)}
+.total{font:clamp(56px,7vw,88px)/1 var(--d);color:var(--acc);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.sub{font:italic 500 20px/1.3 var(--i);color:var(--mute);margin:0 0 18px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);margin-bottom:18px}
+.kv div{padding:10px 10px 10px 0}.kv div+div{border-left:1px solid var(--hair);padding-left:12px}
+.kv small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.kv b{font:24px/1.2 var(--d);font-weight:400;font-variant-numeric:tabular-nums}
+.bars{list-style:none;margin:0 0 18px;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.bars li span:last-of-type{font-variant-numeric:tabular-nums;font-weight:500}
+.bars i{grid-column:1/-1;height:8px;background:var(--hair);display:block}
+.bars i b{display:block;height:100%;background:var(--ink)}
+.bars li:first-child i b{background:var(--acc)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.msg{font-size:13px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:8px}
+.how>div{padding:18px 20px 18px 0}
+.how h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.how p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.pv{background:var(--paper);border:1px solid var(--rule);padding:14px;margin:4px 0 8px}
+.pv svg{display:block;width:100%;height:auto;max-height:300px}.pv path{vector-effect:non-scaling-stroke;stroke-width:1.5px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.res{border:1px solid var(--rule);background:var(--paper);padding:16px 18px;margin-top:14px;clear:both}
+.res p{margin:0 0 8px;font-size:17px}.res p:last-child{margin:0}.res .big{font:44px/1 var(--d);color:var(--acc);margin:0 0 8px}
+.how{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.tool>form{display:contents}.tool>.out{order:1;border-top:0;padding-top:0}.tool fieldset:last-of-type{order:2}}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));clear:both;border-top:1px solid var(--hair);border-left:1px solid var(--hair);margin-bottom:4px}
+.fonts button{border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:none;color:var(--ink);min-height:54px;padding:6px 4px;font-size:19px;line-height:1.2;cursor:pointer;overflow:hidden;white-space:nowrap}
+.fonts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fonts button:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+label.r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;text-transform:uppercase;color:var(--mute);clear:both}
+label.r output{color:var(--ink);font-size:15px;text-transform:none;font-variant-numeric:tabular-nums}
+label.r input{grid-column:1/-1;width:100%;min-height:32px;margin:0;accent-color:var(--acc)}
+.row:has(.r){grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.row+.row,.seg+.row{margin-top:12px}
+.warnmsg{border-left:3px solid var(--acc);background:var(--paper);padding:10px 14px;margin:0 0 14px;font-size:16px}
+[hidden]{display:none!important}
+.pv svg{max-height:340px}
+@media(max-width:820px){.tool fieldset:last-of-type,.tool fieldset{order:2}.tool fieldset:first-of-type{order:0}}
+label.f textarea{font:16px/1.5 var(--s);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:10px;width:100%;min-height:150px;resize:vertical;text-transform:none}
+label.f textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+label.c{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;clear:both;cursor:pointer}label.c input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.seg.big{width:100%}.seg.big button{flex:1;min-height:56px;font-size:15px}
+.say{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;clear:both}.say button{font:15px var(--s);border:1px solid var(--hair);background:none;color:var(--ink);padding:0 12px;min-height:40px;cursor:pointer}.say button:hover{border-color:var(--ink)}
+.pages{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:15px}.pages button{font:18px var(--s);border:1px solid var(--rule);background:none;color:var(--ink);width:44px;min-height:40px;cursor:pointer}.pages button:disabled{opacity:.3;cursor:default}
+.pv .zoom{max-height:200px;margin-bottom:12px}.pv .zoom~svg path{stroke-width:.8px}
+.seg button{min-height:44px}.kv b{font-size:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../make/" aria-current="page">Make</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="phead">
+    <div class="meta"><span><b>Laser cutting</b> | Maker</span><span>Free SVG download</span></div>
+    <h1>New Year’s party maker</h1>
+    <p class="dek">Make a cake topper, drink tags with everyone’s name, and a pile of confetti. The files are sized to fit a Glowforge, and they work with other lasers too.</p>
+  </header>
+
+  <section class="tool">
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>1. What are you making?</legend>
+        <div class="seg big" role="group" aria-label="Project"><button type="button" id="kT" aria-pressed="false">Cake topper</button><button type="button" id="kD" aria-pressed="false">Drink tags</button><button type="button" id="kC" aria-pressed="false">Confetti</button></div>
+      </fieldset>
+      <fieldset data-k="T">
+        <legend>2. What it says</legend>
+        <div class="row">
+          <label class="f">First line<input id="t1" type="text" maxlength="18" value="Happy" autocomplete="off"></label>
+          <label class="f">Second line<input id="t2" type="text" maxlength="18" value="New Year" autocomplete="off"></label>
+          <label class="f">Third line<input id="t3" type="text" maxlength="18" autocomplete="off"></label>
+        </div>
+        <div class="say" role="group" aria-label="Ideas"><button type="button" data-say="Happy|New Year">Happy New Year</button><button type="button" data-say="Cheers|to">Cheers to</button><button type="button" data-say="Hello|">Hello</button><button type="button" data-say="Pop Fizz|Clink|Cheers!">Pop Fizz Clink</button></div>
+        <label class="c"><input id="st" type="checkbox" checked>Add stars on both sides of the last line</label>
+      </fieldset>
+      <fieldset data-k="D">
+        <legend>2. Who’s coming?</legend>
+        <label class="f" style="clear:both">Names, one on each line<textarea id="nm" autocomplete="off" spellcheck="false">Maya
+Jordan
+Sam
+Priya
+Leo
+Grandma</textarea></label>
+        <p class="hint">Up to 60 names, and up to 16 letters each. Paste a whole guest list if you’ve got one.</p>
+        <div class="row" style="margin-top:12px"><label class="f" id="yrL">Small text (optional)<input id="yr" type="text" maxlength="12" autocomplete="off"></label></div>
+      </fieldset>
+      <fieldset data-k="C">
+        <legend>2. What’s in it?</legend>
+        <div class="row"><label class="f">Year or short word<input id="cw" type="text" maxlength="6" autocomplete="off"></label></div>
+        <div style="height:12px"></div>
+        <div class="seg" role="group" aria-label="Pieces"><button type="button" id="xA" aria-pressed="false">Add stars and bottles</button><button type="button" id="xY" aria-pressed="false">Just the numbers</button></div>
+      </fieldset>
+      <fieldset data-k="TD">
+        <legend>3. Pick a font</legend>
+        <div class="fonts" role="group" aria-label="Font"><button type="button" data-f="Pacifico" aria-pressed="true" style="font-family:'Pacifico';font-weight:400">Pacifico</button><button type="button" data-f="Lobster" aria-pressed="false" style="font-family:'Lobster';font-weight:400">Lobster</button><button type="button" data-f="Limelight" aria-pressed="false" style="font-family:'Limelight';font-weight:400">Limelight</button><button type="button" data-f="Courgette" aria-pressed="false" style="font-family:'Courgette';font-weight:400">Courgette</button><button type="button" data-f="Fredoka" aria-pressed="false" style="font-family:'Fredoka';font-weight:600">Fredoka</button><button type="button" data-f="Lilita One" aria-pressed="false" style="font-family:'Lilita One';font-weight:400">Lilita One</button></div>
+      </fieldset>
+      <fieldset>
+        <legend><span data-k="TD">4.</span><span data-k="C">3.</span> Size and shape</legend>
+        <div class="seg" role="group" aria-label="Units"><button type="button" id="uMm" aria-pressed="false">Millimeters</button><button type="button" id="uIn" aria-pressed="false">Inches</button></div>
+        <div data-k="D"><div class="seg" role="group" aria-label="Tag shape"><button type="button" id="sC" aria-pressed="false">Circle</button><button type="button" id="sS" aria-pressed="false">Star</button><button type="button" id="sB" aria-pressed="false">Bottle</button></div><div class="seg" role="group" aria-label="How it hangs"><button type="button" id="hH" aria-pressed="false">Ribbon hole</button><button type="button" id="hR" aria-pressed="false">Slot for the rim</button></div><p class="hint" id="hang" style="margin:0 0 12px"></p></div>
+        <div class="row" data-k="T"><label class="r">Capital letter height<output id="szO"></output><input id="sz" type="range" min="10" max="40" step="0.5" value="20"></label><label class="r">Border around the letters<output id="bdO"></output><input id="bd" type="range" min="2" max="8" step="0.25" value="3.5"></label><label class="r">Stick length<output id="slO"></output><input id="sl" type="range" min="40" max="120" step="5" value="70"></label><label class="f">Sticks<select id="sn"><option value="2">Two (steadier)</option><option value="1">One</option></select></label></div>
+        <div class="row" data-k="D"><label class="r">Tag size<output id="tsO"></output><input id="ts" type="range" min="38" max="65" step="1" value="48"></label><label class="r" id="sqL">Slot width<output id="sqO"></output><input id="sq" type="range" min="2" max="6" step="0.1" value="3.5"></label></div>
+        <div class="row" data-k="C"><label class="r">Width of each number<output id="csO"></output><input id="cs" type="range" min="18" max="50" step="1" value="28"></label><label class="r">How many pieces<output id="cqO"></output><input id="cq" type="range" min="10" max="300" step="5" value="80"></label></div>
+      </fieldset>
+      <fieldset data-k="T">
+        <legend>5. The letters</legend>
+        <div class="seg" role="group" aria-label="Letter style"><button type="button" id="mE" aria-pressed="false">Engrave them</button><button type="button" id="mC" aria-pressed="false">Cut and glue on</button></div>
+        <p class="hint" id="mH"></p>
+      </fieldset>
+    </form>
+    <div class="out">
+      <div class="stick">
+        <h2>Your preview</h2>
+        <div class="row" style="margin-bottom:12px"><label class="f">Your laser<select id="bed"><option value="big">Glowforge Basic, Plus or Pro</option><option value="aura">Glowforge Aura</option><option value="spark">Glowforge Spark</option></select></label></div>
+        <div class="pv" id="pv"></div>
+        <div class="pages" id="pg" hidden><button type="button" id="pgP" aria-label="Previous sheet">←</button><span id="pgT" role="status"></span><button type="button" id="pgN" aria-label="Next sheet">→</button></div>
+        <p class="warnmsg" id="warn" role="status" hidden></p>
+        <div class="key"><span><i style="background:#f00"></i>Red: cut</span><span id="kB"><i style="background:#000"></i>Black: engrave</span></div>
+        <div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><small id="kSl">Size</small><b id="kS">—</b></div><div><small id="kNl">On this sheet</small><b id="kN">—</b></div>
+        </div>
+        <div class="acts"><button type="button" class="btn" id="dl">Download SVG</button><button type="button" class="btn" id="dl2" hidden>Download letters</button></div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="hint">What you type stays on your device. Using a different laser? Pick the one closest in size.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div><h3>On a Glowforge</h3><p>Upload the SVG and drag it onto your material. Black shows up as an engrave step and red as a cut step. Check that both are set that way, and run the engrave first.</p></div>
+    <div><h3>What to use</h3><p>1/8 inch (3 mm) plywood or acrylic works for toppers and tags. Cardstock is great for confetti, but it catches fire easily, so watch it the whole time. Never cut vinyl or PVC.</p></div>
+    <div><h3>Got an Aura or Spark?</h3><p>Those can’t cut clear acrylic, and white and some blues don’t work either. Go with thin plywood, cardstock or a dark acrylic.</p></div>
+    <div><h3>Putting it in a cake</h3><p>Wash off the soot and let it dry. Laser plywood isn’t made to touch food, so slide a food-safe straw over each stick, or wrap the sticks before they go in.</p></div>
+    <div><h3>Tags that fit</h3><p>Using the rim slot? Cut one tag first and try it on your glass. Make the slot wider if it’s tight. Take tags off before you wash the glasses.</p></div>
+    <div><h3>About the confetti</h3><p>It’s for tables and photos, not for throwing or for putting on food. Pick up every piece after the party, especially with kids or pets around.</p></div>
+  </section>
+
+  <aside class="heads" aria-label="Disclaimer"><b>Heads up</b><p>Lasers can start fires, hurt your eyes and skin, and make toxic smoke. Only cut materials you know are safe, follow your machine’s manual, and never leave it running alone. Confetti and tags are choking hazards, so keep them away from little kids and pets, and topper sticks have pointed ends. You use this tool at your own risk, and we’re not responsible for injuries, damage or wasted material. We’re not connected with Glowforge. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+  <div class="next" style="margin-top:28px">
+    <a href="../guides/glowforge-studio.html"><small>Guide</small><span>Design your first cut</span></a>
+    <a href="../tools/keychain-maker.html"><small>Maker</small><span>Make a name keychain</span></a>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../tools/name-puzzle.html"><div class="art" data-art="puzzle" data-bg="#b9c6ae"></div><h3>Name puzzle maker</h3><p>Turn any name into a wooden puzzle with chunky letters that lift out of a tray. Type it in, pick a font, and download the files.</p><div class="meta"><span><b>Laser cutting</b> | Maker</span><span>Free SVG download</span></div></a>
+      <a class="card" href="../guides/laser-cutting-materials.html"><div class="art" data-art="sorted" data-bg="#b9c6ae"></div><h3>What’s safe to laser cut (and what’s not)</h3><p>Wood and acrylic, yes. PVC and vinyl, never. Here’s the full list, plus how to figure out what that mystery sheet is made of.</p><div class="meta"><span><b>Laser cutting</b> | Safety</span><span>Dec 21, 2026</span></div></a>
+      <a class="card" href="../tools/new-years-maker.html"><div class="art" data-art="newyear" data-bg="#34475a"></div><h3>New Year’s party maker</h3><p>Make a cake topper, drink tags with everyone’s name, and a pile of confetti. Sized for a Glowforge, and free to download.</p><div class="meta"><span><b>Laser cutting</b> | Maker</span><span>Free SVG download</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../make/">Make something</a></li><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+
+<script src="../js/art.js?v=20261225a"></script>
+<script src="../js/shapes.js?v=20261225a"></script>
+<script>
+{
+const {dist,trace,area,slim}=HOM_SHAPES,$=id=>document.getElementById(id),MM=25.4,WT={'Fredoka':600};
+// Safe cutting areas in mm, a little smaller than each machine's limit.
+const BED={big:[490,275],aura:[285,285],spark:[270,205]};
+const now=new Date(),YEAR=String(now.getFullYear()+(now.getMonth()>5?1:0));
+let unit='mm',font='Pacifico',kind='T',mode='E',shape='C',hang='H',mix='A',page=0,out=null,run=0,timer;
+$('t3').value=$('yr').value=$('cw').value=YEAR;
+const f=v=>+v.toFixed(3),F=(n,px)=>`${WT[n]||400} ${px}px "${n}", sans-serif`;
+const cv=(W,H)=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c.getContext('2d',{willReadFrequently:true})};
+const alpha=(x,W,H)=>{const p=x.getImageData(0,0,W,H).data,a=new Float32Array(W*H);for(let i=0;i<a.length;i++)a[i]=p[i*4+3]/255;return a};
+const box=Ls=>{let b=[1e9,1e9,-1e9,-1e9];for(const L of Ls)for(const [x,y] of L){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}return b};
+const path=(Ls,fn)=>Ls.map(L=>'M'+L.map(p=>{const q=fn(p);return f(q[0])+' '+f(q[1])}).join('L')+'Z').join('');
+const starPts=(x,y,R,r=.5)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*r:R;return [x+q*Math.cos(a),y+q*Math.sin(a)]});
+const poly=(x,P)=>{x.beginPath();P.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.fill()};
+// Grow a shape by b pixels, then soften inside corners by k pixels.
+function grow(a,W,H,b,k){
+  const D=dist(a,W,H),g=new Float64Array(W*H);for(let i=0;i<g.length;i++)g[i]=b-D[i];
+  if(!k)return g;
+  const v=new Float32Array(W*H);for(let i=0;i<g.length;i++)v[i]=Math.min(1,Math.max(0,.5-(g[i]+k)));
+  const E=dist(v,W,H);for(let i=0;i<g.length;i++)g[i]=Math.max(E[i]-k,g[i]);return g;
+}
+const inkLoops=(a,W,H,s)=>{const t=new Float64Array(W*H);for(let i=0;i<t.length;i++)t[i]=a[i]-.5;return trace(t,W,H).filter(L=>Math.abs(area(L))>.03*s*s).map(L=>slim(L,.008*s))};
+// Stand the letters on a thin bar, so the word is one piece.
+function onBar(t,fn,s,em){
+  const m=cv(8,8);m.font=F(fn,em*s);m.letterSpacing=.45*s+'px';const q=m.measureText(t),pad=2*s,l=q.actualBoundingBoxLeft,w=l+q.actualBoundingBoxRight,by=pad+q.actualBoundingBoxAscent,W=Math.ceil(w+2*pad),H=Math.ceil(by+Math.max(q.actualBoundingBoxDescent,2*s)+pad),c=cv(W,H);
+  c.font=m.font;c.letterSpacing=m.letterSpacing;c.fillText(t,pad+l,by);c.beginPath();c.roundRect(pad-.4*s,by-.7*s,w+.8*s,2.3*s,1.15*s);c.fill();
+  return [alpha(c,W,H),W,H];
+}
+// One word, traced once with 10 mm capitals and centered on 0,0. Outline mode joins the letters into one piece.
+const memo=new Map();
+function word(t,fn,join){
+  const key=fn+'|'+t+'|'+!!join;if(memo.has(key))return memo.get(key);
+  const x=cv(8,8);x.font=F(fn,200);const s=14,em=10/(x.measureText('H').actualBoundingBoxAscent/200),m=x.measureText(t),k=em/200,p=2.5;
+  const w=(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)*k,h=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)*k;
+  let r=null;
+  if(w>0&&h>0){
+    const W=Math.ceil((w+2*p)*s),H=Math.ceil((h+2*p)*s),c=cv(W,H);c.font=F(fn,em*s);c.fillText(t,(p+m.actualBoundingBoxLeft*k)*s,(p+m.actualBoundingBoxAscent*k)*s);
+    let a=alpha(c,W,H);if(join&&!t.trim())return null;const [ja,jw,jh]=join?onBar(t,fn,s,em):[a,W,H];let L=join?trace(grow(ja,jw,jh,.02*s,.3*s),jw,jh).filter(q=>Math.abs(area(q))>.8*s*s).map(q=>slim(q,.02*s)):inkLoops(a,W,H,s);
+    if(L.length){const b=box(L),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,big=Math.sign(area(L.reduce((u,v)=>Math.abs(area(v))>Math.abs(area(u))?v:u)));
+      r={L:L.map(q=>q.map(([X,Y])=>[(X-cx)/s,(Y-cy)/s])),w:(b[2]-b[0])/s,h:(b[3]-b[1])/s,n:L.filter(q=>Math.sign(area(q))===big).length}}
+  }
+  if(memo.size>300)memo.clear();memo.set(key,r);return r;
+}
+function topper(){
+  const t=['t1','t2','t3'].map(i=>$(i).value.trim()).filter(Boolean),sz=+$('sz').value,bd=+$('bd').value,sl=+$('sl').value,two=+$('sn').value===2,stars=$('st').checked;
+  if(!t.length)return {err:'Type something for the topper to say.'};
+  const x=cv(8,8);x.font=F(font,200);const em=sz/(x.measureText('H').actualBoundingBoxAscent/200),k=em/200;
+  const R=sz*.55,L=t.map((q,i)=>{const m=x.measureText(q),e=stars&&i===t.length-1?2*R*.951+Math.min(2,bd*.7):0;return {q,e,l:-m.actualBoundingBoxLeft*k,r:m.actualBoundingBoxRight*k,a:m.actualBoundingBoxAscent*k,d:m.actualBoundingBoxDescent*k}});
+  let y=0;L.forEach((q,i)=>{if(i)y+=Math.max(L[i-1].d+q.a+sz*.06,sz*1.08);q.y=y;q.w=q.r-q.l});
+  const wd=Math.max(...L.map(q=>q.w+2*q.e)),z=L.at(-1),top=Math.max(L[0].a,L.length===1&&stars?sz/2+R:0),ht=top+y+Math.max(z.d,stars?R-sz/2:0),m=bd+4,Wm=wd+2*m,Hm=ht+2*m+sl;
+  if(!(wd>0))return {err:'That font can’t draw those characters. Try different text.'};
+  if(wd>450)return {err:'That’s over 450 mm (18 inches) wide. Use smaller letters or fewer of them.'};
+  const s=Math.min(14,Math.sqrt(2.4e6/(Wm*Hm))),W=Math.ceil(Wm*s),H=Math.ceil(Hm*s),c=cv(W,H);c.font=F(font,em*s);
+  for(const q of L){const x0=m+(wd-q.w)/2,by=m+top+q.y;c.fillText(q.q,(x0-q.l)*s,by*s);if(q.e)for(const X of [x0-q.e+R*.951,x0+q.w+q.e-R*.951])poly(c,starPts(X*s,(by-sz/2)*s,R*s))}
+  const a=alpha(c,W,H),g=grow(a,W,H,bd*s,2.5*s),sw=5*s,c2=cv(W,H),lw=z.w+2*z.e;
+  // Each stick starts inside the shape above it, so it can't come loose.
+  let foot=0;for(let i=0;i<g.length;i++)if(g[i]>0)foot=(i/W)|0;
+  for(const u of two?[-.3,.3]:[0]){
+    const X=(m+wd/2+u*lw)*s;let hi=H;
+    for(const o of [-sw/2,-sw/4,0,sw/4,sw/2]){const q=Math.round(X+o);let Y=H-1;while(Y>0&&g[Y*W+q]<=0)Y--;hi=Math.min(hi,Y)}
+    const e=foot+sl*s;poly(c2,[[X-sw/2,hi-s],[X+sw/2,hi-s],[X+sw/2,e-7*s],[X+.6*s,e],[X-.6*s,e],[X-sw/2,e-7*s]]);
+  }
+  const b2=alpha(c2,W,H);for(let i=0;i<g.length;i++)g[i]=Math.max(g[i],b2[i]-.5);
+  const all=trace(g,W,H),sg=Math.sign(area(all.reduce((p,q)=>Math.abs(area(q))>Math.abs(area(p))?q:p)));
+  const O=all.filter(q=>Math.sign(area(q))===sg&&Math.abs(area(q))>1.5*s*s).map(q=>slim(q,.012*s)),I=inkLoops(a,W,H,s),b=box(O),i=box(I);
+  return {n:O.length,w:(b[2]-b[0])/s,h:(b[3]-b[1])/s,cut:path(O,p=>[(p[0]-b[0])/s,(p[1]-b[1])/s]),ink:path(I,p=>[(p[0]-b[0])/s,(p[1]-b[1])/s]),loose:path(I,p=>[(p[0]-i[0])/s,(p[1]-i[1])/s]),lw:(i[2]-i[0])/s,lh:(i[3]-i[1])/s};
+}
+// Drink tags. Shapes are drawn around x,y so they can be tiled on a sheet.
+function tagShape(R){
+  const rim=hang==='R',q=+$('sq').value,d=q/2,p=Math.min(16,.7*R);
+  if(shape==='S'){const Q=1.3*R,V=starPts(0,0,Q,.62);
+    return {w:2*.951*Q,h:1.809*Q,cy:-.0955*Q,hole:-(Q-8),name:[0,(rim?-.15:-.06)*Q,1.15*Q,(rim?.27:.3)*Q],year:[0,(rim?-.4:.26)*Q,.45*Q,.13*Q],
+      d:(x,y)=>'M'+V.map((v,i)=>i===5&&rim?`${f(x+d)} ${f(y+v[1]+.321*d)}V${f(y+v[1]-p+d)}A${d} ${d} 0 0 0 ${f(x-d)} ${f(y+v[1]-p+d)}V${f(y+v[1]+.321*d)}`:`${f(x+v[0])} ${f(y+v[1])}`).join('L')+'Z'}}
+  if(shape==='B'){const u=R/22.5,n=5.5*u,slot=(x,y)=>rim?`H${f(x+d)}V${f(y+35*u-p+d)}A${d} ${d} 0 0 0 ${f(x-d)} ${f(y+35*u-p+d)}V${f(y+35*u)}`:'';
+    return {w:24*u,h:70*u,cy:0,hole:-35*u+5.5,name:[0,(rim?6.5:15)*u,(rim?23:33)*u,13*u],turn:true,
+      d:(x,y)=>`M${f(x-n)} ${f(y-35*u)}H${f(x+n)}V${f(y-14*u)}C${f(x+n)} ${f(y-6*u)} ${f(x+12*u)} ${f(y-8*u)} ${f(x+12*u)} ${f(y+u)}V${f(y+32*u)}Q${f(x+12*u)} ${f(y+35*u)} ${f(x+9*u)} ${f(y+35*u)}${slot(x,y)}H${f(x-9*u)}Q${f(x-12*u)} ${f(y+35*u)} ${f(x-12*u)} ${f(y+32*u)}V${f(y+u)}C${f(x-12*u)} ${f(y-8*u)} ${f(x-n)} ${f(y-6*u)} ${f(x-n)} ${f(y-14*u)}Z`}}
+  const e=Math.sqrt(R*R-d*d);
+  return {w:2*R,h:2*R,cy:0,hole:-(R-5.5),name:[0,(rim?-.18:-.02)*R,(rim?1.5:1.55)*R,(rim?.48:.55)*R],year:[0,(rim?-.66:.52)*R,.75*R,.2*R],
+    d:(x,y)=>rim?`M${f(x+d)} ${f(y+e)}A${R} ${R} 0 1 0 ${f(x-d)} ${f(y+e)}V${f(y+R-p+d)}A${d} ${d} 0 0 1 ${f(x+d)} ${f(y+R-p+d)}Z`:`M${f(x-R)} ${f(y)}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z`};
+}
+const fit=(t,[cx,cy,bw,bh],x,y,turn)=>{const w=word(t,font);if(!w)return '';const k=Math.min(bw/w.w,bh/w.h);return path(w.L,turn?([X,Y])=>[x+cx+Y*k,y+cy-X*k]:([X,Y])=>[x+cx+X*k,y+cy+Y*k])};
+function tags([BW,BH]){
+  const all=$('nm').value.split('\n').map(v=>v.trim().slice(0,16)).filter(Boolean),N=all.slice(0,60),yr=$('yr').value.trim(),T=tagShape(+$('ts').value/2),g=3;
+  if(!N.length)return {err:'Type at least one name.'};
+  const nc=Math.floor((BW+g)/(T.w+g)),nr=Math.floor((BH+g)/(T.h+g)),per=nc*nr,pages=Math.ceil(N.length/per);page=Math.min(page,pages-1);
+  const P=N.slice(page*per,(page+1)*per).map((t,i)=>{const x=T.w/2+(i%nc)*(T.w+g),y=T.h/2-T.cy+((i/nc)|0)*(T.h+g);
+    return {cut:T.d(x,y),hole:hang==='H'?[f(x),f(y+T.hole),2]:null,ink:fit(t,T.name,x,y,T.turn)+(yr&&T.year?fit(yr,T.year,x,y):'')}});
+  const c=Math.min(P.length,nc),r=Math.ceil(P.length/nc);
+  return {P,pages,count:P.length,w:c*(T.w+g)-g,h:r*(T.h+g)-g,each:[T.w,T.h],bed:[BW,BH],cut_:all.length>60};
+}
+function confetti([BW,BH]){
+  const t=$('cw').value.trim(),S=+$('cs').value,want=+$('cq').value,g=2;
+  if(!t)return {err:'Type a year or a short word.'};
+  const w=word(t,'Fredoka',true);if(!w)return {err:'We can’t draw those characters. Try a year or a short word.'};
+  const k=S/w.w,q=S*.27,u=S*.0085,K={w:[S,w.h*k,(x,y)=>path(w.L,p=>[x+p[0]*k,y+p[1]*k])],s:[2*.951*q,1.809*q,(x,y)=>path([starPts(x,y+.0955*q,q)],p=>p)],b:[24*u,70*u,(x,y)=>{const X=v=>f(x+v*u),Y=v=>f(y+v*u);return `M${X(-5.5)} ${Y(-35)}H${X(5.5)}V${Y(-14)}C${X(5.5)} ${Y(-6)} ${X(12)} ${Y(-8)} ${X(12)} ${Y(1)}V${Y(32)}Q${X(12)} ${Y(35)} ${X(9)} ${Y(35)}H${X(-9)}Q${X(-12)} ${Y(35)} ${X(-12)} ${Y(32)}V${Y(1)}C${X(-12)} ${Y(-8)} ${X(-5.5)} ${Y(-6)} ${X(-5.5)} ${Y(-14)}Z`}]};
+  const P=[];let y=0,mx=0,my=0;
+  for(let r=0;P.length<want;r++){const [a,b,d]=K[mix==='A'?'wswb'[r%4]:'w'];if(y+b>BH)break;for(let x=0;x+a<=BW&&P.length<want;x+=a+g){P.push({cut:d(x+a/2,y+b/2),ink:''});mx=Math.max(mx,x+a)}my=y+b;y+=b+g}
+  const sx=[S/2,S+3+K.s[0]/2,S+6+K.s[0]+K.b[0]/2],sh=Math.max(K.w[1],mix==='A'?Math.max(K.s[1],K.b[1]):0);
+  return {P,demo:mix==='A'?[K.w[2](sx[0],sh/2)+K.s[2](sx[1],sh/2)+K.b[2](sx[2],sh/2),sx[2]+K.b[0]/2,sh]:[K.w[2](sx[0],sh/2),S,sh],pages:1,count:P.length,w:mx,h:my,each:[S,w.h*k],bed:[BW,BH],n:w.n,full:P.length<want};
+}
+const wrap=(w,h,b)=>{const W=f(w+2),H=f(h+2);return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="-1 -1 ${W} ${H}">${b}</svg>`};
+const RED='fill="none" stroke="#ff0000" stroke-width="0.1"',INK=d=>d?`<path d="${d}" fill="#000000" fill-rule="evenodd"/>`:'';
+function svg(k,letters){
+  if(kind==='T')return letters?wrap(k.lw,k.lh,`<path d="${k.loose}" ${RED}/>`):wrap(k.w,k.h,(mode==='E'?INK(k.ink):'')+`<path d="${k.cut}" ${RED}/>`);
+  return wrap(k.w,k.h,k.P.map(p=>INK(p.ink)).join('')+k.P.map(p=>p.hole?`<circle cx="${p.hole[0]}" cy="${p.hole[1]}" r="${p.hole[2]}" ${RED}/>`:'').join('')+k.P.map(p=>`<path d="${p.cut}" ${RED}/>`).join(''));
+}
+const len=v=>unit==='mm'?`${Math.round(v*10)/10} mm`:`${(v/MM).toFixed(2)} in`,size=(a,b)=>unit==='mm'?`${Math.round(a)} × ${Math.round(b)} mm`:`${(a/MM).toFixed(1)} × ${(b/MM).toFixed(1)} in`;
+const press=(p,ids,on)=>[...ids].forEach(i=>$(p+i).setAttribute('aria-pressed',i===on));
+async function draw(){
+  const id=++run,bed=BED[$('bed').value];
+  for(const i of ['sz','bd','sl','ts','sq','cs'])$(i+'O').textContent=len(+$(i).value);$('cqO').textContent=$('cq').value;
+  press('k','TDC',kind);press('m','EC',mode);press('s','CSB',shape);press('h','HR',hang);press('x','AY',mix);press('u',['Mm','In'],unit==='mm'?'Mm':'In');
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===font));
+  document.querySelectorAll('[data-k]').forEach(e=>e.hidden=!e.dataset.k.includes(kind));
+  $('sqL').hidden=hang!=='R';$('yrL').hidden=shape==='B';
+  $('dl2').hidden=!(kind==='T'&&mode==='C');$('kB').hidden=kind==='C'||(kind==='T'&&mode==='C');
+  $('mH').textContent=mode==='C'?'You’ll get two files: a plain base, and the letters to cut from another color.':'One file. The laser burns the words into the surface, then cuts the shape out.';
+  $('hang').textContent=hang==='R'?'The slot slides over the rim of a glass or plastic cup. Part of the tag hangs inside, so use it on glasses that aren’t filled to the top.':'Thread a ribbon or string through the hole and tie it around the stem.';
+  const need=kind==='C'?'Fredoka':font;let ok=true;try{ok=(await document.fonts.load(`${WT[need]||400} 40px "${need}"`,'Happy 2027')).length>0}catch(e){ok=false}
+  if(id!==run)return;if(!ok)memo.clear();
+  const k=kind==='T'?topper():kind==='D'?tags(bed):confetti(bed),w=$('warn');out=k.err?null:k;$('dl').disabled=$('dl2').disabled=!out;$('msg').textContent='';
+  $('pg').hidden=!(k.pages>1);
+  if(k.err){w.textContent=k.err;w.hidden=false;$('pv').innerHTML='';$('kS').textContent=$('kN').textContent='—';return}
+  const tips=[];
+  if(kind==='T'){
+    $('kSl').textContent='Size with sticks';$('kS').textContent=size(k.w,k.h);$('kNl').textContent='Fits your laser';
+    const fits=k.w<=bed[0]&&k.h<=bed[1],turn=k.h<=bed[0]&&k.w<=bed[1];$('kN').textContent=fits?'Yes':turn?'Turned sideways':'No';
+    $('dl').textContent=mode==='C'?'Download base':'Download SVG';
+    const C=mode==='C';$('pv').innerHTML=`<svg role="img" aria-label="Preview of your cake topper" viewBox="-2 -2 ${k.w+4} ${k.h+4}"><path d="${k.cut}" fill="#e6c795" stroke="#f00"/><path d="${k.ink}" fill="${C?'#f26419':'#4a2c12'}" fill-rule="evenodd"${C?' stroke="#f00"':''}/></svg>`;
+    if(k.n>1)tips.push(`This would come out in ${k.n} pieces. Make the border thicker.`);
+    if(!fits&&!turn)tips.push('This is too big for the laser you picked. Make the letters smaller or the sticks shorter.');
+  }else{
+    $('kSl').textContent=kind==='D'?'Each tag':'Each number';$('kS').textContent=size(...k.each);$('kNl').textContent='On this sheet';$('kN').textContent=kind==='D'?`${k.count} tag${k.count>1?'s':''}`:`${k.count} pieces`;
+    $('pgT').textContent=`Sheet ${page+1} of ${k.pages}`;$('pgP').disabled=!page;$('pgN').disabled=page>=k.pages-1;$('dl').textContent=k.pages>1?`Download sheet ${page+1}`:'Download SVG';
+    const [bw,bh]=k.bed,cut=k.P.map(p=>p.cut+(p.hole?`M${p.hole[0]-2} ${p.hole[1]}a2 2 0 1 1 4 0a2 2 0 1 1 -4 0Z`:'')).join(''),art=`<path d="${cut}" fill="#e6c795" fill-rule="evenodd" stroke="#f00"/><path d="${k.P.map(p=>p.ink).join('')}" fill="#4a2c12" fill-rule="evenodd"/>`;
+    // A close-up of the first few pieces, then the whole sheet.
+    const n=shape==='B'?4:2,zoom=k.demo||[k.P.slice(0,n).map(p=>p.cut+(p.hole?`M${p.hole[0]-2} ${p.hole[1]}a2 2 0 1 1 4 0a2 2 0 1 1 -4 0Z`:'')).join(''),Math.min(k.count,n)*(k.each[0]+3)-3,k.each[1],k.P.slice(0,n).map(p=>p.ink).join('')];
+    $('pv').innerHTML=`<svg class="zoom" aria-hidden="true" viewBox="-1 -1 ${f(zoom[1]+2)} ${f(zoom[2]+2)}"><path d="${zoom[0]}" fill="#e6c795" fill-rule="evenodd" stroke="#f00"/>${zoom[3]?`<path d="${zoom[3]}" fill="#4a2c12" fill-rule="evenodd"/>`:''}</svg><svg role="img" aria-label="Preview of your sheet of ${kind==='D'?'drink tags':'confetti'}" viewBox="-6 -6 ${bw+12} ${bh+12}"><rect x="-5" y="-5" width="${bw+10}" height="${bh+10}" fill="#fff" stroke="#b9b8b3"/>${art}</svg>`;
+    if(k.cut_)tips.push('That’s more than 60 names. We used the first 60, so make the rest in a second batch.');
+    if(kind==='C'&&k.n>1)tips.push('Part of this would come out as a loose piece. Numbers and capital letters work best.');
+    if(k.full)tips.push(`That’s all that fits on one sheet: ${k.count} pieces. Run the file again to make more.`);
+  }
+  if(!ok)tips.push('That font didn’t load, so this is a backup font. Check your internet and refresh the page.');
+  w.textContent=tips.join(' ');w.hidden=!tips.length;
+}
+const soon=()=>{clearTimeout(timer);timer=setTimeout(draw,80)};
+$('f').addEventListener('input',soon);$('f').addEventListener('submit',e=>e.preventDefault());
+const seg=(p,ids,fn)=>[...ids].forEach(i=>$(p+i).onclick=()=>{fn(i);page=0;draw()});
+seg('k','TDC',v=>kind=v);seg('m','EC',v=>mode=v);seg('s','CSB',v=>shape=v);seg('h','HR',v=>hang=v);seg('x','AY',v=>mix=v);seg('u',['Mm','In'],v=>unit=v.toLowerCase());
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{font=b.dataset.f;draw()});
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const v=b.dataset.say.split('|');$('t1').value=v[0];$('t2').value=v[1];$('t3').value=v[2]||YEAR;draw()});
+$('pgP').onclick=()=>{page--;draw()};$('pgN').onclick=()=>{page++;draw()};
+async function save(letters){
+  clearTimeout(timer);await draw();if(!out)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg(out,letters)],{type:'image/svg+xml'}));
+  a.download=(kind==='T'?'cake-topper'+(mode==='C'?letters?'-letters':'-base':''):kind==='D'?'drink-tags'+(out.pages>1?`-sheet-${page+1}`:''):'confetti')+'.svg';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent='Downloaded. Check the size after you import it.';
+}
+$('dl').onclick=()=>save(false);$('dl2').onclick=()=>save(true);
+window.NY={topper,tags,confetti,svg,set:o=>{({kind=kind,mode=mode,shape=shape,hang=hang,mix=mix,font=font}=o)},BED};
+draw();
+}
+</script>
+</body>
+</html>
