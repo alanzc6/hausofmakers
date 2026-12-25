@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261223c">
-<script src="../js/site.js?v=20261223c" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=20261224a">
+<script src="../js/site.js?v=20261224a" defer></script>
 <style>
 .layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
 .layers>div{padding:14px;text-align:center}.layers>div+div{border-left:1px solid var(--rule)}
@@ -144,7 +144,12 @@
 
     <section id="first-layer">
       <h2>How to read the first layer</h2>
-      <p>The gap between the nozzle and the bed on that first layer is called the <b>Z offset</b>. You want it about as thick as a sheet of paper. Get up close and look at the lines as they go down:</p>
+      <p>The gap between the nozzle and the bed on that first layer is called the <b>Z offset</b>. You want it about as thick as a sheet of paper. Get up close and look at the lines as they go down.</p>
+      <figure class="photo">
+        <img src="../img/photos/first-layers.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Close-up of a 3D printer nozzle laying down the first few layers of a small red print">
+        <figcaption><span>This is the spot to watch: right where the nozzle meets the print.</span><span>Photo: <a href="https://unsplash.com/photos/W_SYA5yU9p8" target="_blank" rel="noopener">Jakub Żerdzicki / Unsplash</a></span></figcaption>
+      </figure>
+      <p>Here’s what those lines are telling you:</p>
       <figure class="fig">
         <div class="layers">
           <div>
@@ -244,7 +249,7 @@
   </div>
   <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
 </footer>
-<script src="../js/art.js?v=20261223c"></script>
+<script src="../js/art.js?v=20261224a"></script>
 <script>
 {for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
 </script>

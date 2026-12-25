@@ -217,3 +217,8 @@ td:first-child{font-weight:500}
 .heads p{margin:0;font-size:15px;line-height:1.45;max-width:none}
 .heads a{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
 @media(max-width:600px){.heads{flex-direction:column}}
+
+/* photos in guides */
+.photo{margin:22px 0 26px;border:1px solid var(--rule)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--paper)}
+.photo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px 14px;border-top:1px solid var(--rule);font-size:14px;line-height:1.4;color:var(--mute)}
