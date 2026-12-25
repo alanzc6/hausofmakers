@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentine’s maker: free laser cut heart SVG files · Haus of Makers</title>
+<meta name="description" content="Make puzzle hearts, class valentines with dinosaurs and robots, candy hearts and a wooden rose. Free SVG files for Glowforge and other lasers.">
+<link rel="canonical" href="https://hausofmakers.com/tools/valentine-maker.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="Valentine’s maker">
+<meta property="og:description" content="Make puzzle hearts, class valentines with dinosaurs and robots, candy hearts and a wooden rose. Free SVG files for Glowforge and other lasers.">
+<meta property="og:url" content="https://hausofmakers.com/tools/valentine-maker.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/valentine-maker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Valentine’s maker">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Valentine’s maker", "description": "Make puzzle hearts, class valentines with dinosaurs and robots, candy hearts and a wooden rose. Free SVG files for Glowforge and other lasers.", "url": "https://hausofmakers.com/tools/valentine-maker.html", "image": "https://hausofmakers.com/img/og/valentine-maker.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hausofmakers.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Valentine’s maker", "item": "https://hausofmakers.com/tools/valentine-maker.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo+Narrow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lobster&family=Courgette&family=Chewy&family=Fredoka:wght@600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261225b">
+<script src="../js/site.js?v=20261225b" defer></script>
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.tool>form,.tool>.out{all:unset;display:block;padding:0 clamp(16px,2.4vw,32px) 28px}
+.tool>form{padding-left:0}
+.tool>.out{border-left:1px solid var(--rule);padding-right:0}
+@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.tool>form,.tool>.out{padding-inline:0}.tool>.out{border-left:0;border-top:1px solid var(--rule);padding-top:20px}}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:16px 0 8px}
+legend{font:24px/1.1 var(--d);text-transform:uppercase;padding:0 0 10px;float:left;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;clear:both}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;text-transform:uppercase;color:var(--mute)}
+label.f input,label.f select{font:16px var(--s);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:10px 10px;min-height:44px;width:100%;text-transform:none}
+label.f input:focus,label.f select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.unit{position:relative}.unit input{padding-right:3.2em}.unit span{position:absolute;right:10px;top:50%;translate:0 -50%;font-size:14px;color:var(--mute);text-transform:none;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;clear:both}
+.seg{display:flex;border:1px solid var(--rule);margin-bottom:12px;clear:both;width:max-content;max-width:100%}
+.seg button{font:500 13px var(--s);text-transform:uppercase;border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.est{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px;padding:12px;background:var(--paper);border:1px dashed var(--hair)}
+.est label.f{flex:1 1 180px}
+.out{position:relative}
+.stick{position:sticky;top:16px}
+.out h2{font-size:24px;text-transform:uppercase;padding:16px 0 10px;border-top:1px solid var(--rule)}
+.total{font:clamp(56px,7vw,88px)/1 var(--d);color:var(--acc);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.sub{font:italic 500 20px/1.3 var(--i);color:var(--mute);margin:0 0 18px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);margin-bottom:18px}
+.kv div{padding:10px 10px 10px 0}.kv div+div{border-left:1px solid var(--hair);padding-left:12px}
+.kv small{display:block;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.kv b{font:24px/1.2 var(--d);font-weight:400;font-variant-numeric:tabular-nums}
+.bars{list-style:none;margin:0 0 18px;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.bars li span:last-of-type{font-variant-numeric:tabular-nums;font-weight:500}
+.bars i{grid-column:1/-1;height:8px;background:var(--hair);display:block}
+.bars i b{display:block;height:100%;background:var(--ink)}
+.bars li:first-child i b{background:var(--acc)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.msg{font-size:13px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:8px}
+.how>div{padding:18px 20px 18px 0}
+.how h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.how p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.pv{background:var(--paper);border:1px solid var(--rule);padding:14px;margin:4px 0 8px}
+.pv svg{display:block;width:100%;height:auto;max-height:300px}.pv path{vector-effect:non-scaling-stroke;stroke-width:1.5px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.res{border:1px solid var(--rule);background:var(--paper);padding:16px 18px;margin-top:14px;clear:both}
+.res p{margin:0 0 8px;font-size:17px}.res p:last-child{margin:0}.res .big{font:44px/1 var(--d);color:var(--acc);margin:0 0 8px}
+.how{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.tool>form{display:contents}.tool>.out{order:1;border-top:0;padding-top:0}.tool fieldset:last-of-type{order:2}}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));clear:both;border-top:1px solid var(--hair);border-left:1px solid var(--hair);margin-bottom:4px}
+.fonts button{border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:none;color:var(--ink);min-height:54px;padding:6px 4px;font-size:19px;line-height:1.2;cursor:pointer;overflow:hidden;white-space:nowrap}
+.fonts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fonts button:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+label.r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;text-transform:uppercase;color:var(--mute);clear:both}
+label.r output{color:var(--ink);font-size:15px;text-transform:none;font-variant-numeric:tabular-nums}
+label.r input{grid-column:1/-1;width:100%;min-height:32px;margin:0;accent-color:var(--acc)}
+.row:has(.r){grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.row+.row,.seg+.row{margin-top:12px}
+.warnmsg{border-left:3px solid var(--acc);background:var(--paper);padding:10px 14px;margin:0 0 14px;font-size:16px}
+[hidden]{display:none!important}
+.pv svg{max-height:340px}
+@media(max-width:820px){.tool fieldset:last-of-type,.tool fieldset{order:2}.tool fieldset:first-of-type{order:0}}
+label.f textarea{font:16px/1.5 var(--s);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:10px;width:100%;min-height:150px;resize:vertical;text-transform:none}
+label.f textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+label.c{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;clear:both;cursor:pointer}label.c input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.seg.big{width:100%}.seg.big button{flex:1;min-height:56px;font-size:15px}
+.say{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;clear:both}.say button{font:15px var(--s);border:1px solid var(--hair);background:none;color:var(--ink);padding:0 12px;min-height:40px;cursor:pointer}.say button:hover{border-color:var(--ink)}
+.pages{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:15px}.pages button{font:18px var(--s);border:1px solid var(--rule);background:none;color:var(--ink);width:44px;min-height:40px;cursor:pointer}.pages button:disabled{opacity:.3;cursor:default}
+.pv .zoom{max-height:200px;margin-bottom:12px}.pv .zoom~svg path{stroke-width:.8px}
+.seg button{min-height:44px}.seg.tri{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.seg.tri button:nth-child(3n+1){border-left:0}.seg.tri button:nth-child(n+4){border-top:1px solid var(--rule)}.pv .zoom.tall{max-height:300px}@media(max-width:560px){.seg.four{display:grid;grid-template-columns:1fr 1fr}.seg.four button:nth-child(3){border-left:0}.seg.four button:nth-child(n+3){border-top:1px solid var(--rule)}}.kv b{font-size:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools">Electronics &amp; tools</a>
+    <a href="../make/" aria-current="page">Make</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="phead">
+    <div class="meta"><span><b>Laser cutting</b> | Maker</span><span>Free SVG download</span></div>
+    <h1>Valentine’s maker</h1>
+    <p class="dek">Make a puzzle heart for two or the whole family, class valentines with dinosaurs and robots, candy hearts, or a rose that never wilts. Sized for a Glowforge, and good on other lasers too.</p>
+  </header>
+
+  <section class="tool">
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>1. What are you making?</legend>
+        <div class="seg big four" role="group" aria-label="Project"><button type="button" id="jP" aria-pressed="false">Puzzle heart</button><button type="button" id="jN" aria-pressed="false">Class valentines</button><button type="button" id="jC" aria-pressed="false">Candy hearts</button><button type="button" id="jR" aria-pressed="false">Wooden rose</button></div>
+      </fieldset>
+      <fieldset data-k="P">
+        <legend>2. Who’s it for?</legend>
+        <div class="seg" role="group" aria-label="How many pieces"><button type="button" id="q2" aria-pressed="false">2 pieces</button><button type="button" id="q3" aria-pressed="false">3 pieces</button><button type="button" id="q4" aria-pressed="false">4 pieces</button></div>
+        <div class="row">
+          <label class="f" id="n1L"><span id="n1T">Left half</span><input id="n1" type="text" maxlength="14" value="Sam" autocomplete="off" spellcheck="false"></label>
+          <label class="f" id="n2L"><span id="n2T">Right half</span><input id="n2" type="text" maxlength="14" value="Alex" autocomplete="off" spellcheck="false"></label>
+          <label class="f" id="n3L"><span id="n3T">Bottom left</span><input id="n3" type="text" maxlength="14" value="Maya" autocomplete="off" spellcheck="false"></label>
+          <label class="f" id="n4L"><span id="n4T">Bottom right</span><input id="n4" type="text" maxlength="14" value="Leo" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <p class="hint">Two for a couple or best friends, three or four for a family. The pieces lock together, and short names come out the biggest.</p>
+      </fieldset>
+      <fieldset data-k="N">
+        <legend>2. Who’s in the class?</legend>
+        <label class="f" style="clear:both">Names, one on each line<textarea id="nm" autocomplete="off" spellcheck="false">Maya
+Jordan
+Sam
+Priya
+Leo
+Olivia</textarea></label>
+        <p class="hint">Up to 60 names, and up to 16 letters each. Paste the whole class list if you’ve got one.</p>
+        <div style="height:12px"></div>
+        <div class="seg tri" role="group" aria-label="Shape"><button type="button" id="lH" aria-pressed="false">Heart</button><button type="button" id="lS" aria-pressed="false">Star</button><button type="button" id="lD" aria-pressed="false">Dinosaur</button><button type="button" id="lK" aria-pressed="false">Rocket</button><button type="button" id="lB" aria-pressed="false">Robot</button><button type="button" id="lM" aria-pressed="false">Mix them up</button></div>
+        <label class="c" id="joL"><input id="jo" type="checkbox" checked>Add a joke that goes with the shape</label>
+        <div class="row"><label class="f" id="msL">Small message (optional)<input id="ms" type="text" maxlength="24" value="You rock!" autocomplete="off"></label></div>
+      </fieldset>
+      <fieldset data-k="C">
+        <legend>2. What do they say?</legend>
+        <label class="f" style="clear:both">Messages, one on each line<textarea id="ph" autocomplete="off" spellcheck="false">BE MINE
+XOXO
+HUG ME
+CUTIE PIE
+MAKE STUFF
+TEXT ME
+SWEET
+YOU ROCK</textarea></label>
+        <p class="hint">Keep them short, up to 20 letters. Two or more words get split onto two lines.</p>
+      </fieldset>
+      <fieldset data-k="R">
+        <legend>2. Who’s it for?</legend>
+        <div class="row">
+          <label class="f">Right leaf<input id="r1" type="text" maxlength="14" value="For Mom" autocomplete="off" spellcheck="false"></label>
+          <label class="f">Left leaf (optional)<input id="r2" type="text" maxlength="14" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <p class="hint">Leave a leaf blank and it gets veins like a real one.</p>
+      </fieldset>
+      <fieldset>
+        <legend>3. Pick a font</legend>
+        <div class="fonts" role="group" aria-label="Font"><button type="button" data-f="Pacifico" aria-pressed="false" style="font-family:'Pacifico';font-weight:400">Pacifico</button><button type="button" data-f="Lobster" aria-pressed="false" style="font-family:'Lobster';font-weight:400">Lobster</button><button type="button" data-f="Courgette" aria-pressed="false" style="font-family:'Courgette';font-weight:400">Courgette</button><button type="button" data-f="Chewy" aria-pressed="false" style="font-family:'Chewy';font-weight:400">Chewy</button><button type="button" data-f="Fredoka" aria-pressed="false" style="font-family:'Fredoka';font-weight:600">Fredoka</button><button type="button" data-f="Lilita One" aria-pressed="false" style="font-family:'Lilita One';font-weight:400">Lilita One</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>4. Size</legend>
+        <div class="seg" role="group" aria-label="Units"><button type="button" id="uMm" aria-pressed="false">Millimeters</button><button type="button" id="uIn" aria-pressed="false">Inches</button></div>
+        <div class="row" data-k="P"><label class="r">Heart width<output id="hwO"></output><input id="hw" type="range" min="60" max="180" step="5" value="100"></label></div>
+        <div class="row" data-k="N"><label class="r">Width<output id="nwO"></output><input id="nw" type="range" min="45" max="90" step="1" value="60"></label></div>
+        <div class="row" data-k="C"><label class="r">Heart width<output id="cwO"></output><input id="cw" type="range" min="30" max="70" step="1" value="40"></label><label class="r">How many of each<output id="ccO"></output><input id="cc" type="range" min="1" max="10" step="1" value="1"></label></div>
+ <div class="row" data-k="R"><label class="r">Rose height<output id="rhO"></output><input id="rh" type="range" min="150" max="270" step="5" value="200"></label><label class="r">How many roses<output id="rcO"></output><input id="rc" type="range" min="1" max="12" step="1" value="1"></label></div>
+        <label class="c" id="hoL"><input id="ho" type="checkbox"><span id="hoT"></span></label>
+      </fieldset>
+    </form>
+    <div class="out">
+      <div class="stick">
+        <h2>Your preview</h2>
+        <div class="row" style="margin-bottom:12px"><label class="f">Your laser<select id="bed"><option value="big">Glowforge Basic, Plus or Pro</option><option value="aura">Glowforge Aura</option><option value="spark">Glowforge Spark</option></select></label></div>
+        <div class="pv" id="pv"></div>
+        <div class="pages" id="pg" hidden><button type="button" id="pgP" aria-label="Previous sheet">←</button><span id="pgT" role="status"></span><button type="button" id="pgN" aria-label="Next sheet">→</button></div>
+        <p class="warnmsg" id="warn" role="status" hidden></p>
+        <div class="key"><span><i style="background:#f00"></i>Red: cut</span><span id="kB"><i style="background:#000"></i>Black: engrave</span></div>
+        <div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><small id="kSl">Size</small><b id="kS">—</b></div><div><small id="kNl">On this sheet</small><b id="kN">—</b></div>
+        </div>
+        <div class="acts"><button type="button" class="btn" id="dl">Download SVG</button><button type="button" class="btn" id="dl2" hidden>Download letters</button></div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="hint">What you type stays on your device. Using a different laser? Pick the one closest in size.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div><h3>On a Glowforge</h3><p>Upload the SVG and drag it onto your material. Black shows up as an engrave step and red as a cut step. Check that both are set that way, and run the engrave first.</p></div>
+    <div><h3>What to use</h3><p>1/8 inch (3 mm) plywood or acrylic works for everything here. Pink or red acrylic looks great if your laser can cut it. Cardstock is fine for class valentines, but watch it closely because it catches fire easily. Never cut vinyl or PVC.</p></div>
+    <div><h3>Make it two colors</h3><p>Cut the puzzle heart twice, once from each color. Swap the halves and you’ve got two hearts, each with one half of each color.</p></div>
+    <div><h3>If the pieces are loose</h3><p>One cut makes both sides of the puzzle line, so the gap is as wide as your laser beam. On most lasers that’s a small wiggle. If yours falls apart, use thicker material or a bigger heart.</p></div>
+    <div><h3>Valentines for a class</h3><p>Tie each one to a pencil or a treat bag with ribbon. Wipe off the soot first so it doesn’t end up on little hands. Got more than one class? Do one list at a time.</p></div>
+    <div><h3>Making the rose</h3><p>The stem is the weak spot. On real wood, run the grain up and down the stem so it doesn’t snap. Red and green paint makes it look great, and a dozen makes a bouquet.</p></div>
+  </section>
+
+  <aside class="heads" aria-label="Disclaimer"><b>Heads up</b><p>Lasers can start fires, hurt your eyes and skin, and make toxic smoke. Only cut materials you know are safe, follow your machine’s manual, and never leave it running alone. Small pieces are a choking hazard, so keep them away from kids under 3 and pets, and don’t mix candy hearts in with real candy. You use this tool at your own risk, and we’re not responsible for injuries, damage or wasted material. We’re not connected with Glowforge. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+  <div class="next" style="margin-top:28px">
+    <a href="../guides/glowforge-studio.html"><small>Guide</small><span>Design your first cut</span></a>
+    <a href="../tools/keychain-maker.html"><small>Maker</small><span>Make a name keychain</span></a>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../tools/valentine-maker.html"><div class="art" data-art="valentine" data-bg="#a8414f"></div><h3>Valentine’s maker</h3><p>Make a puzzle heart with two names, valentines for a whole class, or candy hearts that say whatever you want.</p><div class="meta"><span><b>Laser cutting</b> | Maker</span><span>Free SVG download</span></div></a>
+      <a class="card" href="../guides/laser-cutting-materials.html"><div class="art" data-art="sorted" data-bg="#b9c6ae"></div><h3>What’s safe to laser cut (and what’s not)</h3><p>Wood and acrylic, yes. PVC and vinyl, never. Here’s the full list, plus how to figure out what that mystery sheet is made of.</p><div class="meta"><span><b>Laser cutting</b> | Safety</span><span>Dec 21, 2026</span></div></a>
+      <a class="card" href="../tools/new-years-maker.html"><div class="art" data-art="newyear" data-bg="#34475a"></div><h3>New Year’s party maker</h3><p>Make a cake topper, drink tags with everyone’s name, and a pile of confetti. Sized for a Glowforge, and free to download.</p><div class="meta"><span><b>Laser cutting</b> | Maker</span><span>Free SVG download</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, electronics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Electronics &amp; tools</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../make/">Make something</a></li><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+
+<script src="../js/art.js?v=20261225b"></script>
+<script src="../js/shapes.js?v=20261225b"></script>
+<script>
+{
+const {dist,trace,area,slim}=HOM_SHAPES,$=id=>document.getElementById(id),MM=25.4,WT={'Fredoka':600};
+// Safe cutting areas in mm, a little smaller than each machine's limit.
+const BED={big:[490,275],aura:[285,285],spark:[270,205]};
+let unit='mm',font='Pacifico',kind='P',page=0,out=null,run=0,timer;
+const hole={P:false,N:true,C:false,R:false},pick={P:'Pacifico',N:'Chewy',C:'Lilita One',R:'Pacifico'};
+let parts=2,look='H';
+const f=v=>+v.toFixed(3),F=(n,px)=>`${WT[n]||400} ${px}px "${n}", sans-serif`;
+const cv=(W,H)=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c.getContext('2d',{willReadFrequently:true})};
+const alpha=(x,W,H)=>{const p=x.getImageData(0,0,W,H).data,a=new Float32Array(W*H);for(let i=0;i<a.length;i++)a[i]=p[i*4+3]/255;return a};
+const box=Ls=>{let b=[1e9,1e9,-1e9,-1e9];for(const L of Ls)for(const [x,y] of L){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}return b};
+const path=(Ls,fn)=>Ls.map(L=>'M'+L.map(p=>{const q=fn(p);return f(q[0])+' '+f(q[1])}).join('L')+'Z').join('');
+// Grow a shape by b pixels, then soften inside corners by k pixels.
+function grow(a,W,H,b,k){
+  const D=dist(a,W,H),g=new Float64Array(W*H);for(let i=0;i<g.length;i++)g[i]=b-D[i];
+  if(!k)return g;
+  const v=new Float32Array(W*H);for(let i=0;i<g.length;i++)v[i]=Math.min(1,Math.max(0,.5-(g[i]+k)));
+  const E=dist(v,W,H);for(let i=0;i<g.length;i++)g[i]=Math.max(E[i]-k,g[i]);return g;
+}
+const inkLoops=(a,W,H,s)=>{const t=new Float64Array(W*H);for(let i=0;i<t.length;i++)t[i]=a[i]-.5;return trace(t,W,H).filter(L=>Math.abs(area(L))>.03*s*s).map(L=>slim(L,.008*s))};
+// One line of text, traced once with 10 mm capitals and centered on 0,0.
+const memo=new Map();
+function word(t){
+  const key=font+'|'+t;if(memo.has(key))return memo.get(key);
+  const x=cv(8,8);x.font=F(font,200);const s=14,em=10/(x.measureText('H').actualBoundingBoxAscent/200),m=x.measureText(t),k=em/200,p=2.5;
+  const w=(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)*k,h=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)*k;let r=null;
+  if(w>0&&h>0){
+    const W=Math.ceil((w+2*p)*s),H=Math.ceil((h+2*p)*s),c=cv(W,H);c.font=F(font,em*s);c.fillText(t,(p+m.actualBoundingBoxLeft*k)*s,(p+m.actualBoundingBoxAscent*k)*s);
+    const L=inkLoops(alpha(c,W,H),W,H,s);
+    if(L.length){const b=box(L),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;r={L:L.map(q=>q.map(([X,Y])=>[(X-cx)/s,(Y-cy)/s])),w:(b[2]-b[0])/s,h:(b[3]-b[1])/s}}
+  }
+  if(memo.size>300)memo.clear();memo.set(key,r);return r;
+}
+
+// The heart, for a width of 1: two circles joined to a point. 0,0 is the middle of the circles.
+const A=.22,R=.28,T=.62,TOP=-Math.sqrt(R*R-A*A),DD=Math.hypot(A,T),HH=Math.acos(R/DD),UA=Math.atan2(T,-A)-HH,TX=A+R*Math.cos(UA),TY=R*Math.sin(UA),
+  E=.06/Math.hypot(TX,T-TY),QX=TX*E,QY=T+(TY-T)*E,TIP=(QY+T)/2,TALL=R+TIP;
+// Right side runs from the dip at the top down to the tip, left side runs from the tip back up.
+const P=(x,y,w)=>(X,Y)=>`${f(x+X*w)} ${f(y+Y*w)}`;
+const side=(p,w)=>`A${f(R*w)} ${f(R*w)} 0 1 1 ${p(TX,TY)}L${p(QX,QY)}Q${p(QX/2,(QY+T)/2)} ${p(0,TIP)}`;
+const back=(p,w)=>`Q${p(-QX/2,(QY+T)/2)} ${p(-QX,QY)}L${p(-TX,TY)}A${f(R*w)} ${f(R*w)} 0 1 1 ${p(0,TOP)}`;
+const heart=(x,y,w)=>{const p=P(x,y,w);return `M${p(0,TOP)}${side(p,w)}${back(p,w)}Z`};
+// The puzzle line: straight down the middle with one round tab.
+const KY=.25,KN=.032,KX=.012,KR=.05;
+const down=(p,w)=>`L${p(0,KY-KN)}L${p(KX,KY-KN)}A${f(KR*w)} ${f(KR*w)} 0 1 1 ${p(KX,KY+KN)}L${p(0,KY+KN)}L${p(0,TIP)}`;
+const up=(p,w)=>`L${p(0,KY+KN)}L${p(KX,KY+KN)}A${f(KR*w)} ${f(KR*w)} 0 1 0 ${p(KX,KY-KN)}L${p(0,KY-KN)}L${p(0,TOP)}`;
+const split=(x,y,w)=>{const p=P(x,y,w);return `M${p(0,TOP)}${down(p,w)}`};
+const half=(x,y,w,left)=>{const p=P(x,y,w);return `M${p(0,TOP)}`+(left?down(p,w)+back(p,w):side(p,w)+up(p,w))+'Z'};
+// Fit lines of text into boxes, all at the same scale. Boxes are [middle x, middle y, width, height] in heart widths.
+function put(list,x,y,w){
+  const a=list.map(([t,b])=>[word(t),b]).filter(q=>q[0]);if(!a.length)return '';
+  const k=Math.min(...a.map(([q,b])=>Math.min(b[2]*w/q.w,b[3]*w/q.h)));
+  return a.map(([q,b])=>path(q.L,([X,Y])=>[x+b[0]*w+X*k,y+b[1]*w+Y*k])).join('');
+}
+// Cut lines for 3 and 4 pieces. Each has one round tab, and can be drawn from either end.
+const MID=.12,EX=A+Math.sqrt(R*R-MID*MID),N0=[0,TOP],C0=[0,MID],T0=[0,TIP],ER=[EX,MID],EL=[-EX,MID];
+const tab=(p,w,a,b,t,s)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l,nx=s*uy*KX,ny=-s*ux*KX,c=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],q=d=>[c[0]+ux*d,c[1]+uy*d],m=q(-KN),n=q(KN);
+  return `L${p(...m)}L${p(m[0]+nx,m[1]+ny)}A${f(KR*w)} ${f(KR*w)} 0 1 ${s>0?1:0} ${p(n[0]+nx,n[1]+ny)}L${p(...n)}L${p(...b)}`};
+const LINE={V1:[N0,C0,-TOP/(MID-TOP),1],V2:[C0,T0,(.4-MID)/(TIP-MID),1],HR:[C0,ER,.25/EX,1],HL:[EL,C0,1-.25/EX,1]};
+const go=(p,w,k,rev)=>{const [a,b,t,s]=LINE[k];return rev?tab(p,w,b,a,1-t,-s):tab(p,w,a,b,t,s)};
+function family(x,y,w,n){
+  const p=P(x,y,w),arc=q=>`A${f(R*w)} ${f(R*w)} 0 0 1 ${p(...q)}`,M=q=>'M'+p(...q),rt=arc([TX,TY])+`L${p(QX,QY)}Q${p(QX/2,(QY+T)/2)} ${p(...T0)}`,lt=`Q${p(-QX/2,(QY+T)/2)} ${p(-QX,QY)}L${p(-TX,TY)}`+arc(EL);
+  const top=[M(N0)+go(p,w,'V1')+go(p,w,'HL',1)+arc(N0)+'Z',M(N0)+arc(ER)+go(p,w,'HR',1)+go(p,w,'V1',1)+'Z'];
+  return {pieces:n===3?[...top,M(EL)+go(p,w,'HL')+go(p,w,'HR')+rt+lt+'Z']:[...top,M(C0)+go(p,w,'V2')+lt+go(p,w,'HL')+'Z',M(C0)+go(p,w,'HR')+rt+go(p,w,'V2',1)+'Z'],
+    lines:[M(N0)+go(p,w,'V1'),M(EL)+go(p,w,'HL')+go(p,w,'HR'),...(n===4?[M(C0)+go(p,w,'V2')]:[])]};
+}
+const SPOT={2:[[-.255,0,.36,.17],[.255,0,.36,.17]],3:[[-.23,-.13,.33,.12],[.23,-.13,.33,.12],[0,.235,.52,.13]],4:[[-.23,-.13,.33,.12],[.23,-.13,.33,.12],[-.17,.215,.27,.115],[.17,.215,.27,.115]]};
+function puzzle(){
+  const names=[1,2,3,4].slice(0,parts).map(i=>$('n'+i).value.trim()),w=+$('hw').value;if(!names.some(Boolean))return {err:'Type a name for each piece.'};
+  const x=w/2,y=R*w,hs=hole.P&&parts===2?[[f(x-.25*w),f(y-.278*w+5),2],[f(x+.25*w),f(y-.278*w+5),2]]:[];
+  const g=parts===2?{pieces:[half(x,y,w,true),half(x,y,w,false)],lines:[split(x,y,w)]}:family(x,y,w,parts);
+  return {w,h:TALL*w,cut:heart(x,y,w),...g,holes:hs,ink:names.map((t,i)=>t?put([[t,SPOT[parts][i]]],x,y,w):'').join(''),small:parts>2&&w<90};
+}
+// Shapes for class valentines, drawn once and traced. Sizes are in shape widths, with 0,0 near the middle.
+const SH={
+  S:{drop:7,joke:'You’re a star!',name:[0,-.02,.56,.15],msg:[0,.125,.44,.13],draw:x=>poly(x,starPts(0,.03,.5,.62)),ink:()=>''},
+  D:{joke:'You’re dino-mite!',at:-.02,name:[-.02,.1,.6,.15],msg:[-.02,.265,.46,.12],draw:x=>{
+      const e=(a,b,c,d,t=0)=>{x.beginPath();x.ellipse(a,b,c,d,t,0,7);x.fill()};e(-.02,.16,.4,.24);e(-.02,-.03,.11,.12);
+      for(const [a,b,q] of [[-.2,-.02,.055],[.14,-.01,.055],[-.32,.06,.045]])e(a,b,q,q);
+      x.beginPath();x.moveTo(-.22,-.02);x.quadraticCurveTo(-.45,.02,-.6,-.1);x.quadraticCurveTo(-.56,.22,-.28,.33);x.fill();
+      x.lineCap='round';x.lineWidth=.16;x.beginPath();x.moveTo(.25,.1);x.quadraticCurveTo(.36,-.05,.37,-.26);x.stroke();e(.44,-.29,.15,.095);
+      for(const a of [-.23,.14])x.fillRect(a-.065,.25,.14,.24)},
+    ink:(p,w)=>spot(p,w,.45,-.32,.018)+spot(p,w,.545,-.3,.008)},
+  K:{joke:'You’re out of this world!',name:[0,.045,.46,.14],msg:[0,.215,.44,.14],draw:x=>{
+      x.beginPath();x.moveTo(0,-.62);x.bezierCurveTo(.2,-.52,.29,-.3,.29,-.05);x.lineTo(.27,.34);x.lineTo(-.27,.34);x.lineTo(-.29,-.05);x.bezierCurveTo(-.29,-.3,-.2,-.52,0,-.62);x.fill();
+      for(const s of [1,-1]){x.beginPath();x.moveTo(s*.27,.05);x.quadraticCurveTo(s*.46,.18,s*.47,.48);x.lineTo(s*.24,.33);x.fill()}
+      x.beginPath();x.moveTo(-.17,.33);x.lineTo(-.13,.47);x.lineTo(-.07,.42);x.lineTo(0,.58);x.lineTo(.07,.42);x.lineTo(.13,.47);x.lineTo(.17,.33);x.fill()},
+    ink:(p,w)=>spot(p,w,0,-.19,.095)+spot(p,w,0,-.19,.07)},
+  B:{joke:'Beep boop, you rock!',name:[0,.1,.52,.13],msg:[0,.265,.46,.14],draw:x=>{
+      const q=(a,b,c,d,e)=>{x.beginPath();x.roundRect(a,b,c,d,e);x.fill()};q(-.32,.0,.64,.37,.06);q(-.25,-.33,.5,.3,.08);q(-.09,-.06,.18,.1,.01);q(-.03,-.42,.06,.12,.01);
+      x.beginPath();x.arc(0,-.47,.085,0,7);x.fill();for(const s of [1,-1]){q(s>0?.3:-.47,.05,.17,.09,.03);q(s>0?.38:-.47,.05,.09,.25,.04);q(s>0?.24:-.29,-.24,.05,.12,.02);q(s>0?.07:-.21,.35,.14,.13,.03)}},
+    ink:(p,w)=>spot(p,w,-.11,-.2,.045)+spot(p,w,.11,-.2,.045)+`M${p(-.1,-.11)}L${p(.1,-.11)}L${p(.1,-.075)}L${p(-.1,-.075)}Z`}
+};
+const poly=(x,Q)=>{x.beginPath();Q.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fill()};
+const starPts=(x,y,Q,q)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?Q*q:Q;return [x+r*Math.cos(a),y+r*Math.sin(a)]});
+const spot=(p,w,x,y,r)=>`M${p(x-r,y)}a${f(r*w)} ${f(r*w)} 0 1 1 ${f(2*r*w)} 0a${f(r*w)} ${f(r*w)} 0 1 1 ${f(-2*r*w)} 0Z`;
+const outer=(g,W,H,tol)=>{const L=trace(g,W,H),m=L.reduce((a,b)=>Math.abs(area(b))>Math.abs(area(a))?b:a);return slim(m,tol)};
+function shape(k){
+  const q=SH[k];if(q.L)return q;
+  const s=800,W=1.5*s,H=1.5*s,x=cv(W,H);x.setTransform(s,0,0,s,W/2,H/2);q.draw(x);
+  q.L=outer(grow(alpha(x,W,H),W,H,.015*s,.03*s),W,H,.35).map(([X,Y])=>[(X-W/2)/s,(Y-H/2)/s]);q.b=box([q.L]);
+  // The ribbon hole goes just under the highest point near the middle.
+  const c=q.at||0;q.top=Math.min(...q.L.filter(v=>Math.abs(v[0]-c)<.03).map(v=>v[1]));return q;
+}
+// A flat rose. The petals and veins are engraved, and a name goes on each leaf.
+const roses=new Map();
+function rose(h){
+  const k=h/240,stem=Math.max(6.5,5.5/k),key=stem.toFixed(2)+!$('r1').value.trim()+!$('r2').value.trim();if(roses.has(key))return roses.get(key);
+  const s=7,W=130*s,H=250*s,x=cv(W,H),y=cv(W,H);for(const c of [x,y]){c.setTransform(s,0,0,s,W/2-4*s,42*s);c.lineCap=c.lineJoin='round'}
+  const petals=(c,d,r,n,a,fn)=>{for(let i=0;i<n;i++){const t=a+i*2*Math.PI/n;c.beginPath();c.arc(d*Math.cos(t),d*Math.sin(t),r,0,7);fn()}};
+  const leaf=(c,X,Y,a)=>{c.save();c.translate(X,Y);c.rotate(a);c.beginPath();c.moveTo(-3,0);c.bezierCurveTo(12,-22,44,-20,66,0);c.bezierCurveTo(44,20,12,22,-3,0)};
+  petals(x,19,18,6,.3,()=>x.fill());
+  for(const t of [-1,1]){x.beginPath();x.moveTo(t*2,30);x.quadraticCurveTo(t*20,34,t*27,48);x.quadraticCurveTo(t*10,50,t*1,42);x.fill()}
+  x.lineWidth=stem;x.beginPath();x.moveTo(0,28);x.bezierCurveTo(9,90,-7,140,2,198);x.stroke();
+  const LF=[[2.5,112,-.5,1],[.5,150,Math.PI+.5,-1]];for(const l of LF){leaf(x,...l);x.fill();x.restore()}
+  // Petal lines: draw each ring over the last, then trim them back from the edge.
+  y.lineWidth=1.1;for(const [d,r,n,a] of [[19,18,6,.3],[12.5,14,5,.9],[7,10,4,.2],[3,6.5,3,1.1]])petals(y,d,r,n,a,()=>{y.globalCompositeOperation='destination-out';y.fill();y.globalCompositeOperation='source-over';y.stroke()});
+  y.beginPath();for(let t=0;t<9;t+=.2)y.lineTo(.5*t*Math.cos(t),.5*t*Math.sin(t));y.stroke();
+  y.globalCompositeOperation='destination-in';y.beginPath();for(let i=0;i<6;i++){const t=.3+i*Math.PI/3;y.moveTo(19*Math.cos(t)+15.5,19*Math.sin(t));y.arc(19*Math.cos(t),19*Math.sin(t),15.5,0,7)}y.arc(0,0,12,0,7);y.fill();y.globalCompositeOperation='source-over';
+  LF.forEach((l,i)=>{if($('r'+(i+1)).value.trim())return;leaf(y,...l);y.beginPath();y.moveTo(9,0);y.lineTo(54,0);for(const v of [18,29,40])for(const t of [-1,1]){y.moveTo(v,0);y.lineTo(v+8,t*8)}y.stroke();y.restore()});
+  const to=([X,Y])=>[X/s-65+4,Y/s-42],o=outer(grow(alpha(x,W,H),W,H,.3*s,1.5*s),W,H,.35).map(to),q={o,ink:inkLoops(alpha(y,W,H),W,H,s).map(L=>L.map(to)),b:box([o]),LF};
+  if(roses.size>12)roses.clear();roses.set(key,q);return q;
+}
+function bouquet([BW,BH]){
+  const h=+$('rh').value,want=+$('rc').value,q=rose(h),b=q.b,k=h/(b[3]-b[1]),w=(b[2]-b[0])*k,g=3,fit=(a,c)=>[Math.floor((BW+g)/(a+g)),Math.floor((BH+g)/(c+g))],up=fit(w,h),lie=fit(h,w),turn=lie[0]*lie[1]>up[0]*up[1],[nc,nr]=turn?lie:up,per=nc*nr;
+  if(!per)return {err:'That’s too tall for the laser you picked. Make the rose shorter.'};
+  const pages=Math.ceil(want/per);page=Math.min(page,pages-1);const n=Math.min(per,want-page*per),cw=turn?h:w,ch=turn?w:h;
+  const leaf=q.LF.map(([X,Y,a],i)=>{const t=$('r'+(i+1)).value.trim(),d=t&&word(t);if(!d)return [];const z=Math.min(39/d.w,15/d.h),r=i?a-Math.PI:a,m=i?-31:31;return d.L.map(L=>L.map(([u,v])=>{const U=u*z+m,V=v*z;return [X+U*Math.cos(r)-V*Math.sin(r),Y+U*Math.sin(r)+V*Math.cos(r)]}))}).flat();
+  const Q=Array.from({length:n},(_,i)=>{const ox=(i%nc)*(cw+g),oy=((i/nc)|0)*(ch+g),at=([X,Y])=>turn?[ox+(Y-b[1])*k,oy+(b[2]-X)*k]:[ox+(X-b[0])*k,oy+(Y-b[1])*k];return {cut:path([q.o],at),ink:path([...q.ink,...leaf],at),hole:null}});
+  const c=Math.min(n,nc),R2=Math.ceil(n/nc);
+  return {P:Q,pages,count:n,w:c*(cw+g)-g,h:R2*(ch+g)-g,each:[w,h],cell:[cw,ch],bed:[BW,BH]};
+}
+const two=t=>{const q=t.split(/\s+/);if(q.length<2)return [t];let best=1,d=1e9;for(let i=1;i<q.length;i++){const e=Math.abs(q.slice(0,i).join(' ').length-q.slice(i).join(' ').length);if(e<d){d=e;best=i}}return [q.slice(0,best).join(' '),q.slice(best).join(' ')]};
+// Name and message on a heart. With a hole, the words start 1.5 mm below it, and lower lines get less room.
+function card(t,msg,H,x,y,w){
+  if(!H)return put([[t,[0,msg?0:.03,.74,msg?.19:.24]]],x,y,w)+(msg?put([[msg,[0,.2,.5,.08]]],x,y,w):'');
+  const top=Math.max(-.04,TOP+7.75/w),room=v=>Math.min(.74,1.85*(.6-v)),n=Math.min(msg?.19:.23,.23-top),m=top+n+.03;
+  return put([[t,[0,top+n/2,room(top+n),n]]],x,y,w)+(msg?put([[msg,[0,m+.04,room(m+.08),.08]]],x,y,w):'');
+}
+function sheet([BW,BH]){
+  const names=kind==='N',all=$(names?'nm':'ph').value.split('\n').map(v=>v.trim().slice(0,names?16:20)).filter(Boolean),g=3,w=+$(names?'nw':'cw').value,h=TALL*w,H=hole[kind],msg=names?$('ms').value.trim():'';
+  if(names&&look!=='H')return zoo([BW,BH]);
+  if(!all.length)return {err:names?'Type at least one name.':'Type at least one message.'};
+  let N=all.slice(0,60);const more=all.length>60;if(!names){const c=+$('cc').value;N=N.flatMap(t=>Array(c).fill(t))}
+  const nc=Math.floor((BW+g)/(w+g)),nr=Math.floor((BH+g)/(h+g)),per=nc*nr,pages=Math.ceil(N.length/per);page=Math.min(page,pages-1);
+  const Q=N.slice(page*per,(page+1)*per).map((t,i)=>{
+    const x=w/2+(i%nc)*(w+g),y=R*w+((i/nc)|0)*(h+g);let k;
+    const top=H?Math.max(-.04,TOP+7.75/w):0,room=v=>Math.min(.74,1.85*(.6-v));
+    if(names)k=card(t,msg,H,x,y,w);
+    else{const L=two(t);
+      if(!H)k=L.length>1?put([[L[0],[0,-.045,.72,.15]],[L[1],[0,.14,.56,.15]]],x,y,w):put([[t,[0,.04,.74,.22]]],x,y,w);
+      else if(L.length>1){const n=Math.min(.15,(.31-top)/2),b=top+2*n+.03;k=put([[L[0],[0,top+n/2,room(top+n),n]],[L[1],[0,b-n/2,room(b),n]]],x,y,w)}
+      else{const n=Math.min(.2,.28-top);k=put([[t,[0,top+n/2,room(top+n),n]]],x,y,w)}}
+    return {x,y,w,cut:heart(x,y,w),hole:H?[f(x),f(y+TOP*w+4.5),1.75]:null,ink:k}});
+  const c=Math.min(Q.length,nc),r=Math.ceil(Q.length/nc);
+  return {P:Q,pages,count:Q.length,total:N.length,w:c*(w+g)-g,h:r*(h+g)-g,each:[w,h],bed:[BW,BH],more};
+}
+function zoo([BW,BH]){
+  const all=$('nm').value.split('\n').map(v=>v.trim().slice(0,16)).filter(Boolean),w=+$('nw').value,g=3,jk=$('jo').checked,own=$('ms').value.trim(),H=hole.N;
+  if(!all.length)return {err:'Type at least one name.'};
+  const N=all.slice(0,60),kinds=look==='M'?['H','S','D','K','B']:[look],bb=k=>k==='H'?[-.5,-R,.5,TIP]:shape(k).b;
+  const cw=Math.max(...kinds.map(k=>bb(k)[2]-bb(k)[0]))*w,ch=Math.max(...kinds.map(k=>bb(k)[3]-bb(k)[1]))*w,nc=Math.floor((BW+g)/(cw+g)),nr=Math.floor((BH+g)/(ch+g)),per=nc*nr,pages=Math.ceil(N.length/per);page=Math.min(page,pages-1);
+  const Q=N.slice(page*per,(page+1)*per).map((t,i)=>{
+    const k=kinds[(page*per+i)%kinds.length],b=bb(k),x=(i%nc)*(cw+g)+cw/2-(b[0]+b[2])/2*w,y=((i/nc)|0)*(ch+g)+ch/2-(b[1]+b[3])/2*w,p=P(x,y,w);
+    const m=jk?(k==='H'?'You rock!':SH[k].joke):own;
+    if(k==='H'){const c=card(t,m,H,x,y,w);return {x,y,w,cut:heart(x,y,w),ink:c,hole:H?[f(x),f(y+TOP*w+4.5),1.75]:null}}
+    const q=shape(k),c=q.name,z=q.msg,L=m?(m.length>14?two(m):[m]):[],lh=L.length>1?(z[3]-.012)/2:Math.min(z[3],.085),y0=z[1]-(L.length>1?z[3]/2:lh/2);
+    return {x,y,w,cut:path([q.L],([X,Y])=>[x+X*w,y+Y*w]),hole:H?[f(x+(q.at||0)*w),f(y+q.top*w+(q.drop||4.5)),1.75]:null,
+      ink:put([[t,L.length?c:[c[0],c[1]+.03,c[2],c[3]*1.15]]],x,y,w)+(L.length?put(L.map((l,n)=>[l,[z[0],y0+lh/2+n*(lh+.012),z[2],lh]]),x,y,w):'')+q.ink(p,w)}});
+  const c=Math.min(Q.length,nc),r=Math.ceil(Q.length/nc);
+  return {P:Q,pages,count:Q.length,w:c*(cw+g)-g,h:r*(ch+g)-g,each:[cw,ch],bed:[BW,BH],more:all.length>60,cell:[cw,ch],tiny:w<55&&(jk||own)};
+}
+const wrap=(w,h,b)=>{const W=f(w+2),H=f(h+2);return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="-1 -1 ${W} ${H}">${b}</svg>`};
+const RED='fill="none" stroke="#ff0000" stroke-width="0.1"',INK=d=>d?`<path d="${d}" fill="#000000" fill-rule="evenodd"/>`:'',ring=h=>h?`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}" ${RED}/>`:'';
+const svg=k=>k.pieces?wrap(k.w,k.h,INK(k.ink)+k.holes.map(ring).join('')+k.lines.map(d=>`<path d="${d}" ${RED}/>`).join('')+`<path d="${k.cut}" ${RED}/>`):wrap(k.w,k.h,k.P.map(p=>INK(p.ink)).join('')+k.P.map(p=>ring(p.hole)).join('')+k.P.map(p=>`<path d="${p.cut}" ${RED}/>`).join(''));
+const len=v=>unit==='mm'?`${Math.round(v*10)/10} mm`:`${(v/MM).toFixed(2)} in`,size=(a,b)=>unit==='mm'?`${Math.round(a)} × ${Math.round(b)} mm`:`${(a/MM).toFixed(1)} × ${(b/MM).toFixed(1)} in`;
+const press=(p,ids,on)=>[...ids].forEach(i=>$(p+i).setAttribute('aria-pressed',i===on));
+
+const dot=h=>h?`M${h[0]-h[2]} ${h[1]}a${h[2]} ${h[2]} 0 1 1 ${2*h[2]} 0a${h[2]} ${h[2]} 0 1 1 ${-2*h[2]} 0Z`:'';
+async function draw(){
+  const id=++run,bed=BED[$('bed').value];
+  for(const i of ['hw','nw','cw','rh'])$(i+'O').textContent=len(+$(i).value);for(const i of ['cc','rc'])$(i+'O').textContent=$(i).value;
+  press('j','PNCR',kind);press('q','234',String(parts));press('l','HSDKBM',look);press('u',['Mm','In'],unit==='mm'?'Mm':'In');$('ho').checked=hole[kind];
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===font));
+  document.querySelectorAll('[data-k]').forEach(e=>e.hidden=!e.dataset.k.includes(kind));
+  $('n3L').hidden=parts<3;$('n4L').hidden=parts<4;$('n1T').textContent=parts>2?'Top left':'Left half';$('n2T').textContent=parts>2?'Top right':'Right half';$('n3T').textContent=parts===3?'Bottom':'Bottom left';
+  $('hoL').hidden=kind==='R'||(kind==='P'&&parts>2);$('joL').hidden=look==='H';$('msL').hidden=look!=='H'&&$('jo').checked;
+  $('hoT').textContent=kind==='P'?'Add a key ring hole to each half':'Add a hole for ribbon or string';
+  let ok=true;try{ok=(await document.fonts.load(`${WT[font]||400} 40px "${font}"`,'Love')).length>0}catch(e){ok=false}
+  if(id!==run)return;if(!ok)memo.clear();
+  const k=kind==='P'?puzzle():kind==='R'?bouquet(bed):sheet(bed),w=$('warn');out=k.err?null:k;$('dl').disabled=!out;$('msg').textContent='';$('pg').hidden=!(k.pages>1);
+  if(k.err){w.textContent=k.err;w.hidden=false;$('pv').innerHTML='';$('kS').textContent=$('kN').textContent='—';return}
+  const tips=[],dark='fill="#4a2c12" fill-rule="evenodd"',wood='fill="#e6c795" fill-rule="evenodd" stroke="#f00"';
+  if(kind==='P'){
+    $('kSl').textContent='Finished size';$('kS').textContent=size(k.w,k.h);$('kNl').textContent='Pieces';$('kN').textContent=parts;$('dl').textContent='Download SVG';
+    $('pv').innerHTML=`<svg role="img" aria-label="Preview of your puzzle heart" viewBox="-2 -2 ${k.w+4} ${f(k.h+4)}">${k.pieces.map((d,i)=>`<path d="${d}${dot(k.holes[i])}" fill="${['#e6c795','#eda58f','#c9d3ad','#a9c6d8'][i]}" fill-rule="evenodd" stroke="#f00"/>`).join('')}<path d="${k.ink}" ${dark}/></svg>`;
+    if(k.small)tips.push('That’s small for this many pieces. Try 90 mm (3.5 in) or bigger so the names are easy to read.');
+  }else{
+    const thing=kind==='R'?'rose':kind==='N'&&look!=='H'?'valentine':'heart';$('kSl').textContent=kind==='N'&&look==='M'?'Biggest one':'Each '+thing;$('kS').textContent=size(...k.each);$('kNl').textContent='On this sheet';$('kN').textContent=`${k.count} ${thing}${k.count>1?'s':''}`;
+    $('pgT').textContent=`Sheet ${page+1} of ${k.pages}`;$('pgP').disabled=!page;$('pgN').disabled=page>=k.pages-1;$('dl').textContent=k.pages>1?`Download sheet ${page+1}`:'Download SVG';
+    const [bw,bh]=k.bed,show=(Q)=>`<path d="${Q.map(p=>p.cut+dot(p.hole)).join('')}" ${wood}/><path d="${Q.map(p=>p.ink).join('')}" ${dark}/>`,step=kind==='C'?+$('cc').value:1,n=Math.min(2,Math.ceil(k.count/step));
+    if(k.tiny)tips.push('The small words get tiny at this size. Try 55 mm (2.2 in) or wider if you want them easy to read.');
+    // A close-up of the first few, then the whole sheet.
+    const cell=k.cell||k.each,many=kind==='R'?1:look==='M'&&kind==='N'?Math.min(5,k.count):n,Z=kind==='C'?[k.P[0],k.P[step]].filter(Boolean).slice(0,n):k.P.slice(0,many),wide=many>3?3:many,cols=Math.max(1,Math.floor((bw+3)/(cell[0]+3)));
+    const spots=Z.map((p,i)=>{const at=kind==='C'?i*step:i;return [(at%cols)*(cell[0]+3),((at/cols)|0)*(cell[1]+3)]});
+    $('pv').innerHTML=`<svg class="zoom${many>3||kind==='R'?' tall':''}" aria-hidden="true" viewBox="-1 -1 ${f(Math.min(Z.length,wide)*(cell[0]+3)-1)} ${f(Math.ceil(Z.length/wide)*(cell[1]+3)-1)}">${Z.map((p,i)=>`<g transform="translate(${f((i%wide)*(cell[0]+3)-spots[i][0])} ${f(((i/wide)|0)*(cell[1]+3)-spots[i][1])})">${show([p])}</g>`).join('')}</svg><svg role="img" aria-label="Preview of your sheet" viewBox="-6 -6 ${bw+12} ${bh+12}"><rect x="-5" y="-5" width="${bw+10}" height="${bh+10}" fill="#fff" stroke="#b9b8b3"/>${show(k.P)}</svg>`;
+    if(k.more)tips.push('That’s more than 60 lines. We used the first 60, so make the rest in a second batch.');
+  }
+  if(!ok)tips.push('That font didn’t load, so this is a backup font. Check your internet and refresh the page.');
+  w.textContent=tips.join(' ');w.hidden=!tips.length;
+}
+const soon=()=>{clearTimeout(timer);timer=setTimeout(draw,80)};
+$('ho').onchange=()=>{hole[kind]=$('ho').checked;draw()};
+$('f').addEventListener('input',e=>{if(e.target.id!=='ho')soon()});$('f').addEventListener('submit',e=>e.preventDefault());$('bed').addEventListener('input',soon);
+const seg=(p,ids,fn)=>[...ids].forEach(i=>$(p+i).onclick=()=>{fn(i);page=0;draw()});
+seg('j','PNCR',v=>{pick[kind]=font;kind=v;font=pick[v]});seg('u',['Mm','In'],v=>unit=v.toLowerCase());seg('q','234',v=>parts=+v);seg('l','HSDKBM',v=>look=v);
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{font=b.dataset.f;draw()});
+$('pgP').onclick=()=>{page--;draw()};$('pgN').onclick=()=>{page++;draw()};
+$('dl').onclick=async()=>{
+  clearTimeout(timer);await draw();if(!out)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg(out)],{type:'image/svg+xml'}));
+  a.download=({P:'puzzle-heart',N:'class-valentines',C:'candy-hearts',R:'roses'})[kind]+(out.pages>1?`-sheet-${page+1}`:'')+'.svg';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent='Downloaded. Check the size after you import it.';
+};
+window.VAL={puzzle,sheet,bouquet,svg,BED,set:(k,ft,h,n=2,l='H')=>{kind=k;font=ft;hole[k]=h;page=0;parts=n;look=l}};
+draw();
+}
+</script>
+</body>
+</html>
