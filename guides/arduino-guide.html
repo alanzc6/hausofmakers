@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with Arduino · Haus of Makers</title>
+<meta name="description" content="New to Arduino? Pick a board, set up the free software, then blink a light, read a button and move a motor. Full wiring and code included.">
+<link rel="canonical" href="https://hausofmakers.com/guides/arduino-guide.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="Getting started with Arduino">
+<meta property="og:description" content="New to Arduino? Pick a board, set up the free software, then blink a light, read a button and move a motor. Full wiring and code included.">
+<meta property="og:url" content="https://hausofmakers.com/guides/arduino-guide.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/arduino-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Getting started with Arduino">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Getting started with Arduino", "description": "New to Arduino? Pick a board, set up the free software, then blink a light, read a button and move a motor. Full wiring and code included.", "image": "https://hausofmakers.com/img/og/arduino-guide.jpg", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "mainEntityOfPage": "https://hausofmakers.com/guides/arduino-guide.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Getting started with Arduino", "item": "https://hausofmakers.com/guides/arduino-guide.html"}]}</script>
+<link rel="preload" href="../fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/archivo-narrow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=20261225f">
+<script src="../js/site.js?v=20261225f" defer></script>
+<style>
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+pre.code{margin:0 0 22px;padding:16px 18px;background:#1b1b1a;color:#fff;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;tab-size:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools" aria-current="page">Robotics</a>
+    <a href="../make/">Make</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="arduino" data-bg="#b9c6ae"></div>
+    <div>
+      <div class="meta"><span><b>Robotics</b> | Beginner</span><span>Dec 25, 2026 · 9 min read</span></div>
+      <h1>Getting started with Arduino</h1>
+      <p class="dek">A small board you can teach to blink, listen and move. We’ll do three tiny projects, and by the end you’ll have all the pieces of a robot.</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Get an Uno, or a starter kit built around one.</li>
+      <li>Install the free Arduino IDE and plug the board in.</li>
+      <li>Upload the Blink example to check that everything works.</li>
+      <li>Wire up a light, then a button, then a small motor.</li>
+      <li>Always use a resistor with an LED. We use 1k.</li>
+      <li>No board yet? You can try most of this in Tinkercad for free.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#what">What it is</a><a href="#buy">What to buy</a><a href="#setup">1. Set it up</a><a href="#bread">Breadboards</a><a href="#led">2. Blink a light</a><a href="#button">3. Read a button</a><a href="#servo">4. Move a motor</a><a href="#next">What to make next</a><a href="#fix">Fixes</a><a href="#faq">Quick answers</a>
+  </div>
+
+  <article class="body">
+    <section id="what">
+      <h2>What is an Arduino?</h2>
+<p>It’s a small computer that runs one program, over and over, for as long as it has power. It doesn’t have a screen or a keyboard. What it has is <b>pins</b>, and you can connect things to those pins: lights, buttons, sensors, motors.</p>
+<p>You write a short program on your computer, send it over a USB cable, and the board remembers it. Unplug it, power it from a battery, and it keeps doing its job. (Arduino people call a program a <b>sketch</b>. Same thing.)</p><figure class="dia"><svg viewBox="0 0 640 370" role="img" aria-label="An Arduino Uno from above, with the USB port, power jack, digital pins, power pins and analog pins labeled."><rect x="170" y="80" width="330" height="210" rx="12" fill="#2f6165"/><rect x="146" y="104" width="74" height="58" rx="4" fill="#cfd3d4" stroke="#1b1b1a"/><rect x="152" y="224" width="66" height="50" rx="4" fill="#262624"/><rect x="262" y="88" width="226" height="20" fill="#262624"/><rect x="278" y="262" width="100" height="20" fill="#262624"/><rect x="392" y="262" width="96" height="20" fill="#262624"/><rect x="330" y="170" width="120" height="44" rx="4" fill="#262624"/><circle cx="268" cy="134" r="7" fill="#f26419"/><path d="M375 88V58M146 133H118M152 249H118M328 282V318M440 282V318M268 141V200" class="ld"/><text x="375" y="44" text-anchor="middle">Digital pins 0 to 13</text><text x="110" y="139" text-anchor="end">USB</text><text x="110" y="255" text-anchor="end">Power jack</text><text x="318" y="342" text-anchor="middle">Power: 5V, GND</text><text x="500" y="342" text-anchor="middle">Analog pins A0 to A5</text><text x="268" y="222" text-anchor="middle" style="fill:#fff">Light</text></svg><figcaption>The layout is the same on the Uno R3 and R4. Clones look a little different, but the pins are in the same places.</figcaption></figure>
+    </section>
+
+    <section id="buy">
+      <h2>What to buy</h2>
+<p>Get an <b>Uno</b>. It’s the board most lessons, videos and kits are written for, so when you get stuck, somebody has already been stuck there too.</p>
+<div class="tbl"><table class="stack" aria-label="Arduino boards for beginners"><thead><tr><th scope="col">Board</th><th scope="col">Good to know</th><th scope="col">Price*</th></tr></thead><tbody><tr><td><b>Uno R4 Minima</b></td><td>The basic one. Everything here works on it.</td><td>$20</td></tr><tr><td><b>Uno R4 WiFi</b></td><td>Adds WiFi, Bluetooth and a grid of little lights.</td><td>$27.50</td></tr><tr><td><b>Uno R3</b></td><td>The older classic. Still great if you already have one.</td><td>Varies</td></tr><tr><td><b>Starter Kit R4</b></td><td>An Uno R4 WiFi, a box of parts and 13 projects.</td><td>$95 list price, often on sale</td></tr></tbody></table></div>
+<p>*Prices from <a href="https://store-usa.arduino.cc/" target="_blank" rel="noopener">Arduino’s US store</a>, December 2026.</p>
+<p>Buying parts one at a time? For this guide you need:</p>
+<ul><li>An Uno and a USB cable that carries data, not just power</li><li>A breadboard and some jumper wires</li><li>An LED, any color</li><li>A <b>1k resistor</b> (brown, black, red stripes)</li><li>A push button</li><li>A small hobby servo, usually sold as an SG90</li></ul>
+<p class="tip">No board yet? <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Tinkercad Circuits</a> has a pretend Uno, breadboard and parts you can wire up in your browser. It’s the same free account from our <a href="tinkercad-guide.html">Tinkercad guide</a>.</p>
+    </section>
+
+    <section id="setup">
+      <h2>Step 1: Set it up</h2>
+<ol class="steps"><li><div><h3>Install the Arduino IDE</h3><p>It’s free for Windows, Mac and Linux. Get it from <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">Arduino’s site</a>. On a Chromebook, use Arduino’s online Cloud Editor instead.</p></div></li><li><div><h3>Plug in the board</h3><p>A light on the board should come on. If you have an R4, the IDE may offer to install files for it. Say yes.</p></div></li><li><div><h3>Pick your board</h3><p>Use the drop-down at the top of the window. Choose the entry that shows your board’s name.</p></div></li><li><div><h3>Open Blink</h3><p>Go to <b>File &gt; Examples &gt; 01.Basics &gt; Blink</b>.</p></div></li><li><div><h3>Upload it</h3><p>Click the arrow button at the top left. Wait for it to say it’s done, and don’t unplug it in the middle.</p></div></li></ol><p>A tiny light on the board, usually marked <b>L</b>, should blink on and off once a second. That’s the whole loop of working with Arduino: write, upload, watch.</p><p class="tip">It might already be blinking out of the box. To be sure it’s <i>your</i> program, change both <b>1000</b>s to <b>100</b> and upload again. Now it should flicker.</p>
+    </section>
+
+    <section id="bread">
+      <h2>A quick word on breadboards</h2>
+<p>A breadboard lets you connect parts without soldering. Push a leg into a hole and it’s connected to the other holes in that short row. This trips up nearly everybody once, so take a second with the picture.</p><figure class="dia"><svg viewBox="0 0 640 330" role="img" aria-label="A breadboard. Each short row of five holes is connected inside. The gap down the middle separates the two halves."><rect x="150" y="40" width="340" height="230" rx="8" fill="#fff" stroke="#1b1b1a" stroke-width="2"/><circle cx="180" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="364" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="180" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="364" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="180" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="364" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="180" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="364" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="180" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="364" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="180" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="364" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="180" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="364" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="204" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="388" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="204" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="388" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="204" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="388" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="204" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="388" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="204" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="388" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="204" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="388" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="204" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="388" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="228" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="412" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="228" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="412" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="228" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="412" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="228" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="412" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="228" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="412" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="228" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="412" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="228" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="412" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="252" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="436" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="252" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="436" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="252" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="436" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="252" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="436" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="252" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="436" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="252" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="436" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="252" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="436" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="276" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="460" cy="70" r="4.5" fill="#1b1b1a"/><circle cx="276" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="460" cy="98" r="4.5" fill="#1b1b1a"/><circle cx="276" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="460" cy="126" r="4.5" fill="#1b1b1a"/><circle cx="276" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="460" cy="154" r="4.5" fill="#1b1b1a"/><circle cx="276" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="460" cy="182" r="4.5" fill="#1b1b1a"/><circle cx="276" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="460" cy="210" r="4.5" fill="#1b1b1a"/><circle cx="276" cy="238" r="4.5" fill="#1b1b1a"/><circle cx="460" cy="238" r="4.5" fill="#1b1b1a"/><rect x="168" y="114" width="120" height="24" rx="12" fill="none" stroke="#f26419" stroke-width="4"/><rect x="352" y="170" width="120" height="24" rx="12" fill="none" stroke="#1f6fe0" stroke-width="4"/><rect x="312" y="44" width="16" height="222" fill="#dddcd7"/><text x="134" y="122" text-anchor="end">These five</text><text x="134" y="146" text-anchor="end">are connected</text><text x="506" y="178">So are</text><text x="506" y="202">these five</text><text x="320" y="304" class="m" text-anchor="middle">The gap keeps the two sides apart</text></svg><figcaption>Parts connect when their legs share a row of five. Long breadboards also have power strips down the sides.</figcaption></figure><p class="tip">Unplug the USB cable whenever you’re moving wires. It takes one second and saves boards.</p>
+    </section>
+
+    <section id="led">
+      <h2>Step 2: Blink your own light</h2>
+<p>Now let’s blink a light that you wired yourself. Follow the orange path: pin 8, resistor, LED, then back to <b>GND</b>. GND is short for ground, and it’s where every circuit has to end up.</p><figure class="dia"><svg viewBox="0 0 640 420" role="img" aria-label="Pin 8 goes to a 1k resistor, then the long leg of the LED. The short leg goes to GND. Pin 2 goes to a button, and the other side of the button goes to GND."><rect x="24" y="40" width="130" height="340" rx="8" fill="#2f6165" stroke="#1b1b1a" stroke-width="2"/><text x="138" y="107" text-anchor="end" style="fill:#fff">Pin 8</text><text x="138" y="227" text-anchor="end" style="fill:#fff">GND</text><text x="138" y="337" text-anchor="end" style="fill:#fff">Pin 2</text><path d="M154 100H250M340 100H440" fill="none" stroke="#f26419" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M154 220H560M516 100H560V330H480" fill="none" stroke="#1b1b1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M154 330H340" fill="none" stroke="#1f6fe0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="250" y="82" width="90" height="36" rx="16" fill="#e8cfa6" stroke="#1b1b1a" stroke-width="2"/><path d="M440 72H474a28 28 0 0 1 0 56H440Z" fill="#f7864a" stroke="#1b1b1a" stroke-width="2"/><path d="M502 100H516" fill="none" stroke="#1b1b1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="340" y="296" width="140" height="68" rx="8" fill="#fff" stroke="#1b1b1a" stroke-width="2"/><circle cx="410" cy="330" r="20" fill="#262624"/><circle cx="154" cy="100" r="6" fill="#f26419"/><circle cx="154" cy="220" r="6" fill="#1b1b1a"/><circle cx="154" cy="330" r="6" fill="#1f6fe0"/><circle cx="560" cy="220" r="6" fill="#1b1b1a"/><text x="295" y="66" text-anchor="middle">1k resistor</text><text x="462" y="56" text-anchor="middle">LED</text><text x="432" y="150" class="m" text-anchor="end">Long leg</text><text x="520" y="150" class="m" text-anchor="middle">Short leg</text><text x="410" y="392" text-anchor="middle">Button</text></svg><figcaption>Build the light first. The button comes in step 3.</figcaption></figure>
+<p>An LED only works one way around. The <b>long leg</b> goes toward pin 8 and the <b>short leg</b> goes toward GND. The resistor can go either way.</p>
+<pre class="code" tabindex="0" aria-label="Arduino code to blink an LED"><code>const int LED = 8;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);  // light on
+  delay(500);               // wait half a second
+  digitalWrite(LED, LOW);   // light off
+  delay(500);
+}</code></pre>
+<p>Every program has these two parts. <b>setup</b> runs once when the board wakes up. <b>loop</b> runs again and again, forever. Change the 500s and see what happens.</p>
+<p class="warn"><b>Don’t skip the resistor.</b> Without it, too much current flows and you can ruin the LED or the pin. Many older lessons use 220 ohm. That’s fine on an Uno R3, but the R4’s pins are only rated for <a href="https://support.arduino.cc/hc/en-us/articles/9350551575964-What-s-the-difference-between-UNO-R3-and-UNO-R4-boards" target="_blank" rel="noopener">8 mA instead of 20</a>, so we use 1k. It’s safe on both.</p>
+    </section>
+
+    <section id="button">
+      <h2>Step 3: Read a button</h2>
+<p>Lights are output. Buttons are input, and that’s where it starts feeling smart. Leave the light where it is and add the button from the picture: one side to pin 2, the other side to GND.</p>
+<p>Most small buttons have four legs, and they’re connected in pairs. Straddle the gap in the breadboard and use two legs that are <b>diagonal</b> from each other. That always works.</p>
+<pre class="code" tabindex="0" aria-label="Arduino code to read a button"><code>const int LED = 8;
+const int BUTTON = 2;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(BUTTON, INPUT_PULLUP);
+}
+
+void loop() {
+  if (digitalRead(BUTTON) == LOW) {  // LOW means pressed
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+}</code></pre>
+<p>Hold the button and the light comes on. The strange part is that <b>LOW means pressed</b>. <b>INPUT_PULLUP</b> keeps the pin HIGH until the button connects it to GND. It feels backward, but it saves you a resistor.</p>
+<p>That <b>if</b> and <b>else</b> is the big idea in robotics. Swap the button for a sensor and the light for a motor, and you have a robot making a decision.</p>
+    </section>
+
+    <section id="servo">
+      <h2>Step 4: Move something</h2>
+<p>A <b>servo</b> is a motor that turns to an angle you choose and holds it. They’re used for robot arms, latches and waving hands. It has three wires:</p>
+<div class="tbl"><table class="stack" aria-label="Servo wires"><thead><tr><th scope="col">Servo wire</th><th scope="col">Goes to</th></tr></thead><tbody><tr><td><b>Brown or black</b></td><td>GND</td></tr><tr><td><b>Red</b></td><td>5V</td></tr><tr><td><b>Orange, yellow or white</b></td><td>Pin 9</td></tr></tbody></table></div>
+<p>Keep the button on pin 2 and upload this:</p>
+<pre class="code" tabindex="0" aria-label="Arduino code to move a servo with a button"><code>#include &lt;Servo.h&gt;
+
+const int BUTTON = 2;
+Servo arm;
+
+void setup() {
+  pinMode(BUTTON, INPUT_PULLUP);
+  arm.attach(9);
+}
+
+void loop() {
+  if (digitalRead(BUTTON) == LOW) {
+    arm.write(150);  // pressed: swing over
+  } else {
+    arm.write(30);   // let go: swing back
+  }
+  delay(15);
+}</code></pre>
+<p>Press the button and the arm swings over. Let go and it swings back. Tape on a paper hand and you’ve made something that waves.</p>
+<p class="warn"><b>Never run a motor straight from a pin.</b> Pins can only send signals. One small servo with nothing heavy on it is OK on the 5V pin, but bigger servos, or several at once, need their own power supply. Plain motors with two wires need a driver board, which we use in the <a href="robot-car.html">robot car guide</a>.</p>
+    </section>
+
+    <section id="next">
+      <h2>What to make next</h2>
+<ul><li><b>Traffic light.</b> Three LEDs, three resistors, three pins. Get the timing right.</li><li><b>Reaction game.</b> Light comes on at a random moment. How fast can you hit the button?</li><li><b>Night light.</b> Add a light sensor so it turns on in the dark.</li><li><b>Pet or plant alarm.</b> A cheap moisture sensor can tell you when a plant is thirsty.</li><li><b>A robot.</b> You already know outputs, inputs and motors. <a href="robot-car.html">Build a robot car</a> next.</li></ul><p>Whatever you make will want a box. You can design one in <a href="tinkercad-guide.html">Tinkercad</a>, or <a href="laser-cut-box.html">laser cut one</a>.</p>
+    </section>
+
+    <section id="fix">
+      <h2>When something’s not working</h2>
+<div class="tbl"><table class="stack" aria-label="Common Arduino problems and fixes"><thead><tr><th scope="col">What’s happening</th><th scope="col">Try this</th></tr></thead><tbody><tr><td><b>The board isn’t in the list</b></td><td>Swap the USB cable first. Lots of cables only charge. Then try another USB port.</td></tr><tr><td><b>Still not there, and it’s not an official board</b></td><td>Many copies use a USB chip called CH340 that can need its own driver. Check the seller’s page for it.</td></tr><tr><td><b>Upload fails</b></td><td>Check that the right board is picked, unplug anything on pins 0 and 1, and try again.</td></tr><tr><td><b>R4 stopped showing up</b></td><td>Press the reset button twice, quickly, then pick the board again.</td></tr><tr><td><b>Error about a missing ;</b></td><td>Look at the line <i>above</i> the one it points to. It’s usually hiding there.</td></tr><tr><td><b>LED won’t light</b></td><td>Turn it around. If that doesn’t work, check that each leg is in the row you think it is.</td></tr><tr><td><b>Button seems always pressed</b></td><td>Turn it a quarter turn, or use two diagonal legs.</td></tr><tr><td><b>Servo twitches or the board restarts</b></td><td>The servo wants more power than USB is giving it. Take the load off it, or give it its own 5V supply and connect the two GNDs.</td></tr><tr><td><b>Servo.h not found</b></td><td>Open the Library Manager on the left, search for Servo, and install the one by Arduino.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="faq">
+      <h2>Quick answers</h2>
+<h3>Do I need to know how to code?</h3><p>No. Copy a program that works, change one number, and see what happens. That’s how most people learn it.</p>
+<h3>What language is it?</h3><p>C++, with a lot of the hard parts hidden.</p>
+<h3>Do I need to solder?</h3><p>Not for anything here. Breadboards and jumper wires are enough.</p>
+<h3>Arduino or micro:bit?</h3><p>micro:bit is easier for younger kids, with block coding and buttons and lights built in. Arduino is better once you want to add your own parts. We compare them in <a href="first-robot.html">which robot to start with</a>.</p>
+<h3>Can it shock me?</h3><p>Not from USB or small batteries. Don’t ever connect it to a wall outlet circuit, though. That’s a different hobby, and it can kill you.</p>
+<h3>Are you with Arduino?</h3><p>Nope. We’re independent, and nobody paid for this. We tested the logic of the code on a computer, not on every board out there, so <a href="mailto:hello@hausofmakers.com">tell us</a> if something acts up.</p>
+    </section>
+
+    <aside class="heads" aria-label="Disclaimer"><b>Heads up</b><p>Low voltage is friendly, but parts can still get hot. Unplug the board if anything smells or feels hot, and keep small parts away from little kids. You use this info at your own risk, and we’re not responsible for injuries or damage. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+    <div class="next">
+      <a href="robot-car.html"><small>Next guide</small><span>Build a robot car</span></a>
+      <a href="first-robot.html"><small>Guide</small><span>Which robot first?</span></a>
+    </div>
+  </article>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../guides/robot-car.html"><div class="art" data-art="robocar" data-bg="#8fb4cc"></div><h3>Build your first robot car</h3><p>Two motors, an Arduino and a base you print or cut yourself. It drives, it turns, and then it learns to dodge walls.</p><div class="meta"><span><b>Robotics</b> | Project</span><span>Dec 25, 2026</span></div></a>
+      <a class="card" href="../guides/first-robot.html"><div class="art" data-art="robots" data-bg="#e3b9a0"></div><h3>Which robot should I start with?</h3><p>Sphero, micro:bit, mBot2, Arduino and more, compared by age, price and what you’ll actually do with them.</p><div class="meta"><span><b>Robotics</b> | Buying guide</span><span>Dec 25, 2026</span></div></a>
+      <a class="card" href="../guides/tinkercad-guide.html"><div class="art" data-art="shapes"></div><h3>Getting started with Tinkercad</h3><p>Free, in your browser, and if you can stack blocks you can use it. Learn the basic moves and design a name keychain in ten minutes.</p><div class="meta"><span><b>3D printing</b> | Software</span><span>Dec 16, 2026</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, robotics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Robotics</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../make/">Make something</a></li><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261225f"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>

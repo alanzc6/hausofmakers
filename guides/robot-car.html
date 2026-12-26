@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your first robot car · Haus of Makers</title>
+<meta name="description" content="Build a two-wheeled Arduino robot car that drives itself and dodges walls. Parts list, wiring, code, and a free base plate to 3D print or laser cut.">
+<link rel="canonical" href="https://hausofmakers.com/guides/robot-car.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Haus of Makers">
+<meta property="og:title" content="Build your first robot car">
+<meta property="og:description" content="Build a two-wheeled Arduino robot car that drives itself and dodges walls. Parts list, wiring, code, and a free base plate to 3D print or laser cut.">
+<meta property="og:url" content="https://hausofmakers.com/guides/robot-car.html">
+<meta property="og:image" content="https://hausofmakers.com/img/og/robot-car.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Build your first robot car">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Build your first robot car", "description": "Build a two-wheeled Arduino robot car that drives itself and dodges walls. Parts list, wiring, code, and a free base plate to 3D print or laser cut.", "image": "https://hausofmakers.com/img/og/robot-car.jpg", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "publisher": {"@type": "Organization", "name": "Haus of Makers", "url": "https://hausofmakers.com/", "logo": {"@type": "ImageObject", "url": "https://hausofmakers.com/img/icon-512.png", "width": 512, "height": 512}, "email": "hello@hausofmakers.com"}, "mainEntityOfPage": "https://hausofmakers.com/guides/robot-car.html", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hausofmakers.com/"}, {"@type": "ListItem", "position": 2, "name": "Build your first robot car", "item": "https://hausofmakers.com/guides/robot-car.html"}]}</script>
+<link rel="preload" href="../fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/archivo-narrow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=20261225f">
+<script src="../js/site.js?v=20261225f" defer></script>
+<style>
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--hair);margin:0!important}
+.steps>li::before{content:counter(n);font:34px/1 var(--d);color:var(--acc)}
+.steps h3{margin:0 0 6px!important}
+.steps p{margin:0 0 8px}
+pre.code{margin:0 0 22px;padding:16px 18px;background:#1b1b1a;color:#fff;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;tab-size:2}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}.dl .btn{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><a href="../index.html" aria-label="Haus of Makers home"><span class="brand">Haus of Makers</span></a><p>Where making is for everyone.</p></header>
+  <nav aria-label="Topics">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#3d-printing">3D printing</a>
+    <a href="../index.html#laser-cutting">Laser cutting</a>
+    <a href="../index.html#shop-tools" aria-current="page">Robotics</a>
+    <a href="../make/">Make</a>
+    <a href="../index.html#tools">Tools</a>
+    <a href="../software/">Software</a>
+    <a href="../about.html">About</a>
+  </nav>
+
+  <header class="ahead">
+    <div class="art" data-art="robocar" data-bg="#8fb4cc"></div>
+    <div>
+      <div class="meta"><span><b>Robotics</b> | Project</span><span>Dec 25, 2026 · 12 min read</span></div>
+      <h1>Build your first robot car</h1>
+      <p class="dek">Two motors, an Arduino and a base you print or cut yourself. First it drives in a pattern. Then you give it eyes and it steers around walls by itself.</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <div class="short">
+    <h2>The short version</h2>
+    <ol>
+      <li>Gather an Arduino Uno, a motor driver, two gear motors and six AA batteries.</li>
+      <li>Print or laser cut our free base plate, or use a kit chassis.</li>
+      <li>Zip-tie the motors on, then add the caster and boards.</li>
+      <li>Wire the power first, then the motors, then the signals.</li>
+      <li>Test it with the wheels off the ground.</li>
+      <li>Add a distance sensor so it can dodge walls.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#parts">What you need</a><a href="#base">1. Make the base</a><a href="#build">2. Put it together</a><a href="#power">3. Wire the power</a><a href="#signals">4. Wire the motors</a><a href="#drive">5. Make it drive</a><a href="#sensor">6. Dodge walls</a><a href="#ideas">Make it yours</a><a href="#fix">Fixes</a><a href="#faq">Quick answers</a>
+  </div>
+
+  <article class="body">
+    <section id="parts">
+      <h2>What you need</h2>
+<p>Never used an Arduino before? Do our <a href="arduino-guide.html">Arduino guide</a> first. It takes an afternoon, and everything here will make more sense.</p>
+<div class="tbl"><table class="stack" aria-label="Robot car parts"><thead><tr><th scope="col">Part</th><th scope="col">What to look for</th></tr></thead><tbody><tr><td><b>Arduino Uno</b></td><td>R3 or R4, both work</td></tr><tr><td><b>Motor driver</b></td><td>An <b>L298N</b> board, the red one with a big black heatsink</td></tr><tr><td><b>2 gear motors with wheels</b></td><td>The yellow plastic kind, sold as “TT motors,” rated 3 to 6V</td></tr><tr><td><b>1 caster</b></td><td>A small swivel wheel or ball for the front</td></tr><tr><td><b>6 AA battery holder</b></td><td>With two wires. Not the little rectangular 9V battery</td></tr><tr><td><b>Switch</b></td><td>Any small on/off switch</td></tr><tr><td><b>Distance sensor</b></td><td>An <b>HC-SR04</b>, the one that looks like two eyes</td></tr><tr><td><b>Bits and pieces</b></td><td>Jumper wires, small zip ties (about 2.5 mm wide), a small screwdriver, double-sided foam tape</td></tr></tbody></table></div>
+<p class="tip">Search for “2WD robot car chassis.” Those kits usually come with the motors, wheels, caster and a base, and buying it that way is often cheaper. Many include a holder for four AAs, though, and you want six.</p>
+<p><b>Why a motor driver?</b> An Arduino pin can light an LED, but it can’t push a motor. The driver takes tiny signals from the Arduino and switches the big battery power on and off for you.</p>
+    </section>
+
+    <section id="base">
+      <h2>Step 1: Make the base</h2>
+<p>Here’s a base plate you can have for free. It’s 170 × 120 mm and full of holes, like a pegboard. We did that on purpose. Every motor and caster is a little different, and with this one you zip-tie things wherever they fit instead of fighting with holes that don’t line up.</p>
+<div class="dl"><a class="btn" href="../files/robot-car-base.svg" download>Laser file (SVG)</a><a class="btn ghost" href="../files/robot-car-base.stl" download>3D print file (STL)</a></div>
+<ul><li><b>Laser cutting:</b> 3 mm plywood or acrylic. It’s all cut lines, no engraving. Check <a href="laser-cutting-materials.html">what’s safe to cut</a> first.</li><li><b>3D printing:</b> it’s 4 mm thick and prints flat with no supports. PLA is fine. It fits printers with a bed of 180 mm or more.</li><li><b>No machine?</b> Stiff cardboard or a plastic food container lid works for a first version. Really.</li></ul>
+<p class="note">This plate is a new design and we haven’t built a car on it yet. Lay your parts on it before you commit, or cut it from cardboard first.</p>
+    </section>
+
+    <section id="build">
+      <h2>Step 2: Put it together</h2>
+<figure class="dia"><svg viewBox="0 0 640 400" role="img" aria-label="The base plate from above. Battery pack at the back, Arduino and motor driver in the middle, wheels on both sides at the back, caster at the front."><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f26419"/></marker></defs><rect x="120" y="70" width="400" height="260" rx="12" fill="#e8cfa6" stroke="#1b1b1a" stroke-width="2"/><rect x="160" y="26" width="150" height="36" rx="8" fill="#262624"/><rect x="160" y="338" width="150" height="36" rx="8" fill="#262624"/><rect x="150" y="74" width="170" height="42" rx="6" fill="none" stroke="#1b1b1a" stroke-width="2" stroke-dasharray="7 6"/><rect x="150" y="284" width="170" height="42" rx="6" fill="none" stroke="#1b1b1a" stroke-width="2" stroke-dasharray="7 6"/><text x="235" y="102" class="m" text-anchor="middle">Motor (under)</text><text x="235" y="312" class="m" text-anchor="middle">Motor (under)</text><rect x="140" y="126" width="110" height="148" rx="8" fill="#fff" stroke="#1b1b1a" stroke-width="2"/><text x="195" y="196" text-anchor="middle">6 AA</text><text x="195" y="220" text-anchor="middle">pack</text><rect x="270" y="128" width="150" height="80" rx="6" fill="#2f6165"/><text x="345" y="174" text-anchor="middle" style="fill:#fff">Arduino</text><rect x="284" y="216" width="100" height="62" rx="6" fill="#8c2f2a"/><text x="334" y="253" text-anchor="middle" style="fill:#fff">Driver</text><circle cx="462" cy="200" r="24" fill="none" stroke="#1b1b1a" stroke-width="2" stroke-dasharray="7 6"/><text x="462" y="250" class="m" text-anchor="middle">Caster</text><text x="462" y="272" class="m" text-anchor="middle">(under)</text><path d="M534 200H600" stroke="#f26419" stroke-width="5" marker-end="url(#ah)"/><text x="566" y="172" text-anchor="middle">Front</text><text x="336" y="51">Wheel</text><text x="336" y="363">Wheel</text></svg><figcaption>Looking down from above. Dashed parts are underneath. Keep the heavy batteries over the wheels.</figcaption></figure><ol class="steps"><li><div><h3>Tie on the motors</h3><p>They go under the plate, along the two long edges near the back, with the wheel shafts pointing out. Use two zip ties on each, and pull them snug.</p></div></li><li><div><h3>Push on the wheels</h3><p>They’re a tight fit. Support the motor with your other hand so you don’t bend anything.</p></div></li><li><div><h3>Add the caster</h3><p>It goes under the front, in the middle. Stack spacers or scraps until the plate sits level.</p></div></li><li><div><h3>Place the batteries</h3><p>Put the pack on top at the back, over the wheels. Weight there gives the tires grip.</p></div></li><li><div><h3>Stick down the boards</h3><p>Foam tape is fine. It also keeps the metal bits underneath from touching anything. Leave the USB port where you can reach it.</p></div></li></ol>
+    </section>
+
+    <section id="power">
+      <h2>Step 3: Wire the power</h2>
+<p>Leave the batteries <b>out</b> until all the wiring is done. Red goes from the battery, through the switch, to two places. Black goes to the same two places.</p><figure class="dia"><svg viewBox="0 0 640 440" role="img" aria-label="Battery plus goes through the switch to the 12V terminal on the driver and to VIN on the Arduino. Battery minus goes to GND on the driver and GND on the Arduino."><rect x="24" y="150" width="130" height="130" rx="8" fill="#fff" stroke="#1b1b1a" stroke-width="2"/><text x="89" y="208" text-anchor="middle">6 AA</text><text x="89" y="234" text-anchor="middle">batteries</text><rect x="420" y="40" width="196" height="130" rx="8" fill="#8c2f2a" stroke="#1b1b1a" stroke-width="2"/><text x="518" y="30" text-anchor="middle">Motor driver</text><text x="436" y="87" text-anchor="start" style="fill:#fff">12V</text><text x="436" y="147" text-anchor="start" style="fill:#fff">GND</text><rect x="420" y="270" width="196" height="130" rx="8" fill="#2f6165" stroke="#1b1b1a" stroke-width="2"/><text x="518" y="426" text-anchor="middle">Arduino</text><text x="436" y="317" text-anchor="start" style="fill:#fff">VIN</text><text x="436" y="377" text-anchor="start" style="fill:#fff">GND</text><path d="M89 150V80H190M270 80H420M340 80V310H420" fill="none" stroke="#c93a2b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M89 280V370H420M380 370V140H420" fill="none" stroke="#1b1b1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="190" y="58" width="80" height="44" rx="8" fill="#ffe3d3" stroke="#1b1b1a" stroke-width="2"/><text x="230" y="87" text-anchor="middle">Switch</text><circle cx="340" cy="80" r="6" fill="#c93a2b"/><circle cx="380" cy="370" r="6" fill="#1b1b1a"/><text x="24" y="140">+</text><text x="24" y="308">−</text><text x="200" y="356" class="m" text-anchor="middle">All the GNDs join up</text></svg><figcaption>Power first. Red is battery plus, black is ground. Wires only connect where there’s a dot.</figcaption></figure>
+<ul><li>The driver’s <b>12V</b> terminal is just the name for “battery in.” Six AAs give about 9V, and that’s fine.</li><li>Leave the little <b>5V jumper</b> next to those terminals in place. Don’t connect anything to the driver’s own 5V terminal.</li><li><b>VIN</b> on the Arduino accepts the battery and turns it into 5V. Never put the battery on the pin marked 5V.</li><li>Every GND has to be connected together. If you skip one, the robot acts haunted.</li></ul>
+<p class="warn"><b>Check plus and minus twice.</b> Backward power can kill both boards in a second. Use ordinary AA batteries, alkaline or rechargeable, and skip loose lithium cells until you know how to handle and charge them safely.</p>
+    </section>
+
+    <section id="signals">
+      <h2>Step 4: Wire the motors and signals</h2>
+<p>Each motor has two wires. The left motor goes to <b>OUT1</b> and <b>OUT2</b>, and the right one goes to <b>OUT3</b> and <b>OUT4</b>. Don’t worry about which wire is which. You’ll fix that in a minute.</p>
+<p>Pull the two plastic jumpers off <b>ENA</b> and <b>ENB</b>. Those pins control speed, and we want the Arduino to do that. Then run six jumper wires:</p>
+<div class="tbl"><table class="stack" aria-label="Signal wires from the driver to the Arduino"><thead><tr><th scope="col">Driver</th><th scope="col">Arduino pin</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><b>ENA</b></td><td>5</td><td>Left speed</td></tr><tr><td><b>IN1</b></td><td>7</td><td>Left direction</td></tr><tr><td><b>IN2</b></td><td>8</td><td>Left direction</td></tr><tr><td><b>IN3</b></td><td>9</td><td>Right direction</td></tr><tr><td><b>IN4</b></td><td>10</td><td>Right direction</td></tr><tr><td><b>ENB</b></td><td>6</td><td>Right speed</td></tr></tbody></table></div>
+<p class="tip">Some boards have two pins at ENA and two at ENB. Use the one closest to the IN pins. The other one is 5V.</p>
+    </section>
+
+    <section id="drive">
+      <h2>Step 5: Make it drive</h2>
+<p>Prop the car on a mug or a roll of tape so the <b>wheels are off the ground</b>. Turn the battery switch off, plug in USB, and upload this:</p>
+<pre class="code" tabindex="0" aria-label="Arduino code to drive the robot car"><code>// Left motor
+const int ENA = 5, IN1 = 7, IN2 = 8;
+// Right motor
+const int ENB = 6, IN3 = 9, IN4 = 10;
+
+const int SPEED = 160;  // 0 to 255. Stay at 180 or under.
+
+// left and right: 1 is forward, -1 is backward, 0 is stop
+void drive(int left, int right) {
+  digitalWrite(IN1, left &gt; 0 ? HIGH : LOW);
+  digitalWrite(IN2, left &lt; 0 ? HIGH : LOW);
+  digitalWrite(IN3, right &gt; 0 ? HIGH : LOW);
+  digitalWrite(IN4, right &lt; 0 ? HIGH : LOW);
+  analogWrite(ENA, left == 0 ? 0 : SPEED);
+  analogWrite(ENB, right == 0 ? 0 : SPEED);
+}
+
+void setup() {
+  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT); pinMode(ENB, OUTPUT);
+  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
+  drive(0, 0);
+  delay(3000);  // time to put it on the floor
+
+  drive(1, 1);   delay(1000);  // forward
+  drive(0, 0);   delay(500);
+  drive(-1, -1); delay(1000);  // backward
+  drive(0, 0);   delay(500);
+  drive(1, -1);  delay(500);   // spin right
+  drive(-1, 1);  delay(500);   // spin left
+  drive(0, 0);
+}
+
+void loop() {
+}</code></pre>
+<p>Unplug USB, keep the wheels in the air, and flip the switch. After three seconds, both wheels should go forward, then backward, then opposite ways.</p>
+<ul><li><b>One wheel goes the wrong way?</b> Switch off and swap that motor’s two wires at the driver.</li><li><b>Left and right are mixed up?</b> Swap the motor pairs, so OUT1 and OUT2 trade places with OUT3 and OUT4.</li><li><b>All good?</b> Put it on the floor, press reset, and get out of its way.</li></ul>
+<p>Why keep the speed at 180 or under? The driver uses up about 2 of your 9 volts, and these motors are made for 6 at the most. Staying near 160 keeps them happy.</p>
+    </section>
+
+    <section id="sensor">
+      <h2>Step 6: Teach it to dodge walls</h2>
+<p>The HC-SR04 sends out a click too high for you to hear and times the echo. A short time means something’s close. Tape it to the front, facing forward, and wire it up:</p>
+<div class="tbl"><table class="stack" aria-label="Distance sensor wires"><thead><tr><th scope="col">Sensor</th><th scope="col">Arduino</th></tr></thead><tbody><tr><td><b>VCC</b></td><td>5V</td></tr><tr><td><b>Trig</b></td><td>Pin 2</td></tr><tr><td><b>Echo</b></td><td>Pin 3</td></tr><tr><td><b>GND</b></td><td>GND</td></tr></tbody></table></div>
+<p>Start a new sketch. Copy the <b>top part</b> of the last program, from the first line down to the end of <b>drive</b>, and paste this under it:</p>
+<pre class="code" tabindex="0" aria-label="Arduino code to avoid walls with a distance sensor"><code>const int TRIG = 2, ECHO = 3;
+
+// Distance to the nearest thing, in centimeters
+long distance() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long echo = pulseIn(ECHO, HIGH, 25000);
+  if (echo == 0) return 400;  // no echo: nothing close
+  return echo / 58;
+}
+
+void setup() {
+  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT); pinMode(ENB, OUTPUT);
+  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
+  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
+  drive(0, 0);
+  delay(3000);
+}
+
+void loop() {
+  if (distance() &lt; 25) {
+    drive(0, 0);   delay(200);
+    drive(-1, -1); delay(400);  // back up
+    drive(1, -1);  delay(400);  // turn right
+    drive(0, 0);   delay(200);
+  } else {
+    drive(1, 1);
+  }
+  delay(50);
+}</code></pre>
+<p>Now it drives until something is within 25 cm, backs up, turns, and carries on. It’s a simple rule, but watch it for a few minutes and you’ll swear it’s thinking.</p>
+<p>It’s not perfect. Sound bounces off walls at an angle and gets swallowed by curtains and couches, so it’ll miss some things. Chair legs are its natural enemy.</p>
+    </section>
+
+    <section id="ideas">
+      <h2>Make it yours</h2>
+<ul><li><b>Give it a body.</b> Design a shell in <a href="tinkercad-guide.html">Tinkercad</a> and print it, or go with cardboard and tape.</li><li><b>Make it curious.</b> Turn left or right at random, so it stops going in circles.</li><li><b>Give it a head.</b> Put the sensor on a servo so it can look both ways before it picks a direction.</li><li><b>Follow a line.</b> Two infrared sensors underneath and a loop of black tape.</li><li><b>Race it.</b> Build two and see whose code gets through the maze first.</li></ul>
+    </section>
+
+    <section id="fix">
+      <h2>When something’s not working</h2>
+<div class="tbl"><table class="stack" aria-label="Common robot car problems and fixes"><thead><tr><th scope="col">What’s happening</th><th scope="col">Try this</th></tr></thead><tbody><tr><td><b>Nothing happens at all</b></td><td>Check the switch, then the batteries, then that the Arduino’s light is on.</td></tr><tr><td><b>Lights are on, wheels don’t move</b></td><td>Make sure ENA and ENB are on pins 5 and 6, and the Arduino’s GND goes to the driver’s GND.</td></tr><tr><td><b>It hums but doesn’t roll</b></td><td>Not enough power. Try fresh batteries, or raise SPEED toward 180.</td></tr><tr><td><b>It curves instead of going straight</b></td><td>Totally normal, because no two motors match. Give each side its own speed and slow down the faster one.</td></tr><tr><td><b>It restarts when the motors kick in</b></td><td>The batteries are low, or a power wire is loose.</td></tr><tr><td><b>It works on USB but not on batteries</b></td><td>Check the wire from the switch to VIN.</td></tr><tr><td><b>It backs up for no reason</b></td><td>The sensor can see the floor or its own wires. Tip it up slightly.</td></tr><tr><td><b>The driver gets hot</b></td><td>Warm is normal. If it’s too hot to touch, switch off and look for a stuck wheel or a short.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="faq">
+      <h2>Quick answers</h2>
+<h3>How long does it take?</h3><p>Give yourself a weekend. Building it is quick, and finding the one loose wire isn’t.</p>
+<h3>Do I have to solder?</h3><p>Maybe a little. Some motors come with wires attached and some don’t. If yours don’t, that’s four small solder joints. Look for “pre-wired” if you’d rather skip it.</p>
+<h3>Can I use a 9V battery?</h3><p>The little rectangular kind? No. It can’t push enough current for motors, and it’ll be flat in no time.</p>
+<h3>Can I use a different motor driver?</h3><p>Yes, but the pins and the voltages will be different. A newer TB6612 board wastes less power, so you’d want fewer batteries with it.</p>
+<h3>Can a kid build this?</h3><p>With an adult, sure. We’d say about 10 and up. For younger kids, look at <a href="first-robot.html">which robot to start with</a>.</p>
+<h3>Have you built this exact car?</h3><p>Not yet. The wiring is a very common setup and we checked the code’s logic on a computer, but we haven’t put this one on the floor. If you build it, <a href="mailto:hello@hausofmakers.com">tell us how it went</a>.</p>
+    </section>
+
+    <aside class="heads" aria-label="Disclaimer"><b>Heads up</b><p>Take the batteries out while you’re wiring and when you put it away. Switch off right away if anything gets hot, smells or smokes. Adults should help kids with soldering, laser cutting and batteries. You use this info at your own risk, and we’re not responsible for injuries or damage. <a href="../disclaimer.html">Read our full disclaimer</a>.</p></aside>
+
+    <div class="next">
+      <a href="arduino-guide.html"><small>New to this?</small><span>Start with Arduino</span></a>
+      <a href="laser-cutting-materials.html"><small>Guide</small><span>What’s safe to laser cut</span></a>
+    </div>
+  </article>
+  </div>
+  <section class="related" aria-labelledby="relH">
+    <div class="sec"><h2 id="relH">Keep reading</h2><span>More from the haus</span></div>
+    <div class="grid">
+      <a class="card" href="../guides/arduino-guide.html"><div class="art" data-art="arduino" data-bg="#b9c6ae"></div><h3>Getting started with Arduino</h3><p>Blink a light, read a button, move a motor. Three small projects with the wiring and the code, and no experience needed.</p><div class="meta"><span><b>Robotics</b> | Beginner</span><span>Dec 25, 2026</span></div></a>
+      <a class="card" href="../guides/tinkercad-guide.html"><div class="art" data-art="shapes"></div><h3>Getting started with Tinkercad</h3><p>Free, in your browser, and if you can stack blocks you can use it. Learn the basic moves and design a name keychain in ten minutes.</p><div class="meta"><span><b>3D printing</b> | Software</span><span>Dec 16, 2026</span></div></a>
+      <a class="card" href="../guides/first-robot.html"><div class="art" data-art="robots" data-bg="#e3b9a0"></div><h3>Which robot should I start with?</h3><p>Sphero, micro:bit, mBot2, Arduino and more, compared by age, price and what you’ll actually do with them.</p><div class="meta"><span><b>Robotics</b> | Buying guide</span><span>Dec 25, 2026</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About the haus</h3>
+      <p style="margin:0 0 6px;max-width:44ch">Free guides and tools for 3D printing, laser cutting, robotics and running a makerspace.</p>
+      <ul><li><a href="../about.html">About us</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hausofmakers.com">Email us</a></li></ul>
+    </div>
+    <div><h3>Learn</h3><ul><li><a href="../index.html#3d-printing">3D printing</a></li><li><a href="../index.html#laser-cutting">Laser cutting</a></li><li><a href="../index.html#shop-tools">Robotics</a></li><li><a href="../software/">Free software</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="../make/">Make something</a></li><li><a href="../tools/print-cost.html">Print cost estimator</a></li><li><a href="../tools/machine-quiz.html">Which 3D printer?</a></li><li><a href="../index.html#tools">All tools</a></li></ul></div>
+    <div><h3>Run a space</h3><ul><li><a href="../guides/start-a-makerspace.html">Start a makerspace</a></li><li><a href="../index.html#run-a-space">Makerspace guides</a></li><li><a href="../index.html">Home</a></li></ul></div>
+  </div>
+  <div class="base"><a href="../index.html" aria-label="Haus of Makers home"><h2>Haus of Makers</h2></a><p>© 2026 Haus of Makers · Where making is for everyone</p><p class="legal"><a href="../about.html">About</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="mailto:hello@hausofmakers.com">hello@hausofmakers.com</a></p></div>
+</footer>
+<script src="../js/art.js?v=20261225f"></script>
+<script>
+{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}
+</script>
+</body>
+</html>
